@@ -85,13 +85,15 @@ function Index() {
 
       <section id="work" aria-labelledby="work-heading" className="bg-paper px-5 py-24 text-ink sm:px-8 lg:px-14 lg:py-32">
         <Reveal><p className={`${eyebrow} text-brand-text`}>Selected work</p></Reveal>
-        <Reveal delay={80}><h2 id="work-heading" className="mb-12 text-5xl font-semibold leading-[0.95] tracking-[-0.055em] sm:text-7xl">Featured case study.</h2></Reveal>
+        <Reveal delay={80}><h2 id="work-heading" className="mb-12 text-5xl font-semibold leading-[0.95] tracking-[-0.055em] sm:text-7xl">Recent work.</h2></Reveal>
         <Reveal as="article" className="grid gap-8 overflow-hidden rounded-[1.5rem] bg-cream ring-1 ring-ink/10 lg:grid-cols-[1.2fr_1fr]">
-          <img src={heroSpeedAlt} alt="Placeholder image for the featured case study" width={1600} height={800} loading="lazy" decoding="async" className="h-64 w-full object-cover lg:h-full" />
+          <img src={heroSpeedAlt} alt="" width={1600} height={800} loading="lazy" decoding="async" className="h-64 w-full object-cover lg:h-full" />
           <div className="p-8 lg:p-12">
-            <p className="mb-3 inline-block rounded-full border border-ink/20 px-3 py-1 text-xs font-bold uppercase tracking-[0.16em]">Placeholder — not a real project</p>
-            <h3 className="text-3xl font-semibold tracking-[-0.03em] sm:text-4xl">Placeholder client name</h3>
-            <p className="mt-4 max-w-md text-base leading-relaxed text-ink/70">Placeholder summary. Replace with the challenge, approach and result of an approved client project.</p>
+            <p className="mb-3 inline-block rounded-full border border-ink/20 px-3 py-1 text-xs font-bold uppercase tracking-[0.16em]">In-house product</p>
+            <h3 className="text-3xl font-semibold tracking-[-0.03em] sm:text-4xl">Draft Genius</h3>
+            <p className="mt-4 max-w-md text-base leading-relaxed text-ink/70">An AI-powered sports analytics and fantasy platform. We designed the brand and the Webflow marketing site, and built the AI platform behind it — from model workflows to the database.</p>
+            <p className="mt-5 text-xs font-bold uppercase tracking-[0.16em] text-ink/60">Brand · Webflow site · AI platform</p>
+            <a href="https://draftgenius.net" target="_blank" rel="noopener noreferrer" aria-label="Visit the Draft Genius website (opens in a new tab)" className="mt-5 inline-flex min-h-11 items-center gap-3 text-xs font-bold uppercase tracking-[0.14em] text-ink underline decoration-brand underline-offset-8">Visit draftgenius.net <Arrow /></a>
           </div>
         </Reveal>
       </section>
@@ -123,12 +125,14 @@ function Index() {
             <Reveal delay={80}><h2 id="about-heading" className="max-w-4xl text-4xl font-medium leading-[1.05] tracking-[-0.045em] sm:text-6xl lg:text-7xl">Senior thinking. Sharp execution. No slow handoffs.</h2></Reveal>
           </div>
           <dl className="flex gap-10 border-t border-snow/30 pt-6 lg:block">
-            {["Stat one", "Stat two"].map((label) => (
-              <div key={label} className="lg:mb-10">
-                <dt className="text-sm text-snow">{label} — placeholder</dt>
-                <dd className="text-5xl font-semibold">00<span className="sr-only"> (placeholder value)</span></dd>
-              </div>
-            ))}
+            <div className="lg:mb-10">
+              <dt className="text-sm text-snow">Point of contact</dt>
+              <dd className="text-5xl font-semibold">1</dd>
+            </div>
+            <div>
+              <dt className="text-sm text-snow">First reply within</dt>
+              <dd className="text-5xl font-semibold">2 days<span className="sr-only"> (working days)</span></dd>
+            </div>
           </dl>
         </div>
       </section>

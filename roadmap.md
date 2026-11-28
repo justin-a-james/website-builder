@@ -22,3 +22,9 @@
 - [x] Add route metadata, Organization data and branded 1200×630 share artwork.
 - [x] Add About routing test and verify desktop/mobile flows and build status.
 - [ ] Complete public URL, absolute SEO URLs, /sitemap.xml server route listing /, /services, /about and /contact, and robots Sitemap directive (blocked: not published; sitemap installation requires a public origin). Static robots.txt contains a clear TODO.
+
+# Homepage publication content
+- [x] Replace Selected work with the approved Draft Genius project and decorative artwork.
+- [x] Replace carousel placeholders with approved process and principle content, preserving all controls and motion.
+- [x] Replace About stat placeholders with one point of contact and two-working-day reply facts.
+- [x] No tests asserted placeholders; all 17 tests and automatic build pass. Verify headings, links, desktop/mobile carousel controls, 375px overflow and placeholder-free content in the browser.

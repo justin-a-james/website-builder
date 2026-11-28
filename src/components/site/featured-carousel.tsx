@@ -2,16 +2,23 @@ import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import heroSpeed from "@/assets/hero-speed.jpg";
 import heroSpeedAlt from "@/assets/hero-speed-alt.jpg";
 import { Button } from "@/components/ui/button";
+import { inquirySteps } from "@/lib/project-offer";
 import { usePrefersReducedMotion } from "./motion";
 
-const cards = [
-  { label: "Insight", title: "Placeholder insight title one", summary: "Placeholder summary. Replace with a short description of this article or idea." },
-  { label: "Case study", title: "Placeholder case study title", summary: "Placeholder summary. Replace with the outcome of a real, approved project." },
-  { label: "Perspective", title: "Placeholder perspective title", summary: "Placeholder summary. Replace with a point of view the studio wants to share." },
-  { label: "Guide", title: "Placeholder guide title", summary: "Placeholder summary. Replace with a practical guide for clients." },
-  { label: "News", title: "Placeholder studio news title", summary: "Placeholder summary. Replace with a real studio update." },
-  { label: "Insight", title: "Placeholder insight title two", summary: "Placeholder summary. Replace with a second article or idea." },
-].map((card, i) => ({ ...card, id: `featured-${i + 1}`, image: i % 2 ? heroSpeedAlt : heroSpeed }));
+const processCards = inquirySteps.map(({ title, summary, expanded }) => ({
+  label: "Process",
+  title,
+  summary,
+  expanded,
+}));
+
+const principleCards = [
+  { label: "Principle", title: "One point of contact", summary: "The person you talk to is the person building your site.", expanded: "A direct line, from the first conversation to launch." },
+  { label: "Principle", title: "Built to perform", summary: "Performance and search are part of the plan from day one.", expanded: "Not a checklist saved for the finish line." },
+  { label: "Principle", title: "You own everything", summary: "Your code, content and accounts are yours at launch.", expanded: "No lock-in. Just a solid foundation to move forward." },
+];
+
+const cards = [...processCards, ...principleCards].map((card, i) => ({ ...card, id: `featured-${i + 1}`, image: i % 2 ? heroSpeedAlt : heroSpeed }));
 
 const AUTO_MS = 7000;
 
@@ -59,8 +66,8 @@ export function FeaturedCarousel() {
     <section ref={regionRef} aria-roledescription="carousel" aria-labelledby="featured-heading" onKeyDown={onKey} className="bg-paper px-5 py-20 text-ink sm:px-8 lg:px-14 lg:py-24">
       <div className="mb-10 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
         <div>
-          <p className="mb-4 text-xs font-bold uppercase tracking-[0.2em] text-brand-text">Featured · placeholder content</p>
-          <h2 id="featured-heading" className="text-5xl font-semibold leading-[0.95] tracking-[-0.055em] sm:text-6xl">Latest from the studio.</h2>
+          <p className="mb-4 text-xs font-bold uppercase tracking-[0.2em] text-brand-text">How we work</p>
+          <h2 id="featured-heading" className="text-5xl font-semibold leading-[0.95] tracking-[-0.055em] sm:text-6xl">How a project moves.</h2>
         </div>
         <div className="flex items-center gap-3">
           <Button variant="site" size="site" type="button" onClick={() => setPlaying((v) => !v)} aria-pressed={!playing} className="min-h-11 rounded-full border border-ink/20 px-5 text-xs font-bold uppercase tracking-[0.14em]">{playing ? "Pause" : "Play"}<span className="sr-only"> automatic slide rotation</span></Button>
@@ -74,12 +81,12 @@ export function FeaturedCarousel() {
           return (
             <li key={card.id} role="group" aria-roledescription="slide" aria-label={`${page * perPage + i + 1} of ${cards.length}`} className={`carousel-card overflow-hidden rounded-[1.5rem] bg-cream ring-1 ring-ink/10 ${isOpen ? "md:col-span-3" : ""}`}>
               <div className={isOpen ? "grid md:grid-cols-2" : ""}>
-                <img src={card.image} alt="Placeholder image: red and black motion streaks" width={1600} height={800} loading="lazy" decoding="async" className={`w-full object-cover ${isOpen ? "h-64 md:h-full" : "h-44"}`} />
+                <img src={card.image} alt="" width={1600} height={800} loading="lazy" decoding="async" className={`w-full object-cover ${isOpen ? "h-64 md:h-full" : "h-44"}`} />
                 <div className="p-6">
                   <p className="mb-3 text-xs font-bold uppercase tracking-[0.16em] text-brand-text">{card.label}</p>
                   <h3 className={`${isOpen ? "text-3xl" : "text-xl"} font-semibold tracking-[-0.03em]`}>{card.title}</h3>
                   <p className="mt-3 text-sm leading-relaxed text-ink/70">{card.summary}</p>
-                  {isOpen && <p id={`${card.id}-more`} className="mt-4 text-sm leading-relaxed text-ink/70">Placeholder expanded copy. Replace with a longer excerpt, key takeaways or a link to the full piece once real content is approved.</p>}
+                  {isOpen && <p id={`${card.id}-more`} className="mt-4 text-sm leading-relaxed text-ink/70">{card.expanded}</p>}
                   <Button variant="site" size="site" type="button" onClick={() => setExpanded(isOpen ? null : card.id)} aria-expanded={isOpen} className="mt-5 min-h-11 text-xs font-bold uppercase tracking-[0.14em] underline decoration-brand underline-offset-8">{isOpen ? "Close" : "Expand"}<span className="sr-only">: {card.title}</span></Button>
                 </div>
               </div>

@@ -2,9 +2,9 @@ export const projectStartingPrice = 15000;
 export const projectPriceSignal = `Projects typically start at $${projectStartingPrice / 1000}k.`;
 
 export const inquirySteps = [
-  { number: '01', title: 'Inquiry', text: "Tell us what you're building. You'll hear back within two working days." },
-  { number: '02', title: 'Scoping call', text: 'A direct conversation about goals, scope, budget and timeline, then a clear proposal.' },
-  { number: '03', title: 'Design & build', text: 'Designed and developed by the same person, with regular check-ins through launch and handover.' },
+  { number: '01', title: 'Inquiry', summary: "Tell us what you're building.", expanded: "You'll hear back within two working days." },
+  { number: '02', title: 'Scoping call', summary: 'A direct conversation about goals, scope, budget and timeline.', expanded: 'Then a clear, fixed proposal based on what you actually need.' },
+  { number: '03', title: 'Design & build', summary: 'Designed and developed by the same person.', expanded: 'Regular check-ins through launch and handover.' },
 ];
 
 export const projectFaqs = [
