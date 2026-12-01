@@ -1,3 +1,8 @@
+# MOD 12 group identity
+- [x] Remove the featured project and replace its Work link with Contact.
+- [x] Replace personal and local-location claims with MOD 12's nationwide group identity.
+- [x] Verify all four pages, mobile navigation, 375px overflow, 17 tests and automatic build; commit changes.
+
 # Accessibility review follow-up
 - [x] Correct visual validation focus order and Scope error attributes.
 - [x] Improve small brand text on ink (measured 5.47:1) and remove mismatched button focus offsets.
@@ -24,7 +29,7 @@
 - [ ] Complete public URL, absolute SEO URLs, /sitemap.xml server route listing /, /services, /about and /contact, and robots Sitemap directive (blocked: not published; sitemap installation requires a public origin). Static robots.txt contains a clear TODO.
 
 # Homepage publication content
-- [x] Replace Selected work with the approved Draft Genius project and decorative artwork.
+- [x] Replace Selected work with the previously approved in-house project and decorative artwork.
 - [x] Replace carousel placeholders with approved process and principle content, preserving all controls and motion.
 - [x] Replace About stat placeholders with one point of contact and two-working-day reply facts.
 - [x] No tests asserted placeholders; all 17 tests and automatic build pass. Verify headings, links, desktop/mobile carousel controls, 375px overflow and placeholder-free content in the browser.

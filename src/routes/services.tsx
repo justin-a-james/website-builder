@@ -4,7 +4,7 @@ import { breadcrumbSchema, jsonLd, pageHead, serviceSchemas } from "@/lib/site";
 import { projectPriceSignal } from "@/lib/project-offer";
 
 export const Route = createFileRoute('/services')({
-  head: () => ({ ...pageHead('/services', 'Web Design & Development Services — MOD 12', 'Explore web strategy, design and development from MOD 12. A Florida studio building distinctive, performance-minded websites with a direct line to your developer.'), scripts: [jsonLd(breadcrumbSchema('/services', 'Services')), ...serviceSchemas.map(jsonLd)] }),
+  head: () => ({ ...pageHead('/services', 'Web Design & Development Services — MOD 12', 'Explore web strategy, design and development from MOD 12. A nationwide group building distinctive, performance-minded websites through direct collaboration.'), scripts: [jsonLd(breadcrumbSchema('/services', 'Services')), ...serviceSchemas.map(jsonLd)] }),
   component: Services,
 });
 function Services() {

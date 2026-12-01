@@ -13,7 +13,7 @@ const processCards = inquirySteps.map(({ title, summary, expanded }) => ({
 }));
 
 const principleCards = [
-  { label: "Principle", title: "One point of contact", summary: "The person you talk to is the person building your site.", expanded: "A direct line, from the first conversation to launch." },
+  { label: "Principle", title: "Direct collaboration", summary: "Work directly with MOD 12 on your site.", expanded: "A direct line, from the first conversation to launch." },
   { label: "Principle", title: "Built to perform", summary: "Performance and search are part of the plan from day one.", expanded: "Not a checklist saved for the finish line." },
   { label: "Principle", title: "You own everything", summary: "Your code, content and accounts are yours at launch.", expanded: "No lock-in. Just a solid foundation to move forward." },
 ];

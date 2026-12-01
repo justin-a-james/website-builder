@@ -19,13 +19,13 @@ export function SiteFooter({ onStartProject }: { onStartProject: () => void }) {
             <Link to="/about" className="hover:text-brand-on-dark">About</Link>
             <Link to="/contact" className="hover:text-brand-on-dark">Contact</Link>
           </nav>
-          <div className="space-y-4 sm:text-right"><a href={`mailto:${CONTACT_EMAIL}`} className="text-lg underline decoration-brand underline-offset-4">{CONTACT_EMAIL}</a><p className="text-xs font-semibold uppercase tracking-[0.14em] text-snow/60">Florida / Remote</p></div>
+          <div className="space-y-4 sm:text-right"><a href={`mailto:${CONTACT_EMAIL}`} className="text-lg underline decoration-brand underline-offset-4">{CONTACT_EMAIL}</a><p className="text-xs font-semibold uppercase tracking-[0.14em] text-snow/60">Nationwide / Remote</p></div>
         </div>
         <div className="mt-8 flex flex-col gap-5 text-xs font-semibold uppercase tracking-[0.14em] text-snow/45 sm:flex-row sm:items-center sm:justify-between">
           <div className="text-snow">
             <Wordmark />
           </div>
-          <span>Independent studio</span>
+          <span>Nationwide group</span>
           <span>© {new Date().getFullYear()} MOD 12</span>
         </div>
       </footer>

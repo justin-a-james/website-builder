@@ -39,12 +39,6 @@ export const professionalService = {
   ...(SITE_URL ? { url: SITE_URL, logo: siteUrl("/favicon.ico") } : {}),
    email: CONTACT_EMAIL,
   areaServed: "Worldwide",
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: "Sarasota",
-    addressRegion: "FL",
-    addressCountry: "US",
-  },
 };
 
 export const websiteSchema = {

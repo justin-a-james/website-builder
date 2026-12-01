@@ -35,7 +35,7 @@ export function MobileMenu({ onClose, onStartProject }: { onClose: () => void; o
       <nav aria-label="Primary mobile" className="mt-16 flex flex-col gap-6">
         {([{ to: '/services', name: 'Services' }, { to: '/about', name: 'About' }, { to: '/contact', name: 'Contact' }] as const).map(({ to, name }) => <Link key={to} to={to} onClick={onClose} aria-current={pathname === to ? 'page' : undefined} className="site-nav-link w-fit text-5xl font-semibold tracking-[-0.05em] transition-colors hover:text-brand">{name}</Link>)}
       </nav>
-      <div className="mt-auto pt-10"><p className="mb-5 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.16em] text-snow/55"><span className="size-2 rounded-full bg-brand" />Florida / Remote</p><Button variant="site" size="site" type="button" onClick={() => { onClose(); onStartProject(); }} className="flex w-full items-center justify-center gap-3 rounded-full bg-brand px-5 py-4 text-xs font-bold uppercase tracking-[0.14em] text-snow">Start a project <Arrow /></Button></div>
+      <div className="mt-auto pt-10"><p className="mb-5 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.16em] text-snow/55"><span className="size-2 rounded-full bg-brand" />Nationwide / Remote</p><Button variant="site" size="site" type="button" onClick={() => { onClose(); onStartProject(); }} className="flex w-full items-center justify-center gap-3 rounded-full bg-brand px-5 py-4 text-xs font-bold uppercase tracking-[0.14em] text-snow">Start a project <Arrow /></Button></div>
     </div>
   </div>;
 }

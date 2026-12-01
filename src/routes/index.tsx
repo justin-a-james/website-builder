@@ -1,7 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useRef } from "react";
 import heroSpeed from "@/assets/hero-speed.jpg";
-import heroSpeedAlt from "@/assets/hero-speed-alt.jpg";
 import { jsonLd, pageHead, websiteSchema } from "@/lib/site";
 import { services } from "@/lib/services";
 import { projectPriceSignal } from "@/lib/project-offer";
@@ -11,10 +10,10 @@ import { useSiteInquiry } from "@/components/site/layout";
 import { FeaturedCarousel } from "@/components/site/featured-carousel";
 import { Reveal, usePrefersReducedMotion } from "@/components/site/motion";
 
-const TITLE = "MOD 12 — Web Design & Development Studio | Sarasota, FL";
+const TITLE = "MOD 12 — Web Design & Development";
 
 export const Route = createFileRoute("/")({
-  head: () => ({ ...pageHead("/", TITLE, "MOD 12 is an independent web design and development studio in Sarasota, Florida. Thoughtful strategy, distinctive design and fast websites for ambitious brands."), scripts: [jsonLd(websiteSchema)] }),
+  head: () => ({ ...pageHead("/", TITLE, "MOD 12 is a web design and development group with members across the country. Thoughtful strategy, distinctive design and fast websites for ambitious brands."), scripts: [jsonLd(websiteSchema)] }),
   component: Index,
 });
 
@@ -55,7 +54,7 @@ function Index() {
               <img src={heroSpeed} alt="Long-exposure red and black motion streaks racing across a warm paper background" width={1600} height={800} loading="eager" fetchPriority="high" className="h-[20vh] w-full object-cover object-center sm:h-[26vh] lg:h-[30vh]" />
             </div>
           </div>
-          <p className="hero-enter mb-5 mt-8 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] text-ink/55"><span className="h-px w-10 bg-brand" />Web design &amp; development · Sarasota, FL</p>
+          <p className="hero-enter mb-5 mt-8 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] text-ink/55"><span className="h-px w-10 bg-brand" />Web design &amp; development · Nationwide</p>
           <h1 className="max-w-[1100px] text-[clamp(4.2rem,11vw,10rem)] font-semibold leading-[0.82] tracking-[-0.075em]">
             <span className="title-line title-line-left"><span>{lines[0]}</span></span>
             <span className="title-line title-line-right pl-[10vw]"><span>at <span className="text-brand">full speed.</span></span></span>
@@ -81,21 +80,6 @@ function Index() {
       <section aria-labelledby="pov-heading" className="bg-cream px-5 py-24 text-ink sm:px-8 lg:px-14 lg:py-32">
         <Reveal><p className={`${eyebrow} text-brand-text`}>Point of view</p></Reveal>
         <Reveal delay={80}><h2 id="pov-heading" className="max-w-5xl text-4xl font-medium leading-[1.05] tracking-[-0.045em] sm:text-6xl">A website should move a business forward, not just sit there looking good.</h2></Reveal>
-      </section>
-
-      <section id="work" aria-labelledby="work-heading" className="bg-paper px-5 py-24 text-ink sm:px-8 lg:px-14 lg:py-32">
-        <Reveal><p className={`${eyebrow} text-brand-text`}>Selected work</p></Reveal>
-        <Reveal delay={80}><h2 id="work-heading" className="mb-12 text-5xl font-semibold leading-[0.95] tracking-[-0.055em] sm:text-7xl">Recent work.</h2></Reveal>
-        <Reveal as="article" className="grid gap-8 overflow-hidden rounded-[1.5rem] bg-cream ring-1 ring-ink/10 lg:grid-cols-[1.2fr_1fr]">
-          <img src={heroSpeedAlt} alt="" width={1600} height={800} loading="lazy" decoding="async" className="h-64 w-full object-cover lg:h-full" />
-          <div className="p-8 lg:p-12">
-            <p className="mb-3 inline-block rounded-full border border-ink/20 px-3 py-1 text-xs font-bold uppercase tracking-[0.16em]">In-house product</p>
-            <h3 className="text-3xl font-semibold tracking-[-0.03em] sm:text-4xl">Draft Genius</h3>
-            <p className="mt-4 max-w-md text-base leading-relaxed text-ink/70">An AI-powered sports analytics and fantasy platform. We designed the brand and the Webflow marketing site, and built the AI platform behind it — from model workflows to the database.</p>
-            <p className="mt-5 text-xs font-bold uppercase tracking-[0.16em] text-ink/60">Brand · Webflow site · AI platform</p>
-            <a href="https://draftgenius.net" target="_blank" rel="noopener noreferrer" aria-label="Visit the Draft Genius website (opens in a new tab)" className="mt-5 inline-flex min-h-11 items-center gap-3 text-xs font-bold uppercase tracking-[0.14em] text-ink underline decoration-brand underline-offset-8">Visit draftgenius.net <Arrow /></a>
-          </div>
-        </Reveal>
       </section>
 
       <section id="services" aria-labelledby="services-heading" className="bg-ink px-5 py-24 text-snow sm:px-8 lg:px-14 lg:py-36">
@@ -126,8 +110,8 @@ function Index() {
           </div>
           <dl className="flex gap-10 border-t border-snow/30 pt-6 lg:block">
             <div className="lg:mb-10">
-              <dt className="text-sm text-snow">Point of contact</dt>
-              <dd className="text-5xl font-semibold">1</dd>
+              <dt className="text-sm text-snow">Team location</dt>
+              <dd className="text-3xl font-semibold">Nationwide</dd>
             </div>
             <div>
               <dt className="text-sm text-snow">First reply within</dt>
