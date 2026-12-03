@@ -26,3 +26,29 @@ export const projectFaqSchema = {
     acceptedAnswer: { '@type': 'Answer', text: answer },
   })),
 };
+
+/** Full detail for the /process page, keyed to the same three steps shown on the homepage. */
+const processPoints: string[][] = [
+  ["Tell us what you're building through the inquiry form or by email.", 'Share your goals and any timing you have in mind.', "You'll hear back within two working days."],
+  ['A direct conversation about goals, scope, budget and timeline.', 'Afterwards you get a clear, fixed proposal based on what you actually need.', 'Review rounds are agreed up front in that proposal.'],
+  ['Designed and developed by MOD 12.', 'Structured review rounds at the design stage and the build stage.', 'Regular check-ins through launch and handover.'],
+];
+export const processSteps = inquirySteps.map((step, index) => ({ ...step, points: processPoints[index] ?? [] }));
+
+export const processTimeline = 'Most projects take one to three months, depending on scope. Faster timelines are possible for smaller sites.';
+export const clientNeeds = ['Your goals', 'Any existing brand assets and content', 'Timely feedback at each review stage'];
+export const reviewRounds = 'Each project includes structured review rounds at the design and build stages, agreed up front in the proposal.';
+export const ownershipHandover = 'Your code, content and accounts are yours at launch, with no lock-in.';
+
+export const processSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'HowTo',
+  name: 'How a MOD 12 website project works',
+  description: processTimeline,
+  step: processSteps.map((step, index) => ({
+    '@type': 'HowToStep',
+    position: index + 1,
+    name: step.title,
+    text: step.points.join(' '),
+  })),
+};

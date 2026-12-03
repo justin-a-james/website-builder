@@ -16,6 +16,7 @@ export function SiteFooter({ onStartProject }: { onStartProject: () => void }) {
           <nav aria-label="Footer" className="grid grid-cols-2 gap-x-8 gap-y-4 text-xs font-semibold uppercase tracking-[0.14em] sm:max-w-xs">
             <Link to="/" className="hover:text-brand-on-dark">Home</Link>
             <Link to="/services" className="hover:text-brand-on-dark">Services</Link>
+            <Link to="/process" className="hover:text-brand-on-dark">Process</Link>
             <Link to="/about" className="hover:text-brand-on-dark">About</Link>
             <Link to="/contact" className="hover:text-brand-on-dark">Contact</Link>
           </nav>

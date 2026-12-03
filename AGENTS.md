@@ -22,3 +22,5 @@
 - Keep bounded mailto fallback construction in a browser-safe inquiry-form helper so failure paths share one encoding implementation.
 - Share pricing, homepage process and FAQs through project-offer data, deriving FAQ structured data from the displayed entries so offer changes stay consistent.
 - Keep scroll reveals visible by default and play only a short one-off entrance animation on entry, so observer or script failures never leave content faded.
+- Build the Services page and Service structured data from allServices in src/lib/services.ts so they always match the homepage toggle.
+- Derive the /process page and its HowTo structured data from the shared inquiry steps in project-offer data; show the FAQ accordion and FAQPage data together on /contact.

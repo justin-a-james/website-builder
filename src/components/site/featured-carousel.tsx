@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import heroSpeed from "@/assets/hero-speed.jpg";
 import heroSpeedAlt from "@/assets/hero-speed-alt.jpg";
@@ -68,6 +69,7 @@ export function FeaturedCarousel() {
         <div>
           <p className="mb-4 text-xs font-bold uppercase tracking-[0.2em] text-brand-text">How we work</p>
           <h2 id="featured-heading" className="text-5xl font-semibold leading-[0.95] tracking-[-0.055em] sm:text-6xl">How a project moves.</h2>
+          <Link to="/process" className="mt-6 inline-flex min-h-11 items-center gap-3 text-xs font-bold uppercase tracking-[0.14em] text-ink underline decoration-brand underline-offset-8">See the full process <span aria-hidden="true">→</span></Link>
         </div>
         <div className="flex items-center gap-3">
           <Button variant="site" size="site" type="button" onClick={() => setPlaying((v) => !v)} aria-pressed={!playing} className="min-h-11 rounded-full border border-ink/20 px-5 text-xs font-bold uppercase tracking-[0.14em]">{playing ? "Pause" : "Play"}<span className="sr-only"> automatic slide rotation</span></Button>

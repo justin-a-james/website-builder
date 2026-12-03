@@ -1,5 +1,5 @@
 import { CONTACT_EMAIL } from "@/lib/inquiry";
-import { services } from "@/lib/services";
+import { allServices } from "@/lib/services";
 
 export const SITE_NAME = "MOD 12";
 export const INK_THEME_COLOR = "oklch(0.18 0 0)";
@@ -59,7 +59,7 @@ export function breadcrumbSchema(path: string, name: string) {
   };
 }
 
-export const serviceSchemas = services.map((service) => ({
+export const serviceSchemas = allServices.map((service) => ({
   "@context": "https://schema.org",
   "@type": "Service",
   name: service.title,

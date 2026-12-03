@@ -28,9 +28,36 @@ export const services = [
   },
 ] as const;
 
-/** Additional rows revealed by the homepage "See all services" toggle. */
+/** Additional services: revealed by the homepage toggle and listed in full on /services. */
 export const moreServices = [
-  { number: "04", title: "SEO & performance", text: "Search-ready structure and fast load times, built into the foundation from day one." },
-  { number: "05", title: "Content & CMS", text: "Clear page content and an editing setup your team can keep up to date." },
-  { number: "06", title: "Launch & ongoing support", text: "A smooth launch and handover, with support to keep your site moving forward." },
+  {
+    number: "04",
+    title: "SEO & performance",
+    text: "Search-ready structure and fast load times, built into the foundation from day one.",
+    paragraphs: [
+      "Search and speed are part of the plan from day one, not a checklist saved for the finish line. Clear page structure and descriptive page information help people and search engines understand your site.",
+      "Fast pages keep visitors moving. We watch load times across screen sizes through design and build, so the site feels quick where it matters.",
+    ],
+  },
+  {
+    number: "05",
+    title: "Content & CMS",
+    text: "Clear page content and an editing setup your team can keep up to date.",
+    paragraphs: [
+      "Good content makes the design work. We shape page content around your goals, starting from the brand assets and material you already have.",
+      "Your site is set up so your team can keep it up to date after launch. The content, and the accounts behind it, are yours.",
+    ],
+  },
+  {
+    number: "06",
+    title: "Launch & ongoing support",
+    text: "A smooth launch and handover, with support to keep your site moving forward.",
+    paragraphs: [
+      "Launch is planned, not rushed: a final review, then a handover of your code, content and accounts, with regular check-ins along the way.",
+      "After launch, support is there to keep your site moving forward, shaped around what you actually need.",
+    ],
+  },
 ] as const;
+
+/** Every service, in display order. The Services page and structured data use this list. */
+export const allServices = [...services, ...moreServices];

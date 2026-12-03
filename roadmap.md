@@ -37,3 +37,9 @@
 # Homepage polish
 - [x] Scroll reveals stay fully visible by default and finish at full opacity; hero spacing tightened; inline services toggle; hero trust strip.
 - [x] 18 tests and automatic build pass; desktop, reduced-motion and 375px phone checks (overflow, one-card carousel, menu) pass in the browser.
+
+# Process page, services and FAQ
+- [x] Add /process with metadata, structured data, route test and links from nav, homepage process section and footer.
+- [x] Add Starting points to /services and list all six services there.
+- [x] Show the six FAQs with their structured data on /contact.
+- [x] Desktop and 375px mobile, nav active states, footer links and inquiry modal verified in the browser; 21 tests and automatic build pass.
