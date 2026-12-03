@@ -33,3 +33,7 @@
 - [x] Replace carousel placeholders with approved process and principle content, preserving all controls and motion.
 - [x] Replace About stat placeholders with one point of contact and two-working-day reply facts.
 - [x] No tests asserted placeholders; all 17 tests and automatic build pass. Verify headings, links, desktop/mobile carousel controls, 375px overflow and placeholder-free content in the browser.
+
+# Homepage polish
+- [x] Scroll reveals stay fully visible by default and finish at full opacity; hero spacing tightened; inline services toggle; hero trust strip.
+- [x] 18 tests and automatic build pass; desktop, reduced-motion and 375px phone checks (overflow, one-card carousel, menu) pass in the browser.

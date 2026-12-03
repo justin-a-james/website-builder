@@ -12,19 +12,21 @@ export function usePrefersReducedMotion() {
   return reduced;
 }
 
-/** Scroll-triggered reveal. Content stays visible without JS; hiding only starts after mount. */
+/**
+ * Scroll-triggered reveal. Content is fully visible by default and is never hidden while waiting:
+ * entering the viewport only plays a short one-off entrance animation, so a failed observer or
+ * missing JS leaves everything at full opacity.
+ */
 export function Reveal({ as: Tag = "div", className = "", delay = 0, children }: { as?: ElementType; className?: string; delay?: number; children: ReactNode }) {
   const ref = useRef<HTMLElement>(null);
-  const [state, setState] = useState<"idle" | "armed" | "shown">("idle");
+  const [state, setState] = useState<"idle" | "shown">("idle");
   useEffect(() => {
     const el = ref.current;
     if (!el || !("IntersectionObserver" in window)) return;
-    const rect = el.getBoundingClientRect();
-    if (rect.top < window.innerHeight) { setState("shown"); return; }
-    setState("armed");
-    const io = new IntersectionObserver(([entry]) => { if (entry?.isIntersecting) { setState("shown"); io.disconnect(); } }, { rootMargin: "0px 0px -10% 0px" });
+    if (el.getBoundingClientRect().top < window.innerHeight) return;
+    const io = new IntersectionObserver(([entry]) => { if (entry?.isIntersecting) { setState("shown"); io.disconnect(); } });
     io.observe(el);
     return () => io.disconnect();
   }, []);
-  return <Tag ref={ref} data-reveal={state} style={{ transitionDelay: `${delay}ms` }} className={`reveal ${className}`}>{children}</Tag>;
+  return <Tag ref={ref} data-reveal={state} style={{ animationDelay: `${Math.min(delay, 160)}ms` }} className={`reveal ${className}`}>{children}</Tag>;
 }

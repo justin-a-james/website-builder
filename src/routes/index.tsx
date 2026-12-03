@@ -1,9 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import heroSpeed from "@/assets/hero-speed.jpg";
 import { jsonLd, pageHead, websiteSchema } from "@/lib/site";
-import { services } from "@/lib/services";
-import { projectPriceSignal } from "@/lib/project-offer";
+import { services, moreServices } from "@/lib/services";
+import { projectPriceSignal, projectTrustFacts } from "@/lib/project-offer";
 import { Button } from "@/components/ui/button";
 import { Arrow } from "@/components/site/brand";
 import { useSiteInquiry } from "@/components/site/layout";
@@ -43,18 +43,20 @@ function Index() {
   const startProject = useSiteInquiry();
   const parallaxRef = useHeroParallax();
   const lines = ["Ideas built", "at full speed."];
+  const [allServices, setAllServices] = useState(false);
+  const serviceRows = allServices ? [...services, ...moreServices] : services;
   return (
     <>
       <section data-hero className="relative min-h-[92vh] overflow-x-clip px-5 pb-12 pt-5 sm:px-8 lg:px-14 lg:pb-16">
         <div className="speed-line absolute right-0 top-0 h-full w-[42%] bg-brand" />
         <div aria-hidden="true" className="h-[65px] md:h-[61px]" />
-        <div className="relative z-10 flex min-h-[calc(92vh-92px)] flex-col justify-end pt-24">
-          <div className="my-auto w-full overflow-hidden rounded-[1.5rem] py-0 ring-1 ring-ink/10">
-            <div ref={parallaxRef} className="hero-parallax">
-              <img src={heroSpeed} alt="Long-exposure red and black motion streaks racing across a warm paper background" width={1600} height={800} loading="eager" fetchPriority="high" className="h-[20vh] w-full object-cover object-center sm:h-[26vh] lg:h-[30vh]" />
+        <div className="relative z-10 flex min-h-[calc(92vh-92px)] flex-col justify-end pt-10 lg:pt-12">
+          <div className="relative min-h-[20vh] w-full flex-1 overflow-hidden rounded-[1.5rem] ring-1 ring-ink/10 sm:min-h-[26vh] lg:min-h-[30vh]">
+            <div ref={parallaxRef} className="hero-parallax absolute inset-0">
+              <img src={heroSpeed} alt="Long-exposure red and black motion streaks racing across a warm paper background" width={1600} height={800} loading="eager" fetchPriority="high" className="h-full w-full object-cover object-center" />
             </div>
           </div>
-          <p className="hero-enter mb-5 mt-8 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] text-ink/55"><span className="h-px w-10 bg-brand" />Web design &amp; development · Nationwide</p>
+          <p className="hero-enter mb-4 mt-6 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] text-ink/55"><span className="h-px w-10 bg-brand" />Web design &amp; development · Nationwide</p>
           <h1 className="max-w-[1100px] text-[clamp(4.2rem,11vw,10rem)] font-semibold leading-[0.82] tracking-[-0.075em]">
             <span className="title-line title-line-left"><span>{lines[0]}</span></span>
             <span className="title-line title-line-right pl-[10vw]"><span>at <span className="text-brand">full speed.</span></span></span>
@@ -66,6 +68,7 @@ function Index() {
                 <Button variant="site" size="site" onClick={startProject} className="min-h-11 rounded-full bg-ink px-6 py-4 text-xs font-bold uppercase tracking-[0.14em] text-snow motion-safe:transition-transform motion-safe:hover:-translate-y-0.5">Start a project <Arrow /></Button>
                 <Link to="/services" className="inline-flex min-h-11 items-center gap-3 text-xs font-bold uppercase tracking-[0.14em] text-ink underline decoration-brand underline-offset-8">See services <span aria-hidden="true">→</span></Link>
               </div>
+              <p data-testid="hero-trust" className="hero-enter max-w-full text-xs font-bold uppercase leading-relaxed tracking-[0.16em] md:text-right">{projectTrustFacts.join(" · ")}</p>
               <div className="hero-enter flex items-center gap-3 text-xs font-bold uppercase tracking-[0.16em]">
                 <span className="relative flex size-2"><span className="absolute inline-flex size-full motion-safe:animate-ping rounded-full bg-brand opacity-40" /><span className="relative inline-flex size-2 rounded-full bg-brand" /></span>
                 Now booking new projects
@@ -87,12 +90,12 @@ function Index() {
           <Reveal>
             <p className={`${eyebrow} text-brand-on-dark`}>What we do</p>
             <h2 id="services-heading" className="max-w-md text-5xl font-semibold leading-[0.95] tracking-[-0.055em] sm:text-7xl">From first thought to finish line.</h2>
-            <Link to="/services" className="mt-8 inline-flex items-center gap-3 text-xs font-bold uppercase tracking-[0.14em] text-snow underline decoration-brand underline-offset-8">See all services <span aria-hidden="true">→</span></Link>
+            <Button variant="site" size="site" type="button" onClick={() => setAllServices((v) => !v)} aria-expanded={allServices} aria-controls="services-list" className="mt-8 inline-flex min-h-11 items-center gap-3 text-xs font-bold uppercase tracking-[0.14em] text-snow underline decoration-brand underline-offset-8">{allServices ? "Show fewer services" : "See all services"} <span aria-hidden="true" className="inline-block">{allServices ? "↑" : "↓"}</span></Button>
             <p className="mt-5 text-sm leading-relaxed text-snow/80">{projectPriceSignal}</p>
           </Reveal>
-          <div className="self-center border-t border-snow/20">
-            {services.map((service, i) => (
-              <Reveal as="article" delay={i * 90} key={service.number} className="group grid gap-5 border-b border-snow/20 py-8 sm:grid-cols-[80px_1fr_1fr] sm:py-10">
+          <div id="services-list" className="self-center border-t border-snow/20">
+            {serviceRows.map((service, i) => (
+              <Reveal as="article" delay={Math.min(i, 2) * 80} key={service.number} className="group grid gap-5 border-b border-snow/20 py-8 sm:grid-cols-[80px_1fr_1fr] sm:py-10">
                 <span className="font-mono text-xs text-brand-on-dark">{service.number}</span>
                 <h3 className="text-2xl font-semibold tracking-[-0.03em]">{service.title}</h3>
                 <p className="text-sm leading-relaxed text-snow/60">{service.text}</p>

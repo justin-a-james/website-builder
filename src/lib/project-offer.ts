@@ -1,4 +1,5 @@
 export const projectStartingPrice = 15000;
+export const projectTrustFacts = [`Projects start at $${projectStartingPrice / 1000}k`, 'First reply within 2 working days', 'Nationwide / remote'];
 export const projectPriceSignal = `Projects typically start at $${projectStartingPrice / 1000}k.`;
 
 export const inquirySteps = [

@@ -27,3 +27,10 @@ export const services = [
     ],
   },
 ] as const;
+
+/** Additional rows revealed by the homepage "See all services" toggle. */
+export const moreServices = [
+  { number: "04", title: "SEO & performance", text: "Search-ready structure and fast load times, built into the foundation from day one." },
+  { number: "05", title: "Content & CMS", text: "Clear page content and an editing setup your team can keep up to date." },
+  { number: "06", title: "Launch & ongoing support", text: "A smooth launch and handover, with support to keep your site moving forward." },
+] as const;

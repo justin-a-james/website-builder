@@ -21,3 +21,4 @@
 - Use Radix dialog primitives for inquiry focus containment and dismissal, with SiteLayout restoring the captured opener; keep sending logic unchanged to preserve delivery behavior.
 - Keep bounded mailto fallback construction in a browser-safe inquiry-form helper so failure paths share one encoding implementation.
 - Share pricing, homepage process and FAQs through project-offer data, deriving FAQ structured data from the displayed entries so offer changes stay consistent.
+- Keep scroll reveals visible by default and play only a short one-off entrance animation on entry, so observer or script failures never leave content faded.
