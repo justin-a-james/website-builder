@@ -68,7 +68,7 @@ export function FeaturedCarousel() {
       <div className="mb-10 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
         <div>
           <p className="mb-4 text-xs font-bold uppercase tracking-[0.2em] text-brand-text">How we work</p>
-          <h2 id="featured-heading" className="text-5xl font-semibold leading-[0.95] tracking-[-0.055em] sm:text-6xl">How a project moves.</h2>
+          <h2 id="featured-heading" className="text-4xl font-semibold leading-[1.02] tracking-[-0.045em] sm:text-5xl">How a project moves.</h2>
           <Link to="/process" className="mt-6 inline-flex min-h-11 items-center gap-3 text-xs font-bold uppercase tracking-[0.14em] text-ink underline decoration-brand underline-offset-8">See the full process <span aria-hidden="true">→</span></Link>
         </div>
         <div className="flex items-center gap-3">
@@ -87,8 +87,8 @@ export function FeaturedCarousel() {
                 <div className="p-6">
                   <p className="mb-3 text-xs font-bold uppercase tracking-[0.16em] text-brand-text">{card.label}</p>
                   <h3 className={`${isOpen ? "text-3xl" : "text-xl"} font-semibold tracking-[-0.03em]`}>{card.title}</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-ink/70">{card.summary}</p>
-                  {isOpen && <p id={`${card.id}-more`} className="mt-4 text-sm leading-relaxed text-ink/70">{card.expanded}</p>}
+                  <p className="mt-3 text-sm leading-relaxed text-ink/80">{card.summary}</p>
+                  {isOpen && <p id={`${card.id}-more`} className="mt-4 text-sm leading-relaxed text-ink/80">{card.expanded}</p>}
                   <Button variant="site" size="site" type="button" onClick={() => setExpanded(isOpen ? null : card.id)} aria-expanded={isOpen} className="mt-5 min-h-11 text-xs font-bold uppercase tracking-[0.14em] underline decoration-brand underline-offset-8">{isOpen ? "Close" : "Expand"}<span className="sr-only">: {card.title}</span></Button>
                 </div>
               </div>

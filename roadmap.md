@@ -26,7 +26,7 @@
 - [x] Add About page with approved content and navigation.
 - [x] Add route metadata, Organization data and branded 1200×630 share artwork.
 - [x] Add About routing test and verify desktop/mobile flows and build status.
-- [ ] Complete public URL, absolute SEO URLs, /sitemap.xml server route listing /, /services, /about and /contact, and robots Sitemap directive (blocked: not published; sitemap installation requires a public origin). Static robots.txt contains a clear TODO.
+- [ ] Complete public URL, absolute SEO URLs, /sitemap.xml server route listing /, /services, /work, /process, /insights, /about and /contact, and robots Sitemap directive (blocked: not published; sitemap installation requires a public origin). Static robots.txt contains a clear TODO.
 
 # Homepage publication content
 - [x] Replace Selected work with the previously approved in-house project and decorative artwork.
@@ -43,3 +43,11 @@
 - [x] Add Starting points to /services and list all six services there.
 - [x] Show the six FAQs with their structured data on /contact.
 - [x] Desktop and 375px mobile, nav active states, footer links and inquiry modal verified in the browser; 21 tests and automatic build pass.
+
+# Insights, Work, audiences, restraint and footer
+- [x] Add /insights with three grounded articles, a homepage "Our thinking" teaser, nav link, metadata, structured data and route test.
+- [x] Add /work and a homepage "Selected work" section with one in-house story (the MOD 12 website, confirmed by the user) and a reserved client slot.
+- [x] Add the "Who we work with" strip to the homepage and /about.
+- [x] Red only as an accent outside the homepage About band; calmer H2 sizes; higher body contrast; capped paragraph widths.
+- [x] Rework the footer into Services, Company and Contact columns; add Insights and Work to header and mobile menu.
+- [x] 28 tests and automatic build pass; desktop, 1024px, 800px and 375px checks (overflow, nav active states, footer links, Insights cards, Work slot, inquiry modal) pass in the browser.

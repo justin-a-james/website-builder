@@ -24,3 +24,7 @@
 - Keep scroll reveals visible by default and play only a short one-off entrance animation on entry, so observer or script failures never leave content faded.
 - Build the Services page and Service structured data from allServices in src/lib/services.ts so they always match the homepage toggle.
 - Derive the /process page and its HowTo structured data from the shared inquiry steps in project-offer data; show the FAQ accordion and FAQPage data together on /contact.
+- Keep Insights articles, the Work story and the audience lines as data in src/lib (insights, work, audiences) built from the shared offer and services copy, so no page states a claim the approved data lacks.
+- Render Insights cards, the Work story and the audience strip from src/components/site/cards.tsx so the homepage teasers and their full pages share one pattern.
+- List header and mobile-menu links from src/components/site/nav.ts, and show the desktop nav from the lg breakpoint so six links never crowd the header.
+- Use brand red only as an accent (rules, links, buttons) outside the homepage About band; section backgrounds alternate ink, paper and cream.
