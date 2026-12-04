@@ -1,3 +1,7 @@
+# Footer and legal pages
+- [x] Add Privacy Policy and Terms drafts, footer legal links, a configurable LinkedIn placeholder and Back to top; retain service anchors, project CTA and contact email without changing the inquiry form.
+- [x] Verify both legal pages, every footer link, desktop/375px layouts, 37 route/regression tests and automatic build.
+
 # Distinct card graphics
 - [x] Replace repeated process/principle artwork with six distinct diagrams and Insights artwork with three article-specific typographic posters; keep swirl art in the hero only.
 - [x] Verified decorative accessibility, fixed 176px graphic heights, six distinct carousel diagrams, expansion and article navigation, desktop/375px layouts without overflow, all 30 regression tests and automatic build. Contact-form work remains deferred at the user's request.

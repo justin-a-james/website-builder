@@ -2,6 +2,7 @@ import { Button } from "@/components/ui/button";
 import { Link } from "@tanstack/react-router";
 import { CONTACT_EMAIL } from "@/lib/inquiry";
 import { allServices } from "@/lib/services";
+import { LINKEDIN_URL } from "@/lib/site";
 import { Arrow, Wordmark } from "./brand";
 import { companyNav } from "./nav";
 import { SecondaryCtas } from "./secondary-ctas";
@@ -33,15 +34,23 @@ export function SiteFooter({ onStartProject }: { onStartProject: () => void }) {
             <h2 className={columnHeading}>Contact</h2>
             <a href={`mailto:${CONTACT_EMAIL}`} className="inline-flex min-h-11 items-center break-all text-lg underline decoration-brand underline-offset-4">{CONTACT_EMAIL}</a>
             <p className="mt-2 text-xs font-semibold uppercase tracking-[0.14em] text-snow/80">Nationwide / Remote</p>
+            <a href={LINKEDIN_URL} target="_blank" rel="noreferrer" aria-label="LinkedIn (opens in a new tab)" className={`${footerLink} mt-4 gap-2 text-sm font-semibold`}>LinkedIn <span aria-hidden="true">↗</span></a>
             <div className="mt-6 flex flex-col items-start gap-4"><SecondaryCtas dark /></div>
           </div>
         </div>
-        <div className="mt-8 flex flex-col gap-5 text-xs font-semibold uppercase tracking-[0.14em] text-snow/80 sm:flex-row sm:items-center sm:justify-between">
-          <div className="text-snow">
-            <Wordmark />
+        <div className="mt-8 flex flex-col gap-6 text-xs font-semibold uppercase tracking-[0.14em] text-snow/80 lg:flex-row lg:items-end lg:justify-between">
+          <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:gap-8">
+            <div className="text-snow"><Wordmark /></div>
+            <span>Nationwide group</span>
+            <span>© {new Date().getFullYear()} MOD 12</span>
           </div>
-          <span>Nationwide group</span>
-          <span>© {new Date().getFullYear()} MOD 12</span>
+          <nav aria-label="Legal and page navigation">
+            <ul className="flex flex-wrap gap-x-6 gap-y-2">
+              <li><Link to="/privacy" className={`${footerLink} min-h-11`}>Privacy Policy</Link></li>
+              <li><Link to="/terms" className={`${footerLink} min-h-11`}>Terms</Link></li>
+              <li><a href="#top" className={`${footerLink} min-h-11 gap-2`}>Back to top <span aria-hidden="true">↑</span></a></li>
+            </ul>
+          </nav>
         </div>
       </footer>
 ); }

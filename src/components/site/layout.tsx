@@ -26,7 +26,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
   };
   return (
     <SiteInquiryContext.Provider value={startProject}>
-    <div className="relative overflow-hidden bg-paper text-ink">
+    <div id="top" className="relative overflow-hidden bg-paper text-ink">
       <a href="#main" className="skip-link">Skip to content</a>
       <SiteHeader menuOpen={menuOpen} menuButtonRef={menuButtonRef} onStartProject={startProject} onOpenMenu={() => setMenuOpen(true)} />
       <main id="main" tabIndex={-1} className="bg-paper text-ink outline-none">{children}</main>

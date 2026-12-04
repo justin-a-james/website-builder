@@ -42,4 +42,12 @@ describe("App routing", () => {
     const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
     expect(router.matchRoutes("/work").at(-1)?.routeId).toBe("/work");
   });
+  it("matches the Privacy Policy page at /privacy", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+    expect(router.matchRoutes("/privacy").at(-1)?.routeId).toBe("/privacy");
+  });
+  it("matches the Terms of Use page at /terms", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+    expect(router.matchRoutes("/terms").at(-1)?.routeId).toBe("/terms");
+  });
 });
