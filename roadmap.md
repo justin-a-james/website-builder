@@ -71,3 +71,8 @@
 
 # Insights article pages
 - [x] Give each Insights article its own page at /insights/[slug] with full content, contents list, byline, publish date, calculated read time and closing CTA; link index and homepage cards to them.
+
+# Launch polish
+- [x] Homepage title, relative canonical and og:url on every page, brand favicon; share-image tags stay off until the public URL is set (waits on publication).
+- [x] Carousel renders without a first-paint fade or layout swap; reveal and hero entrances shortened; small hero labels darkened to pass AA.
+- [ ] "Edit with Lovable" badge: a project setting, not code; left for the owner to switch off.

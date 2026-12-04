@@ -15,7 +15,8 @@
 - Keep inquiry-modal extraction behavior-identical and leave src/lib/inquiry.ts untouched during presentation changes.
 - Use the site's neutral Button variant and size for existing controls so extraction preserves their original appearance.
 - Use a brand-colored outline for site Button focus indicators so the shared variant works on both light and dark sections without offset halos.
-- Centralize public URL and leaf metadata in src/lib/site.ts; keep the URL empty until publication and defer absolute image tags and sitemap setup rather than use preview URLs.
+- Centralize public URL and leaf metadata in src/lib/site.ts; emit self-referencing canonical and og:url as relative paths until the public URL is set, and defer absolute image tags and sitemap setup rather than use preview URLs.
+- Render every carousel card on the server and choose the visible ones with breakpoint classes, animating only after a slide change, so nothing swaps or fades in on first paint.
 - Keep one main landmark in SiteLayout; content routes return sections and share its inquiry context rather than create another modal.
 - Share service content through src/lib/services.ts so the home teaser, full services page and structured data stay aligned.
 - Keep the header out of document flow and pin it only after the route's data-hero section; manage drawer keyboard focus and body scrolling independently of inquiry behavior.

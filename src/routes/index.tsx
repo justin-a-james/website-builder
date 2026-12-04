@@ -15,7 +15,7 @@ import { WorkProjects } from "@/components/site/work-projects";
 import { SecondaryCtas } from "@/components/site/secondary-ctas";
 import { insights } from "@/lib/insights";
 
-const TITLE = "MOD 12 — Web Design & Development";
+const TITLE = "MOD 12 | Web Design & Development";
 
 export const Route = createFileRoute("/")({
   head: () => ({ ...pageHead("/", TITLE, "MOD 12 is a web design and development group with members across the country. Thoughtful strategy, distinctive design and fast websites for ambitious brands."), scripts: [jsonLd(websiteSchema)] }),
@@ -73,7 +73,7 @@ function Index() {
               <img src={heroSpeed} alt="Long-exposure red and black motion streaks racing across a warm paper background" width={1600} height={800} loading="eager" fetchPriority="high" className="h-full w-full object-cover object-center" />
             </div>
           </div>
-          <p className="hero-enter mb-4 mt-6 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] text-ink/55"><span className="h-px w-10 bg-brand" />Web design &amp; development · Nationwide</p>
+          <p className="hero-enter mb-4 mt-6 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] text-ink/80"><span className="h-px w-10 bg-brand" />Web design &amp; development · Nationwide</p>
           <h1 className="max-w-[1100px] text-[clamp(4.2rem,11vw,10rem)] font-semibold leading-[0.82] tracking-[-0.075em]">
             <span className="title-line title-line-left"><span>{lines[0]}</span></span>
             <span className="title-line title-line-right pl-[10vw]"><span>at <span className="text-brand">full speed.</span></span></span>

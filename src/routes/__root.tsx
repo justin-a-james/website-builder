@@ -20,7 +20,7 @@ function NotFoundComponent() {
   return (
     <section data-hero className="relative min-h-[80vh] bg-paper px-5 pb-24 pt-44 text-ink sm:px-8 lg:px-14 lg:pt-56">
       <div aria-hidden="true" className="speed-line absolute right-0 top-0 h-full w-[42%] bg-brand" />
-      <div className="relative z-10"><p className="mb-6 text-xs font-bold uppercase tracking-[0.2em] text-brand-text">404 · Page not found</p><h1 className="max-w-5xl text-5xl font-semibold leading-[0.95] sm:text-7xl lg:text-8xl">A wrong turn.<br /><span className="text-brand">Keep moving.</span></h1><p className="mt-9 max-w-xl border-t border-ink/15 pt-6 text-lg leading-relaxed text-ink/65">This page doesn't exist or has moved. Let's get you back on track.</p><nav aria-label="Page not found" className="mt-9 flex flex-wrap gap-6 text-xs font-bold uppercase tracking-[0.14em]"><Link to="/" className="underline decoration-brand underline-offset-8">Home →</Link><Link to="/services" className="underline decoration-brand underline-offset-8">Services →</Link><Link to="/contact" className="underline decoration-brand underline-offset-8">Contact →</Link></nav></div>
+      <div className="relative z-10"><p className="mb-6 text-xs font-bold uppercase tracking-[0.2em] text-brand-text">404 · Page not found</p><h1 className="max-w-5xl text-5xl font-semibold leading-[0.95] sm:text-7xl lg:text-8xl">A wrong turn.<br /><span className="text-brand">Keep moving.</span></h1><p className="mt-9 max-w-xl border-t border-ink/15 pt-6 text-lg leading-relaxed text-ink/80">This page doesn't exist or has moved. Let's get you back on track.</p><nav aria-label="Page not found" className="mt-9 flex flex-wrap gap-6 text-xs font-bold uppercase tracking-[0.14em]"><Link to="/" className="underline decoration-brand underline-offset-8">Home →</Link><Link to="/services" className="underline decoration-brand underline-offset-8">Services →</Link><Link to="/contact" className="underline decoration-brand underline-offset-8">Contact →</Link></nav></div>
     </section>
   );
 }
@@ -81,7 +81,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
       { rel: "apple-touch-icon", href: "/apple-touch-icon.png", sizes: "180x180" },
     ],
     scripts: [jsonLd(professionalService)],

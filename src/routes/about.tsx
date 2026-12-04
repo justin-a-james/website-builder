@@ -3,7 +3,7 @@ import { breadcrumbSchema, jsonLd, pageHead } from "@/lib/site";
 import { AudienceStrip } from "@/components/site/cards";
 
 export const Route = createFileRoute("/about")({
-  head: () => ({ ...pageHead("/about", "About — MOD 12", "Meet MOD 12, a web design and development group with members across the country. Direct collaboration, thoughtful web design and performance-minded development for businesses everywhere."), scripts: [jsonLd(breadcrumbSchema('/about', 'About'))] }),
+  head: () => ({ ...pageHead("/about", "About MOD 12 — A Nationwide Web Design & Development Group", "Meet MOD 12, a web design and development group with members across the country. Direct collaboration, thoughtful web design and performance-minded development for businesses everywhere."), scripts: [jsonLd(breadcrumbSchema('/about', 'About'))] }),
   component: About,
 });
 
@@ -20,7 +20,7 @@ function About() {
       <section data-hero className="relative px-5 pb-20 pt-44 sm:px-8 sm:pb-24 lg:px-14 lg:pb-32 lg:pt-56">
         <div aria-hidden="true" className="speed-line absolute right-0 top-0 h-full w-[42%] bg-brand" />
         <div className="relative z-10">
-          <p className="mb-6 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] text-ink/55"><span className="h-px w-10 bg-brand" />About MOD 12</p>
+          <p className="mb-6 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] text-ink/80"><span className="h-px w-10 bg-brand" />About MOD 12</p>
           <h1 className="max-w-5xl text-5xl font-semibold leading-[0.95] tracking-[-0.055em] sm:text-7xl lg:text-8xl">One group.<br />Across the country.<br /><span className="text-brand">Real momentum.</span></h1>
           <p className="mt-9 max-w-xl border-t border-ink/15 pt-6 text-lg leading-relaxed text-ink/80">A web design and development group with members across the country. For small businesses, startups and established brands ready to move forward.</p>
         </div>

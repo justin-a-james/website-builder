@@ -22,7 +22,8 @@ export function pageHead(path: string, title: string, description: string) {
       { property: "og:title", content: title },
       { property: "og:description", content: description },
       { property: "og:type", content: "website" },
-      ...(SITE_URL ? [{ property: "og:url", content: siteUrl(path) }] : []),
+      // Relative until SITE_URL is set; crawlers resolve it against the host they requested.
+      { property: "og:url", content: siteUrl(path) },
       { name: "twitter:card", content: "summary_large_image" },
       // Image tags require an absolute public URL. Activate them once SITE_URL is known.
       ...(SITE_URL ? [
@@ -30,7 +31,7 @@ export function pageHead(path: string, title: string, description: string) {
         { name: "twitter:image", content: siteUrl(DEFAULT_OG_IMAGE) },
       ] : []),
     ],
-    links: SITE_URL ? [{ rel: "canonical", href: siteUrl(path) }] : [],
+    links: [{ rel: "canonical", href: siteUrl(path) }],
   };
 }
 
@@ -38,7 +39,7 @@ export const professionalService = {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
   name: SITE_NAME,
-  ...(SITE_URL ? { url: SITE_URL, logo: siteUrl("/favicon.ico") } : {}),
+  ...(SITE_URL ? { url: SITE_URL, logo: siteUrl("/apple-touch-icon.png") } : {}),
    email: CONTACT_EMAIL,
   areaServed: "Worldwide",
 };

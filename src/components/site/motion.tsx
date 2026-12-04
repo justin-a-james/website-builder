@@ -28,5 +28,5 @@ export function Reveal({ as: Tag = "div", className = "", delay = 0, children }:
     io.observe(el);
     return () => io.disconnect();
   }, []);
-  return <Tag ref={ref} data-reveal={state} style={{ animationDelay: `${Math.min(delay, 160)}ms` }} className={`reveal ${className}`}>{children}</Tag>;
+  return <Tag ref={ref} data-reveal={state} style={{ animationDelay: `${Math.min(delay, 80)}ms` }} className={`reveal ${className}`}>{children}</Tag>;
 }
