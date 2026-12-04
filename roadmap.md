@@ -68,3 +68,6 @@
 - [x] Red only as an accent outside the homepage About band; calmer H2 sizes; higher body contrast; capped paragraph widths.
 - [x] Rework the footer into Services, Company and Contact columns; add Insights and Work to header and mobile menu.
 - [x] 28 tests and automatic build pass; desktop, 1024px, 800px and 375px checks (overflow, nav active states, footer links, Insights cards, Work slot, inquiry modal) pass in the browser.
+
+# Insights article pages
+- [x] Give each Insights article its own page at /insights/[slug] with full content, contents list, byline, publish date, calculated read time and closing CTA; link index and homepage cards to them.

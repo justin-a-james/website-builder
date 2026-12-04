@@ -8,15 +8,16 @@ export const sectionHeadingClass = "text-4xl font-semibold leading-[1.02] tracki
 export const textLinkClass = "inline-flex min-h-11 items-center gap-3 text-xs font-bold uppercase tracking-[0.14em] underline decoration-brand underline-offset-8";
 
 /** The one card pattern for Insights: artwork, kicker, title, then a type + read time meta line. */
-export function InsightCard({ insight, headingLevel: Heading = "h3" }: { insight: Insight; headingLevel?: "h2" | "h3" }) {
+export function InsightCard({ insight, headingLevel: Heading = "h3", showSummary = false }: { insight: Insight; headingLevel?: "h2" | "h3"; showSummary?: boolean }) {
   return (
     <article className="group relative flex h-full flex-col overflow-hidden rounded-[1.5rem] bg-cream ring-1 ring-ink/10 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-brand">
       <InsightGraphic slug={insight.slug} />
       <div className="flex flex-1 flex-col p-6">
         <p className="mb-3 text-xs font-bold uppercase tracking-[0.16em] text-brand-text">{insight.kicker}</p>
         <Heading className="text-2xl font-semibold leading-tight tracking-[-0.03em]">
-          <Link to="/insights" hash={insight.slug} className="outline-none after:absolute after:inset-0 group-hover:underline group-hover:decoration-brand group-hover:underline-offset-4">{insight.title}</Link>
+          <Link to="/insights/$slug" params={{ slug: insight.slug }} className="outline-none after:absolute after:inset-0 group-hover:underline group-hover:decoration-brand group-hover:underline-offset-4">{insight.title}</Link>
         </Heading>
+        {showSummary && <p className="mt-4 text-sm leading-relaxed text-ink/80">{insight.summary}</p>}
         <p className="mt-auto pt-6 text-xs font-semibold uppercase tracking-[0.14em] text-ink/80">{INSIGHT_TYPE} · {insight.readTime}</p>
       </div>
     </article>

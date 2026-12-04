@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { audiences } from "@/lib/audiences";
-import { insights, insightSchemas } from "@/lib/insights";
+import { countWords, findInsight, insights, insightSchemas, WORDS_PER_MINUTE } from "@/lib/insights";
 import { selectedProjects, workProjects, workStory } from "@/lib/work";
 import { companyNav, siteNav } from "@/components/site/nav";
 
@@ -11,6 +11,29 @@ describe("Insights", () => {
     expect(insights.map((insight) => insight.title)).toEqual(["What a $15k website actually includes", "One to three months: what sets the timeline", "You own everything at launch"]);
     expect(insights.every((insight) => /^\d+ min read$/.test(insight.readTime))).toBe(true);
     expect(insightSchemas.map((schema) => schema.headline)).toEqual(insights.map((insight) => insight.title));
+  });
+  it("gives every article 500-800 words and a read time calculated from that count", () => {
+    for (const insight of insights) {
+      expect(insight.wordCount).toBe(countWords(insight.sections));
+      expect(insight.wordCount).toBeGreaterThanOrEqual(500);
+      expect(insight.wordCount).toBeLessThanOrEqual(800);
+      expect(insight.readTime).toBe(`${Math.ceil(insight.wordCount / WORDS_PER_MINUTE)} min read`);
+      expect(insight.readTime).not.toBe("1 min read");
+    }
+  });
+  it("gives every article a publish date, unique section anchors and a slug lookup", () => {
+    for (const insight of insights) {
+      expect(insight.publishedAt).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      expect(new Set(insight.sections.map((section) => section.id)).size).toBe(insight.sections.length);
+      expect(findInsight(insight.slug)).toBe(insight);
+    }
+    expect(findInsight("missing")).toBeUndefined();
+  });
+  it("states no figures beyond the approved offer and no client claims", () => {
+    const text = allText(insights.map((insight) => insight.sections));
+    expect(text.match(/\d+/g) ?? []).toEqual(expect.arrayContaining(["15"]));
+    expect((text.match(/\d+/g) ?? []).every((number) => number === "15")).toBe(true);
+    expect(text).not.toMatch(/%|testimonial|our clients|draft genius|sarasota/i);
   });
   it("mentions no price other than the $15k start", () => {
     const prices = allText([insights, workStory, audiences]).match(/\$\s?\d[\d,.]*k?/g) ?? [];
