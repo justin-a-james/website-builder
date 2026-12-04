@@ -12,6 +12,7 @@ import { FeaturedCarousel } from "@/components/site/featured-carousel";
 import { Reveal, usePrefersReducedMotion } from "@/components/site/motion";
 import { AudienceStrip, InsightCard, sectionHeadingClass, textLinkClass } from "@/components/site/cards";
 import { WorkProjects } from "@/components/site/work-projects";
+import { SecondaryCtas } from "@/components/site/secondary-ctas";
 import { insights } from "@/lib/insights";
 
 const TITLE = "MOD 12 — Web Design & Development";
@@ -82,7 +83,7 @@ function Index() {
             <div className="flex flex-col items-start gap-5 md:items-end">
               <div className="hero-enter flex flex-wrap items-center gap-x-6 gap-y-4">
                 <Button variant="site" size="site" onClick={startProject} className="min-h-11 rounded-full bg-ink px-6 py-4 text-xs font-bold uppercase tracking-[0.14em] text-snow motion-safe:transition-transform motion-safe:hover:-translate-y-0.5">Start a project <Arrow /></Button>
-                <Link to="/services" className="inline-flex min-h-11 items-center gap-3 text-xs font-bold uppercase tracking-[0.14em] text-ink underline decoration-brand underline-offset-8">See services <span aria-hidden="true">→</span></Link>
+                <SecondaryCtas />
               </div>
               <p data-testid="hero-trust" className="hero-enter max-w-full text-xs font-bold uppercase leading-relaxed tracking-[0.16em] md:text-right">{projectTrustFacts.join(" · ")}</p>
               <div className="hero-enter flex items-center gap-3 text-xs font-bold uppercase tracking-[0.16em]">

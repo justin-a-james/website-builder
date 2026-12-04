@@ -12,6 +12,10 @@
 - [x] Keep the red band and headline; add two-column bio/portrait placeholders and three unfilled credentials without invented personal facts.
 - [x] Verify desktop/375px presentation with no overflow, all 30 tests and automatic build; commit.
 
+# Secondary CTAs
+- [x] Add shared booking-placeholder and contact teardown links to hero, footer and mobile menu; retain primary project buttons and label the large footer CTA.
+- [x] Verify booking and teardown links, hero/footer modal opening and focus restoration, desktop/375px layout, all 30 tests and automatic build; commit.
+
 # Accessibility review follow-up
 - [x] Correct visual validation focus order and Scope error attributes.
 - [x] Improve small brand text on ink (measured 5.47:1) and remove mismatched button focus offsets.
