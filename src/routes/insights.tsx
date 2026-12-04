@@ -26,9 +26,8 @@ function Insights() {
 
       <section aria-label="All articles" className="px-5 pb-20 sm:px-8 lg:px-14 lg:pb-28">
         <ul className="grid gap-6 md:grid-cols-3">
-          {insights.map((insight, index) => <li key={insight.slug}><InsightCard insight={insight} index={index} headingLevel="h2" /></li>)}
+          {insights.map((insight) => <li key={insight.slug}><InsightCard insight={insight} headingLevel="h2" /></li>)}
         </ul>
-        <p className="mt-6 text-xs leading-relaxed text-ink/80">Card images are decorative MOD 12 brand artwork, not project screenshots.</p>
       </section>
 
       {insights.map((insight, index) => (

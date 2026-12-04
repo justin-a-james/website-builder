@@ -1,3 +1,7 @@
+# Distinct card graphics
+- [x] Replace repeated process/principle artwork with six distinct diagrams and Insights artwork with three article-specific typographic posters; keep swirl art in the hero only.
+- [x] Verified decorative accessibility, fixed 176px graphic heights, six distinct carousel diagrams, expansion and article navigation, desktop/375px layouts without overflow, all 30 regression tests and automatic build. Contact-form work remains deferred at the user's request.
+
 # MOD 12 group identity
 - [x] Remove the featured project and replace its Work link with Contact.
 - [x] Replace personal and local-location claims with MOD 12's nationwide group identity.

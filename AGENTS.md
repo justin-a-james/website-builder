@@ -30,3 +30,4 @@
 - Keep case-study fields in src/lib/work.ts, with null for unfilled screenshots, scores, stack and results; cap the shared presentation at three projects to avoid invented evidence or extra slots.
 - List header and mobile-menu links from src/components/site/nav.ts, and show the desktop nav from the lg breakpoint so six links never crowd the header.
 - Use brand red only as an accent (rules, links, buttons) outside the homepage About band; section backgrounds alternate ink, paper and cream.
+- Share decorative card diagrams and article-keyed typographic posters through card-graphics.tsx with fixed-height SVG viewports and semantic color tokens, so cards never wait on image loading and artwork stays consistent across pages.

@@ -1,25 +1,26 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
-import heroSpeed from "@/assets/hero-speed.jpg";
-import heroSpeedAlt from "@/assets/hero-speed-alt.jpg";
 import { Button } from "@/components/ui/button";
 import { inquirySteps } from "@/lib/project-offer";
+import { ProcessGraphic, type ProcessGraphicKind } from "./card-graphics";
 import { usePrefersReducedMotion } from "./motion";
 
-const processCards = inquirySteps.map(({ title, summary, expanded }) => ({
+const stepGraphics: Record<string, ProcessGraphicKind> = { "01": "inquiry", "02": "scoping", "03": "build" };
+const processCards = inquirySteps.map(({ number, title, summary, expanded }) => ({
   label: "Process",
+  graphic: stepGraphics[number] ?? "build",
   title,
   summary,
   expanded,
 }));
 
-const principleCards = [
-  { label: "Principle", title: "Direct collaboration", summary: "Work directly with MOD 12 on your site.", expanded: "A direct line, from the first conversation to launch." },
-  { label: "Principle", title: "Built to perform", summary: "Performance and search are part of the plan from day one.", expanded: "Not a checklist saved for the finish line." },
-  { label: "Principle", title: "You own everything", summary: "Your code, content and accounts are yours at launch.", expanded: "No lock-in. Just a solid foundation to move forward." },
+const principleCards: { label: string; title: string; summary: string; expanded: string; graphic: ProcessGraphicKind }[] = [
+  { label: "Principle", graphic: "collaboration", title: "Direct collaboration", summary: "Work directly with MOD 12 on your site.", expanded: "A direct line, from the first conversation to launch." },
+  { label: "Principle", graphic: "performance", title: "Built to perform", summary: "Performance and search are part of the plan from day one.", expanded: "Not a checklist saved for the finish line." },
+  { label: "Principle", graphic: "ownership", title: "You own everything", summary: "Your code, content and accounts are yours at launch.", expanded: "No lock-in. Just a solid foundation to move forward." },
 ];
 
-const cards = [...processCards, ...principleCards].map((card, i) => ({ ...card, id: `featured-${i + 1}`, image: i % 2 ? heroSpeedAlt : heroSpeed }));
+const cards = [...processCards, ...principleCards].map((card, i) => ({ ...card, id: `featured-${i + 1}` }));
 
 const AUTO_MS = 7000;
 
@@ -83,7 +84,7 @@ export function FeaturedCarousel() {
           return (
             <li key={card.id} role="group" aria-roledescription="slide" aria-label={`${page * perPage + i + 1} of ${cards.length}`} className={`carousel-card overflow-hidden rounded-[1.5rem] bg-cream ring-1 ring-ink/10 ${isOpen ? "md:col-span-3" : ""}`}>
               <div className={isOpen ? "grid md:grid-cols-2" : ""}>
-                <img src={card.image} alt="" width={1600} height={800} loading="lazy" decoding="async" className={`w-full object-cover ${isOpen ? "h-64 md:h-full" : "h-44"}`} />
+                <ProcessGraphic kind={card.graphic} className={`w-full ${isOpen ? "h-64 md:h-full md:min-h-64" : "h-44"}`} />
                 <div className="p-6">
                   <p className="mb-3 text-xs font-bold uppercase tracking-[0.16em] text-brand-text">{card.label}</p>
                   <h3 className={`${isOpen ? "text-3xl" : "text-xl"} font-semibold tracking-[-0.03em]`}>{card.title}</h3>

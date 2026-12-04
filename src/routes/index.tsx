@@ -144,9 +144,8 @@ function Index() {
           <Link to="/insights" className={`${textLinkClass} text-ink`}>All insights <span aria-hidden="true">→</span></Link>
         </div>
         <ul className="grid gap-6 md:grid-cols-3">
-          {insights.map((insight, index) => <li key={insight.slug}><InsightCard insight={insight} index={index} /></li>)}
+          {insights.map((insight) => <li key={insight.slug}><InsightCard insight={insight} /></li>)}
         </ul>
-        <p className="mt-6 text-xs leading-relaxed text-ink/80">Card images are decorative MOD 12 brand artwork, not project screenshots.</p>
       </section>
 
       <section id="about" aria-labelledby="about-heading" className="bg-brand px-5 py-20 text-snow sm:px-8 lg:px-14 lg:py-28">
