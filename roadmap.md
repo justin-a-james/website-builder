@@ -8,6 +8,10 @@
 - [x] Keep MOD 12 first, add editable Lighthouse/tech-stack data and two clearly marked client placeholders; remove decorative artwork and its caption.
 - [x] Verify all 30 tests, automatic build, desktop/375px layout and shared Work page; commit.
 
+# Homepage About rebuild
+- [x] Keep the red band and headline; add two-column bio/portrait placeholders and three unfilled credentials without invented personal facts.
+- [x] Verify desktop/375px presentation with no overflow, all 30 tests and automatic build; commit.
+
 # Accessibility review follow-up
 - [x] Correct visual validation focus order and Scope error attributes.
 - [x] Improve small brand text on ink (measured 5.47:1) and remove mismatched button focus offsets.

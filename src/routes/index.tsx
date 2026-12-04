@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
+import { UserRound } from "lucide-react";
 import heroSpeed from "@/assets/hero-speed.jpg";
 import { jsonLd, pageHead, websiteSchema } from "@/lib/site";
 import { services, moreServices } from "@/lib/services";
@@ -41,6 +42,18 @@ function useHeroParallax() {
 }
 
 const eyebrow = "mb-4 text-xs font-bold uppercase tracking-[0.2em]";
+
+// Replace these placeholders with approved personal content when it is ready.
+const aboutProfile = {
+  bio: "[Bio placeholder: introduce yourself and your role.] [Bio placeholder: describe your experience and approach.] [Bio placeholder: share what you bring to a project.]",
+  name: "[Your name — placeholder]",
+  title: "[Your title — placeholder]",
+  credentials: [
+    { label: "Years of experience", value: "[Years — placeholder]" },
+    { label: "Sites shipped", value: "[Site count — placeholder]" },
+    { label: "Tools / stack", value: "[Tools — placeholder]" },
+  ],
+};
 
 function Index() {
   const startProject = useSiteInquiry();
@@ -136,21 +149,30 @@ function Index() {
       </section>
 
       <section id="about" aria-labelledby="about-heading" className="bg-brand px-5 py-20 text-snow sm:px-8 lg:px-14 lg:py-28">
-        <div className="grid items-end gap-16 lg:grid-cols-[1.4fr_0.6fr]">
-          <div>
+        <div className="grid items-start gap-12 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,0.6fr)] lg:gap-16">
+          <div className="min-w-0">
             <Reveal><p className={`${eyebrow} mb-6 text-snow`}>About</p></Reveal>
             <Reveal delay={80}><h2 id="about-heading" className="max-w-4xl text-4xl font-medium leading-[1.05] tracking-[-0.045em] sm:text-5xl">Senior thinking. Sharp execution. No slow handoffs.</h2></Reveal>
+            <p className="mt-8 max-w-prose text-lg leading-relaxed text-snow">{aboutProfile.bio}</p>
+            <dl className="mt-10 grid gap-6 border-t border-snow/40 pt-6 sm:grid-cols-3">
+              {aboutProfile.credentials.map((credential) => (
+                <div key={credential.label} className="min-w-0">
+                  <dt className="text-xs font-bold uppercase text-snow">{credential.label}</dt>
+                  <dd className="mt-3 text-lg font-medium leading-relaxed text-snow">{credential.value}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
-          <dl className="flex gap-10 border-t border-snow/30 pt-6 lg:block">
-            <div className="lg:mb-10">
-              <dt className="text-sm text-snow">Team location</dt>
-              <dd className="text-3xl font-semibold">Nationwide</dd>
+          <figure className="w-full max-w-sm justify-self-start lg:justify-self-end">
+            <div className="flex aspect-[4/5] flex-col items-center justify-center gap-4 rounded-lg border border-dashed border-snow/60 bg-ink/10 px-6 text-center">
+              <UserRound aria-hidden="true" className="size-12 text-snow" strokeWidth={1} />
+              <p className="text-sm font-semibold text-snow">[Portrait photo — placeholder]</p>
             </div>
-            <div>
-              <dt className="text-sm text-snow">First reply within</dt>
-              <dd className="text-5xl font-semibold">2 days<span className="sr-only"> (working days)</span></dd>
-            </div>
-          </dl>
+            <figcaption className="mt-5 border-t border-snow/40 pt-4">
+              <p className="text-xl font-semibold leading-relaxed text-snow">{aboutProfile.name}</p>
+              <p className="mt-1 text-sm leading-relaxed text-snow">{aboutProfile.title}</p>
+            </figcaption>
+          </figure>
         </div>
       </section>
     </>
