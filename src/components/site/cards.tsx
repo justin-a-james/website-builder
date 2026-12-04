@@ -3,7 +3,6 @@ import heroSpeed from "@/assets/hero-speed.jpg";
 import heroSpeedAlt from "@/assets/hero-speed-alt.jpg";
 import { audiences } from "@/lib/audiences";
 import { INSIGHT_TYPE, type Insight } from "@/lib/insights";
-import { workStory } from "@/lib/work";
 
 const artwork = [heroSpeed, heroSpeedAlt, heroSpeed];
 export const eyebrowClass = "mb-4 text-xs font-bold uppercase tracking-[0.2em]";
@@ -48,30 +47,3 @@ export function AudienceStrip({ headingId }: { headingId: string }) {
   );
 }
 
-/** The single Work story slot, shared by the homepage and /work. */
-export function WorkStory({ headingLevel: Heading = "h3", showLink = false }: { headingLevel?: "h2" | "h3"; showLink?: boolean }) {
-  const Sub = Heading === "h2" ? "h3" : "h4";
-  return (
-    <article className="grid overflow-hidden rounded-[1.5rem] bg-cream text-ink ring-1 ring-ink/10 lg:grid-cols-2">
-      <figure className="flex flex-col">
-        <img src={heroSpeedAlt} alt="" width={1600} height={800} loading="lazy" decoding="async" className="h-56 w-full flex-1 object-cover lg:h-full" />
-        <figcaption className="px-6 py-3 text-xs leading-relaxed text-ink/80">{workStory.artworkNote}</figcaption>
-      </figure>
-      <div className="p-6 sm:p-10">
-        <p className="mb-4 inline-flex rounded-full border border-ink/20 px-3 py-1 text-xs font-bold uppercase tracking-[0.16em] text-brand-text">{workStory.label}</p>
-        <Heading className="text-3xl font-semibold tracking-[-0.04em] sm:text-4xl">{workStory.title}</Heading>
-        <p className="mt-4 max-w-prose text-lg leading-relaxed text-ink/80">{workStory.what}</p>
-        <p className="mt-3 max-w-prose text-sm leading-relaxed text-ink/80">{workStory.processIntro}</p>
-        <ol className="mt-6 border-t border-ink/15">
-          {workStory.process.map((item, index) => (
-            <li key={item.title} className="grid grid-cols-[auto_minmax(0,1fr)] gap-5 border-b border-ink/15 py-4">
-              <span className="font-mono text-xs leading-7 text-brand-text">0{index + 1}</span>
-              <div><Sub className="text-lg font-semibold tracking-[-0.02em]">{item.title}</Sub><p className="mt-1 max-w-prose text-sm leading-relaxed text-ink/80">{item.text}</p></div>
-            </li>
-          ))}
-        </ol>
-        {showLink && <Link to="/work" className={`${textLinkClass} mt-6 text-ink`}>See the work page <span aria-hidden="true">→</span></Link>}
-      </div>
-    </article>
-  );
-}

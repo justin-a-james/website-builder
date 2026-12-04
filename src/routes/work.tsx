@@ -1,10 +1,11 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { Arrow } from "@/components/site/brand";
-import { eyebrowClass, sectionHeadingClass, textLinkClass, WorkStory } from "@/components/site/cards";
+import { eyebrowClass, sectionHeadingClass, textLinkClass } from "@/components/site/cards";
+import { WorkProjects } from "@/components/site/work-projects";
 import { useSiteInquiry } from "@/components/site/layout";
 import { breadcrumbSchema, jsonLd, pageHead } from "@/lib/site";
-import { workSchema, workStory } from "@/lib/work";
+import { workSchema } from "@/lib/work";
 
 export const Route = createFileRoute("/work")({
   head: () => ({ ...pageHead("/work", "Work — MOD 12 Web Design & Development", "Selected work from MOD 12: one in-house project and the process behind it, with space reserved for client projects."), scripts: [jsonLd(breadcrumbSchema("/work", "Work")), jsonLd(workSchema)] }),
@@ -25,14 +26,13 @@ function Work() {
       </section>
 
       <section aria-label="In-house project" className="px-5 pb-20 sm:px-8 lg:px-14 lg:pb-28">
-        <WorkStory headingLevel="h2" />
+        <WorkProjects headingLevel="h2" />
       </section>
 
       <section aria-labelledby="client-slot-heading" className="bg-ink px-5 py-20 text-snow sm:px-8 lg:px-14 lg:py-28">
-        <div className="rounded-[1.5rem] border border-dashed border-snow/40 p-8 sm:p-12">
-          <p className={`${eyebrowClass} text-brand-on-dark`}>{workStory.clientSlot.label}</p>
-          <h2 id="client-slot-heading" className={`${sectionHeadingClass} max-w-2xl`}>{workStory.clientSlot.title}</h2>
-          <p className="mt-6 max-w-prose text-lg leading-relaxed text-snow/80">{workStory.clientSlot.text}</p>
+        <div>
+          <p className={`${eyebrowClass} text-brand-on-dark`}>Your next project</p>
+          <h2 id="client-slot-heading" className={`${sectionHeadingClass} max-w-2xl`}>Let’s make it move.</h2>
           <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
             <Button variant="site" size="site" onClick={startProject} className="min-h-11 rounded-full bg-brand px-6 py-4 text-xs font-bold uppercase tracking-[0.14em] text-snow motion-safe:transition-transform motion-safe:hover:-translate-y-0.5 focus-visible:outline-snow">Start a project <Arrow /></Button>
             <Link to="/process" className={`${textLinkClass} text-snow`}>See the full process <span aria-hidden="true">→</span></Link>

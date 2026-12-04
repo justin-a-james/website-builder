@@ -9,7 +9,8 @@ import { Arrow } from "@/components/site/brand";
 import { useSiteInquiry } from "@/components/site/layout";
 import { FeaturedCarousel } from "@/components/site/featured-carousel";
 import { Reveal, usePrefersReducedMotion } from "@/components/site/motion";
-import { AudienceStrip, InsightCard, sectionHeadingClass, textLinkClass, WorkStory } from "@/components/site/cards";
+import { AudienceStrip, InsightCard, sectionHeadingClass, textLinkClass } from "@/components/site/cards";
+import { WorkProjects } from "@/components/site/work-projects";
 import { insights } from "@/lib/insights";
 
 const TITLE = "MOD 12 — Web Design & Development";
@@ -117,7 +118,7 @@ function Index() {
           </Reveal>
           <Link to="/work" className={`${textLinkClass} text-ink`}>See work <span aria-hidden="true">→</span></Link>
         </div>
-        <WorkStory />
+        <WorkProjects />
       </section>
 
       <section id="thinking" aria-labelledby="thinking-heading" className="bg-cream px-5 py-20 text-ink sm:px-8 lg:px-14 lg:py-28">

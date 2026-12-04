@@ -3,6 +3,11 @@
 - [x] Replace personal and local-location claims with MOD 12's nationwide group identity.
 - [x] Verify all four pages, mobile navigation, 375px overflow, 17 tests and automatic build; commit changes.
 
+# Case-study layout
+- [x] Replace shared Work presentation with up to three case-study cards, desktop/mobile screenshot slots, deliverables and unfilled result fields.
+- [x] Keep MOD 12 first, add editable Lighthouse/tech-stack data and two clearly marked client placeholders; remove decorative artwork and its caption.
+- [x] Verify all 30 tests, automatic build, desktop/375px layout and shared Work page; commit.
+
 # Accessibility review follow-up
 - [x] Correct visual validation focus order and Scope error attributes.
 - [x] Improve small brand text on ink (measured 5.47:1) and remove mismatched button focus offsets.
