@@ -10,7 +10,7 @@ import { Arrow } from "@/components/site/brand";
 import { useSiteInquiry } from "@/components/site/layout";
 import { FeaturedCarousel } from "@/components/site/featured-carousel";
 import { Reveal, usePrefersReducedMotion } from "@/components/site/motion";
-import { AudienceStrip, InsightCard, containerClass } from "@/components/site/cards";
+import { AudienceRow, InsightCard, containerClass, eyebrowClass as eyebrow } from "@/components/site/cards";
 import { ChapterSection } from "@/components/site/chapter-bar";
 import { pillClass, pillTone } from "@/components/site/styles";
 import { WorkSlider } from "@/components/site/work-slider";
@@ -51,8 +51,6 @@ function useHeroParallax() {
   }, [reduced]);
   return ref;
 }
-
-const eyebrow = "mb-4 text-xs font-bold uppercase tracking-[0.2em]";
 
 // Replace these placeholders with approved personal content when it is ready.
 const aboutProfile = {
@@ -118,11 +116,12 @@ function Index() {
             ))}
           </ul>
         </div>
+        <div className={containerClass}>
+          <div className="mt-10 border-t border-snow/20 pt-8 lg:mt-14 lg:pt-10">
+            <AudienceRow headingId="audiences-heading" />
+          </div>
+        </div>
       </section>
-
-      <FeaturedCarousel />
-
-      <AudienceStrip headingId="audiences-heading" contained />
 
       <ChapterSection id="services" tone="ink" eyebrow="What we do" title="From first thought to finish line." headingId="services-heading">
         <div className="grid gap-10 lg:grid-cols-[0.75fr_1.25fr] lg:gap-24">
@@ -130,7 +129,7 @@ function Index() {
             <Button variant="site" size="site" type="button" onClick={() => setAllServices((v) => !v)} aria-expanded={allServices} aria-controls="services-list" className="inline-flex min-h-11 items-center gap-3 text-xs font-bold uppercase tracking-[0.14em] text-snow underline-offset-8 hover:underline hover:decoration-brand">{allServices ? "Show fewer services" : "See all services"} <span aria-hidden="true" className="inline-block">{allServices ? "↑" : "↓"}</span></Button>
             <p className="mt-4 text-sm leading-relaxed text-snow/80">{projectPriceSignal}</p>
           </Reveal>
-          <div id="services-list" className="border-t border-snow/20">
+          <div id="services-list" className="border-t border-snow/20 [&>*:last-child]:border-b-0">
             {serviceRows.map((service, i) => (
               <Reveal as="article" delay={Math.min(i, 1) * 80} key={service.number} className="group grid gap-5 border-b border-snow/20 py-8 sm:grid-cols-[80px_1fr_1fr] sm:py-10">
                 <span className="font-mono text-xs text-brand-on-dark">{service.number}</span>
@@ -140,6 +139,7 @@ function Index() {
             ))}
           </div>
         </div>
+        <FeaturedCarousel />
       </ChapterSection>
 
       <ChapterSection id="work" tone="paper" eyebrow="Selected work" title="One project, shown honestly." headingId="work-heading" link={{ to: "/work", label: "See work" }} bleed linkOnPhones={false}>
@@ -148,7 +148,7 @@ function Index() {
 
       <ChapterSection id="thinking" tone="cream" eyebrow="Insights" title="Our thinking." headingId="thinking-heading" link={{ to: "/insights", label: "All insights" }}>
         <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {insights.map((insight) => <Reveal as="li" key={insight.slug} className="flex"><InsightCard insight={insight} /></Reveal>)}
+          {insights.slice(0, 3).map((insight) => <Reveal as="li" key={insight.slug} className="flex"><InsightCard insight={insight} /></Reveal>)}
         </ul>
       </ChapterSection>
 

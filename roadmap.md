@@ -1,3 +1,7 @@
+# Homepage consolidation
+- [x] Six blocks: hero, intro band with the audience row, What we do with the how-we-work carousel under a hairline, Work slider, three Insights cards, About.
+- [x] Verified six blocks, carousel controls on the dark band, services toggle, 1280/768/375px with no horizontal overflow, 37 tests.
+
 # About block, footer and polish pass
 - [x] About as a portrait-left block with a Start a project pill; four-column footer on the shared column; one pill style and hover-underline text links from styles.ts.
 - [x] Verified pills (600 weight, 44px), About and footer layouts, link tap targets, 1280/768/375px with no horizontal overflow, 37 tests.

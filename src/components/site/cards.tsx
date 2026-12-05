@@ -31,6 +31,26 @@ export function InsightCard({ insight, headingLevel: Heading = "h3" }: { insight
   );
 }
 
+/** The audiences as one quiet row for a dark band (the homepage intro), under the band's hairline. */
+export function AudienceRow({ headingId }: { headingId: string }) {
+  return (
+    <div role="group" aria-labelledby={headingId} className="grid gap-x-10 gap-y-6 lg:grid-cols-4">
+      <div>
+        <p className={`${eyebrowClass} text-brand-on-dark`}>Who we work with</p>
+        <h3 id={headingId} className="text-lg font-semibold tracking-[-0.03em]">Ready to move forward.</h3>
+      </div>
+      <ul className="grid gap-x-10 gap-y-5 sm:grid-cols-3 lg:col-span-3">
+        {audiences.map((audience) => (
+          <li key={audience.name}>
+            <h4 className="text-sm font-semibold">{audience.name}</h4>
+            <p className="mt-1 text-sm leading-relaxed text-snow/80">{audience.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 /** Who we work with: the three approved audiences, one existing line each. `contained` applies the homepage content column. */
 export function AudienceStrip({ headingId, contained = false }: { headingId: string; contained?: boolean }) {
   return (
