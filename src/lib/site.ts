@@ -2,6 +2,8 @@ import { CONTACT_EMAIL } from "@/lib/inquiry";
 import { allServices } from "@/lib/services";
 
 export const SITE_NAME = "MOD 12";
+/** One-line description of the group, as stated on the About page. */
+export const SITE_DESCRIPTION = "A web design and development group with members across the country.";
 export const INK_THEME_COLOR = "oklch(0.18 0 0)";
 // Set to the project's published URL after first publication; change it when a custom domain is connected.
 // No public URL exists yet. Never substitute the editor preview address.

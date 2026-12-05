@@ -1,3 +1,7 @@
+# About block, footer and polish pass
+- [x] About as a portrait-left block with a Start a project pill; four-column footer on the shared column; one pill style and hover-underline text links from styles.ts.
+- [x] Verified pills (600 weight, 44px), About and footer layouts, link tap targets, 1280/768/375px with no horizontal overflow, 37 tests.
+
 # Selected Work peek slider
 - [x] Homepage Selected Work as a scroll-snap slider with a peeking next slide, progress bar, counter, round buttons and an Explore more work link; /work grid unchanged.
 - [x] Verified buttons, arrow keys, scroll-driven counter, reduced motion, 1280/768/375px with no horizontal overflow, 37 tests.

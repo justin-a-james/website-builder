@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Arrow, Wordmark } from "./brand";
 import { siteNav } from "./nav";
 import { SecondaryCtas } from "./secondary-ctas";
+import { pillClass, pillTone } from "./styles";
 
 export function MobileMenu({ onClose, onStartProject }: { onClose: () => void; onStartProject: () => void }) {
   const drawer = useRef<HTMLDivElement>(null);
@@ -37,7 +38,7 @@ export function MobileMenu({ onClose, onStartProject }: { onClose: () => void; o
       <nav aria-label="Primary mobile" className="mt-10 flex flex-col gap-5">
         {siteNav.map(({ to, name }) => <Link key={to} to={to} onClick={onClose} aria-current={pathname === to ? 'page' : undefined} className="site-nav-link w-fit text-4xl font-semibold tracking-[-0.05em] transition-colors hover:text-brand">{name}</Link>)}
       </nav>
-      <div className="mt-auto pt-10"><p className="mb-5 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.16em] text-snow/55"><span className="size-2 rounded-full bg-brand" />Nationwide / Remote</p><Button variant="site" size="site" type="button" onClick={() => { onClose(); onStartProject(); }} className="flex w-full items-center justify-center gap-3 rounded-full bg-brand px-5 py-4 text-xs font-bold uppercase tracking-[0.14em] text-snow">Start a project <Arrow /></Button><div className="mt-5 flex flex-col items-start gap-4"><SecondaryCtas dark onNavigate={onClose} /></div></div>
+      <div className="mt-auto pt-10"><p className="mb-5 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.16em] text-snow/55"><span className="size-2 rounded-full bg-brand" />Nationwide / Remote</p><Button variant="site" size="site" type="button" onClick={() => { onClose(); onStartProject(); }} className={`w-full ${pillClass} ${pillTone.brand}`}>Start a project <Arrow /></Button><div className="mt-5 flex flex-col items-start gap-4"><SecondaryCtas dark onNavigate={onClose} /></div></div>
     </div>
   </div>;
 }

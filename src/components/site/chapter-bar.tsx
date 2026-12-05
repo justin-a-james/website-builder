@@ -1,9 +1,10 @@
 import { Link } from "@tanstack/react-router";
 import type { ComponentPropsWithRef, ReactNode } from "react";
 import { containerClass } from "./cards";
+import { focusRingClass, textLinkHoverClass } from "./styles";
 
 // Same look as the site's text links; the display is set per placement so one copy can hide per breakpoint.
-const barLinkClass = "min-h-11 shrink-0 items-center gap-3 text-xs font-bold uppercase tracking-[0.14em] underline decoration-brand underline-offset-8";
+const barLinkClass = `min-h-11 shrink-0 items-center gap-3 rounded-sm text-xs font-bold uppercase tracking-[0.14em] ${textLinkHoverClass} ${focusRingClass}`;
 
 type Tone = "paper" | "cream" | "ink" | "brand";
 type ChapterLink = { to: "/process" | "/work" | "/insights"; label: string };
@@ -27,8 +28,8 @@ function BarLink({ link, className }: { link: ChapterLink; className: string }) 
  * link on the right. The bar sticks under the header while its section is on screen. On phones
  * the link moves to the end of the section so the bar stays one slim row.
  */
-export function ChapterSection({ tone, eyebrow, title, headingId, link, headingWeight = "font-semibold", bleed = false, linkOnPhones = true, children, ...section }: {
-  tone: Tone; eyebrow: string; title: string; headingId: string; link?: ChapterLink; headingWeight?: string;
+export function ChapterSection({ tone, eyebrow, title, headingId, link, bleed = false, linkOnPhones = true, children, ...section }: {
+  tone: Tone; eyebrow: string; title: string; headingId: string; link?: ChapterLink;
   /** Let the content run edge to edge; it then applies containerClass to its own parts. */
   bleed?: boolean;
   /** Repeat the bar link at the end of the section on phones. Turn off when the content ends with its own link there. */
@@ -42,7 +43,7 @@ export function ChapterSection({ tone, eyebrow, title, headingId, link, headingW
         <div className={`${containerClass} flex min-h-[54px] items-center justify-between gap-6 py-1.5 lg:min-h-[86px]`}>
           <div className="min-w-0">
             <p className={`text-xs font-bold uppercase tracking-[0.2em] lg:mb-1 ${t.eyebrow}`}>{eyebrow}</p>
-            <h2 id={headingId} className={`text-lg leading-tight tracking-[-0.045em] sm:text-2xl lg:text-3xl ${headingWeight}`}>{title}</h2>
+            <h2 id={headingId} className={`text-lg font-semibold leading-tight tracking-[-0.045em] sm:text-2xl lg:text-3xl`}>{title}</h2>
           </div>
           {link && <BarLink link={link} className={`hidden sm:inline-flex ${t.link}`} />}
         </div>

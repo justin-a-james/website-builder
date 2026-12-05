@@ -8,7 +8,7 @@ import { InsightGraphic } from "./card-graphics";
 export const containerClass = "mx-auto w-full max-w-[1400px] px-6 lg:px-12";
 export const eyebrowClass = "mb-4 text-xs font-bold uppercase tracking-[0.2em]";
 export const sectionHeadingClass = "text-4xl font-semibold leading-[1.02] tracking-[-0.045em] sm:text-5xl";
-export const textLinkClass = "inline-flex min-h-11 items-center gap-3 text-xs font-bold uppercase tracking-[0.14em] underline decoration-brand underline-offset-8";
+export { textLinkClass } from "./styles";
 
 /**
  * The one card pattern for Insights. The whole card is a single link: title, summary and meta

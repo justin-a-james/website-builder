@@ -12,6 +12,7 @@ import { FeaturedCarousel } from "@/components/site/featured-carousel";
 import { Reveal, usePrefersReducedMotion } from "@/components/site/motion";
 import { AudienceStrip, InsightCard, containerClass } from "@/components/site/cards";
 import { ChapterSection } from "@/components/site/chapter-bar";
+import { pillClass, pillTone } from "@/components/site/styles";
 import { WorkSlider } from "@/components/site/work-slider";
 import { IntroCallLink } from "@/components/site/secondary-ctas";
 import { insights } from "@/lib/insights";
@@ -88,7 +89,7 @@ function Index() {
             </h1>
             <p className="hero-enter mt-7 max-w-md text-lg leading-relaxed text-snow/85">We bring web design and development together to build high-performing websites for ambitious brands ready to move forward.</p>
             <div className="hero-enter mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
-              <Button variant="site" size="site" onClick={startProject} className="min-h-11 gap-3 rounded-full bg-brand px-6 py-4 text-xs font-bold uppercase tracking-[0.14em] text-snow focus-visible:outline-snow motion-safe:transition-transform motion-safe:hover:-translate-y-0.5">Start a project <Arrow /></Button>
+              <Button variant="site" size="site" onClick={startProject} className={`${pillClass} ${pillTone.brand}`}>Start a project <Arrow /></Button>
               <IntroCallLink dark text />
             </div>
             <p data-testid="hero-trust" className="hero-enter mt-6 text-xs font-bold uppercase leading-relaxed tracking-[0.16em] text-snow/85">{projectTrustFacts.join(" · ")}</p>
@@ -110,7 +111,7 @@ function Index() {
           <ul className="col-span-12 flex flex-wrap gap-3 lg:col-span-6 lg:justify-end">
             {povLinks.map(({ to, name }) => (
               <li key={to}>
-                <Button asChild variant="site" size="site" className="min-h-11 gap-3 rounded-full border border-snow/40 px-6 py-3 text-xs font-bold uppercase tracking-[0.14em] text-snow focus-visible:outline-snow motion-safe:transition-colors hover:bg-snow hover:text-ink">
+                <Button asChild variant="site" size="site" className={`${pillClass} ${pillTone.outlineOnDark}`}>
                   <Link to={to}>{name} <Arrow /></Link>
                 </Button>
               </li>
@@ -126,7 +127,7 @@ function Index() {
       <ChapterSection id="services" tone="ink" eyebrow="What we do" title="From first thought to finish line." headingId="services-heading">
         <div className="grid gap-10 lg:grid-cols-[0.75fr_1.25fr] lg:gap-24">
           <Reveal>
-            <Button variant="site" size="site" type="button" onClick={() => setAllServices((v) => !v)} aria-expanded={allServices} aria-controls="services-list" className="inline-flex min-h-11 items-center gap-3 text-xs font-bold uppercase tracking-[0.14em] text-snow underline decoration-brand underline-offset-8">{allServices ? "Show fewer services" : "See all services"} <span aria-hidden="true" className="inline-block">{allServices ? "↑" : "↓"}</span></Button>
+            <Button variant="site" size="site" type="button" onClick={() => setAllServices((v) => !v)} aria-expanded={allServices} aria-controls="services-list" className="inline-flex min-h-11 items-center gap-3 text-xs font-bold uppercase tracking-[0.14em] text-snow underline-offset-8 hover:underline hover:decoration-brand">{allServices ? "Show fewer services" : "See all services"} <span aria-hidden="true" className="inline-block">{allServices ? "↑" : "↓"}</span></Button>
             <p className="mt-4 text-sm leading-relaxed text-snow/80">{projectPriceSignal}</p>
           </Reveal>
           <div id="services-list" className="border-t border-snow/20">
@@ -151,11 +152,21 @@ function Index() {
         </ul>
       </ChapterSection>
 
-      <ChapterSection id="about" tone="brand" eyebrow="About" title="Senior thinking. Sharp execution. No slow handoffs." headingId="about-heading" headingWeight="font-medium">
-        <div className="grid items-start gap-12 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,0.6fr)] lg:gap-16">
-          <div className="min-w-0">
+      <ChapterSection id="about" tone="brand" eyebrow="About" title="Senior thinking. Sharp execution. No slow handoffs." headingId="about-heading">
+        <div className="grid items-start gap-10 md:grid-cols-12 lg:gap-16">
+          <figure className="w-full max-w-sm md:col-span-4 md:max-w-none lg:col-span-5">
+            <div className="flex aspect-[4/5] flex-col items-center justify-center gap-4 rounded-lg border border-dashed border-snow/60 bg-ink/10 px-6 text-center">
+              <UserRound aria-hidden="true" className="size-12 text-snow" strokeWidth={1} />
+              <p className="text-sm font-semibold text-snow">[Portrait photo — placeholder]</p>
+            </div>
+          </figure>
+          <div className="min-w-0 md:col-span-8 lg:col-span-7">
             <p className="max-w-prose text-lg leading-relaxed text-snow">{aboutProfile.bio}</p>
-            <dl className="mt-10 grid gap-6 border-t border-snow/40 pt-6 sm:grid-cols-3">
+            <div className="mt-8 border-t border-snow/40 pt-4">
+              <p className="text-xl font-semibold leading-relaxed text-snow">{aboutProfile.name}</p>
+              <p className="mt-1 text-sm leading-relaxed text-snow">{aboutProfile.title}</p>
+            </div>
+            <dl className="mt-8 grid gap-6 border-t border-snow/40 pt-6 sm:grid-cols-3">
               {aboutProfile.credentials.map((credential) => (
                 <div key={credential.label} className="min-w-0">
                   <dt className="text-xs font-bold uppercase text-snow">{credential.label}</dt>
@@ -163,17 +174,8 @@ function Index() {
                 </div>
               ))}
             </dl>
+            <Button variant="site" size="site" onClick={startProject} className={`mt-10 ${pillClass} ${pillTone.inkOnBrand}`}>Start a project <Arrow /></Button>
           </div>
-          <figure className="w-full max-w-sm justify-self-start lg:justify-self-end">
-            <div className="flex aspect-[4/5] flex-col items-center justify-center gap-4 rounded-lg border border-dashed border-snow/60 bg-ink/10 px-6 text-center">
-              <UserRound aria-hidden="true" className="size-12 text-snow" strokeWidth={1} />
-              <p className="text-sm font-semibold text-snow">[Portrait photo — placeholder]</p>
-            </div>
-            <figcaption className="mt-5 border-t border-snow/40 pt-4">
-              <p className="text-xl font-semibold leading-relaxed text-snow">{aboutProfile.name}</p>
-              <p className="mt-1 text-sm leading-relaxed text-snow">{aboutProfile.title}</p>
-            </figcaption>
-          </figure>
         </div>
       </ChapterSection>
     </>

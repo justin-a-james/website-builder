@@ -91,7 +91,7 @@ export function FeaturedCarousel() {
                   <h3 className={`${isOpen ? "text-3xl" : "text-xl"} font-semibold tracking-[-0.03em]`}>{card.title}</h3>
                   <p className="mt-3 text-sm leading-relaxed text-ink/80">{card.summary}</p>
                   {isOpen && <p id={`${card.id}-more`} className="mt-4 text-sm leading-relaxed text-ink/80">{card.expanded}</p>}
-                  <Button variant="site" size="site" type="button" onClick={() => setExpanded(isOpen ? null : card.id)} aria-expanded={isOpen} className="mt-5 min-h-11 text-xs font-bold uppercase tracking-[0.14em] underline decoration-brand underline-offset-8">{isOpen ? "Close" : "Expand"}<span className="sr-only">: {card.title}</span></Button>
+                  <Button variant="site" size="site" type="button" onClick={() => setExpanded(isOpen ? null : card.id)} aria-expanded={isOpen} className="mt-5 min-h-11 text-xs font-bold uppercase tracking-[0.14em] underline-offset-8 hover:underline hover:decoration-brand">{isOpen ? "Close" : "Expand"}<span className="sr-only">: {card.title}</span></Button>
                 </div>
               </div>
             </li>

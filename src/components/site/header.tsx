@@ -9,11 +9,12 @@ import { allServices } from "@/lib/services";
 import { Arrow, Wordmark } from "./brand";
 import { containerClass } from "./cards";
 import { siteNav } from "./nav";
+import { focusRingClass, pillClass, pillTone } from "./styles";
 
 type PanelKey = "services" | "insights";
 /** Nav destinations that open a desktop panel. Every other link stays a plain link. */
 const megaPanels: Partial<Record<string, PanelKey>> = { "/services": "services", "/insights": "insights" };
-const focusRing = "outline-hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand";
+const focusRing = focusRingClass;
 const panelEyebrow = "text-xs font-bold uppercase tracking-[0.2em] text-brand-text";
 /** Ignore scroll jitter smaller than this many pixels. */
 const SCROLL_TOLERANCE = 6;
@@ -40,7 +41,7 @@ function ServicesPanel({ onNavigate }: { onNavigate: () => void }) {
         <span className="text-xs font-bold uppercase tracking-[0.2em] text-brand-on-dark">How we work</span>
         <span className="mt-4 text-3xl font-semibold leading-[1.02] tracking-[-0.045em]">How a project moves.</span>
         <span className="mt-4 text-sm leading-relaxed text-snow/80">{processTimeline}</span>
-        <span className="mt-auto inline-flex items-center gap-3 pt-6 text-xs font-bold uppercase tracking-[0.14em] underline decoration-brand underline-offset-8">See the full process <Arrow /></span>
+        <span className="mt-auto inline-flex items-center gap-3 pt-6 text-xs font-bold uppercase tracking-[0.14em] underline-offset-8 group-hover:underline group-hover:decoration-brand">See the full process <Arrow /></span>
       </Link>
     </div>
   );
@@ -51,7 +52,7 @@ function InsightsPanel({ onNavigate }: { onNavigate: () => void }) {
     <div className={`${containerClass} py-10`}>
       <div className="mb-5 flex items-center justify-between gap-6">
         <p className={panelEyebrow}>Our thinking</p>
-        <Link to="/insights" onClick={onNavigate} className={`inline-flex items-center gap-3 text-xs font-bold uppercase tracking-[0.14em] underline decoration-brand underline-offset-8 ${focusRing}`}>All insights <Arrow /></Link>
+        <Link to="/insights" onClick={onNavigate} className={`inline-flex items-center gap-3 text-xs font-bold uppercase tracking-[0.14em] underline-offset-8 hover:underline hover:decoration-brand ${focusRing}`}>All insights <Arrow /></Link>
       </div>
       <ul className="grid grid-cols-3 gap-8">
         {insights.map((insight) => (
@@ -154,7 +155,7 @@ export function SiteHeader({ onStartProject, onOpenMenu, menuButtonRef, menuOpen
         })}
       </div>
       <div className="flex items-center gap-3">
-        <Button variant="site" size="site" type="button" onClick={onStartProject} className="group hidden items-center gap-3 rounded-full bg-ink px-5 py-2.5 text-xs font-bold uppercase tracking-[0.14em] text-snow motion-safe:transition-transform motion-safe:hover:-translate-y-0.5 sm:flex">Start a project <Arrow /></Button>
+        <Button variant="site" size="site" type="button" onClick={onStartProject} className={`hidden sm:flex ${pillClass} ${pillTone.ink}`}>Start a project <Arrow /></Button>
         <Button ref={menuButtonRef} variant="site" size="site" type="button" aria-label={menuOpen ? 'Close menu' : 'Open menu'} aria-expanded={menuOpen} aria-controls={menuOpen ? 'mobile-menu' : undefined} onClick={onOpenMenu} className="flex size-11 flex-col items-center justify-center gap-[5px] rounded-full bg-ink lg:hidden"><span className="h-[2px] w-5 bg-snow" /><span className="h-[2px] w-5 bg-snow" /></Button>
       </div>
     </nav>

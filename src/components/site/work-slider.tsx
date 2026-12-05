@@ -5,6 +5,7 @@ import { selectedProjects, workProjects } from "@/lib/work";
 import { Arrow } from "./brand";
 import { containerClass } from "./cards";
 import { usePrefersReducedMotion } from "./motion";
+import { pillClass, pillTone, textLinkClass } from "./styles";
 import { ProjectScreens } from "./work-projects";
 
 const projects = selectedProjects(workProjects);
@@ -73,7 +74,7 @@ export function WorkSlider() {
               <p className="mt-4 line-clamp-3 max-w-prose text-sm leading-relaxed text-ink/80">{project.goal ?? "Project goal — placeholder"}</p>
               <p className="mt-5 w-full border-t border-ink/15 pt-4 text-xs font-semibold uppercase text-ink/80">{project.clientType ?? "Client type — placeholder"}</p>
               <div className="mt-auto pt-8">
-                <Button asChild variant="site" size="site" className="min-h-11 gap-3 rounded-full bg-ink px-6 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-snow motion-safe:transition-transform motion-safe:hover:-translate-y-0.5">
+                <Button asChild variant="site" size="site" className={`${pillClass} ${pillTone.ink}`}>
                   <Link to="/work">Read the story<span className="sr-only">: {project.title ?? project.label}</span> <Arrow /></Link>
                 </Button>
               </div>
@@ -95,7 +96,7 @@ export function WorkSlider() {
           <Button variant="site" size="site" type="button" onClick={() => go(-1)} aria-label="Previous project" aria-disabled={atStart} className={round}><span aria-hidden="true">←</span></Button>
           <Button variant="site" size="site" type="button" onClick={() => go(1)} aria-label="Next project" aria-disabled={atEnd} className={round}><span aria-hidden="true">→</span></Button>
         </div>
-        <Link to="/work" className="ml-auto inline-flex min-h-11 items-center gap-3 rounded-sm text-xs font-bold uppercase tracking-[0.14em] underline-offset-8 outline-hidden hover:underline hover:decoration-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand">Explore more work <Arrow /></Link>
+        <Link to="/work" className={`ml-auto ${textLinkClass}`}>Explore more work <Arrow /></Link>
       </div>
     </div>
   );
