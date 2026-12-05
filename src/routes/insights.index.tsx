@@ -25,8 +25,8 @@ function Insights() {
       </section>
 
       <section aria-label="All articles" className="px-5 pb-20 sm:px-8 lg:px-14 lg:pb-28">
-        <ul className="grid gap-6 md:grid-cols-3">
-          {insights.map((insight) => <li key={insight.slug}><InsightCard insight={insight} headingLevel="h2" showSummary /></li>)}
+        <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {insights.map((insight) => <li key={insight.slug} className="flex"><InsightCard insight={insight} headingLevel="h2" /></li>)}
         </ul>
       </section>
 

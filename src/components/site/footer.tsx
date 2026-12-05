@@ -4,6 +4,7 @@ import { CONTACT_EMAIL } from "@/lib/inquiry";
 import { allServices } from "@/lib/services";
 import { LINKEDIN_URL } from "@/lib/site";
 import { Arrow, Wordmark } from "./brand";
+import { containerClass } from "./cards";
 import { companyNav } from "./nav";
 import { SecondaryCtas } from "./secondary-ctas";
 
@@ -11,7 +12,8 @@ const columnHeading = "mb-5 text-xs font-bold uppercase tracking-[0.2em] text-br
 const footerLink = "inline-flex min-h-8 items-center underline-offset-4 hover:text-brand-on-dark hover:underline";
 
 export function SiteFooter({ onStartProject }: { onStartProject: () => void }) { return (
-      <footer id="contact" className="bg-ink px-5 pb-8 pt-24 text-snow sm:px-8 lg:px-14 lg:pt-32">
+      <footer id="contact" className="bg-ink pb-8 pt-12 text-snow lg:pt-20">
+      <div className={containerClass}>
         <p className="mb-5 text-xs font-bold uppercase tracking-[0.2em] text-brand-on-dark">Have a project in mind?</p>
         <div className="flex flex-col items-start justify-between gap-8 border-b border-snow/25 pb-8 lg:flex-row lg:items-end">
           <p className="text-[clamp(3rem,8vw,8rem)] font-semibold leading-none tracking-[-0.065em]">Let’s make it move.</p>
@@ -52,5 +54,6 @@ export function SiteFooter({ onStartProject }: { onStartProject: () => void }) {
             </ul>
           </nav>
         </div>
+      </div>
       </footer>
 ); }

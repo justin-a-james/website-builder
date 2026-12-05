@@ -1,36 +1,41 @@
 import { Link } from "@tanstack/react-router";
+import { useId } from "react";
 import { audiences } from "@/lib/audiences";
 import { INSIGHT_TYPE, type Insight } from "@/lib/insights";
 import { InsightGraphic } from "./card-graphics";
 
-/** Page content column: about 1400px wide with the site's side padding. Full-bleed bands put this inside. */
-export const containerClass = "mx-auto w-full max-w-[1400px] px-5 sm:px-8 lg:px-14";
+/** Page content column: about 1400px wide with 24px side padding on phones and 48px on desktop. Full-bleed bands put this inside. */
+export const containerClass = "mx-auto w-full max-w-[1400px] px-6 lg:px-12";
 export const eyebrowClass = "mb-4 text-xs font-bold uppercase tracking-[0.2em]";
 export const sectionHeadingClass = "text-4xl font-semibold leading-[1.02] tracking-[-0.045em] sm:text-5xl";
 export const textLinkClass = "inline-flex min-h-11 items-center gap-3 text-xs font-bold uppercase tracking-[0.14em] underline decoration-brand underline-offset-8";
 
-/** The one card pattern for Insights: artwork, kicker, title, then a type + read time meta line. */
-export function InsightCard({ insight, headingLevel: Heading = "h3", showSummary = false }: { insight: Insight; headingLevel?: "h2" | "h3"; showSummary?: boolean }) {
+/**
+ * The one card pattern for Insights. The whole card is a single link: title, summary and meta
+ * first, then the article's 3:2 poster with its format chip. Equal height in any grid row.
+ */
+export function InsightCard({ insight, headingLevel: Heading = "h3" }: { insight: Insight; headingLevel?: "h2" | "h3" }) {
+  const id = useId();
   return (
-    <article className="group relative flex h-full flex-col overflow-hidden rounded-[1.5rem] bg-cream ring-1 ring-ink/10 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-brand">
-      <InsightGraphic slug={insight.slug} />
+    <Link to="/insights/$slug" params={{ slug: insight.slug }} aria-labelledby={`${id}-title`} aria-describedby={`${id}-summary ${id}-meta`} className="group flex h-full w-full flex-col overflow-hidden rounded-[8px] border border-ink/15 bg-cream text-ink outline-hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand motion-safe:transition-transform motion-safe:duration-200 motion-safe:hover:-translate-y-1">
       <div className="flex flex-1 flex-col p-6">
-        <p className="mb-3 text-xs font-bold uppercase tracking-[0.16em] text-brand-text">{insight.kicker}</p>
-        <Heading className="text-2xl font-semibold leading-tight tracking-[-0.03em]">
-          <Link to="/insights/$slug" params={{ slug: insight.slug }} className="outline-none after:absolute after:inset-0 group-hover:underline group-hover:decoration-brand group-hover:underline-offset-4">{insight.title}</Link>
-        </Heading>
-        {showSummary && <p className="mt-4 text-sm leading-relaxed text-ink/80">{insight.summary}</p>}
-        <p className="mt-auto pt-6 text-xs font-semibold uppercase tracking-[0.14em] text-ink/80">{INSIGHT_TYPE} · {insight.readTime}</p>
+        <Heading id={`${id}-title`} className="text-2xl font-semibold leading-tight tracking-[-0.03em] group-hover:underline group-hover:decoration-brand group-hover:underline-offset-4">{insight.title}</Heading>
+        <p id={`${id}-summary`} className="mt-4 line-clamp-4 text-sm leading-relaxed text-ink/80">{insight.summary}</p>
+        <p id={`${id}-meta`} className="mt-auto pt-6 text-xs font-semibold uppercase tracking-[0.14em] text-ink/80"><span className="font-bold text-brand-text">{insight.kicker}</span> · {insight.readTime}</p>
       </div>
-    </article>
+      <div className="relative aspect-[3/2] border-t border-ink/15">
+        <InsightGraphic slug={insight.slug} className="h-full w-full" />
+        <span className="absolute left-3 top-3 rounded-sm border border-ink/15 bg-cream px-2 py-1 text-[0.6875rem] font-bold uppercase leading-none tracking-[0.14em] text-ink">{INSIGHT_TYPE}</span>
+      </div>
+    </Link>
   );
 }
 
-/** Who we work with: the three approved audiences, one existing line each. */
-export function AudienceStrip({ headingId }: { headingId: string }) {
+/** Who we work with: the three approved audiences, one existing line each. `contained` applies the homepage content column. */
+export function AudienceStrip({ headingId, contained = false }: { headingId: string; contained?: boolean }) {
   return (
-    <section aria-labelledby={headingId} className="border-y border-ink/15 bg-paper px-5 py-16 text-ink sm:px-8 lg:px-14 lg:py-20">
-      <div className="grid gap-10 lg:grid-cols-[0.75fr_1.25fr] lg:gap-24">
+    <section aria-labelledby={headingId} className={`border-y border-ink/15 bg-paper text-ink ${contained ? "py-12 lg:py-20" : "px-5 py-16 sm:px-8 lg:px-14 lg:py-20"}`}>
+      <div className={`grid gap-10 lg:grid-cols-[0.75fr_1.25fr] lg:gap-24 ${contained ? containerClass : ""}`}>
         <div>
           <p className={`${eyebrowClass} text-brand-text`}>Who we work with</p>
           <h2 id={headingId} className={`${sectionHeadingClass} max-w-md`}>Ready to move forward.</h2>

@@ -20,8 +20,8 @@
 - Keep one main landmark in SiteLayout; content routes return sections and share its inquiry context rather than create another modal.
 - Share service content through src/lib/services.ts so the home teaser, full services page and structured data stay aligned.
 - Keep the header a fixed slim bar out of document flow that hides on scroll down and returns on scroll up, staying put while a panel is open, focus is inside it or reduced motion is preferred; manage drawer keyboard focus and body scrolling independently of inquiry behavior.
-- Build desktop mega-menu panels in header.tsx from the shared services, insights and offer data, each behind a toggle button with aria-expanded next to its nav link, so panels never drift from the pages they link to.
-- Wrap full-bleed bands' content in containerClass from cards.tsx so the content column and side padding stay consistent.
+- Build desktop mega-menu panels in header.tsx from shared services, insights and offer data, each behind an aria-expanded toggle beside its nav link, so panels match their pages.
+- Lead homepage sections with ChapterSection (chapter-bar.tsx) and wrap band content in containerClass; keep overflow-hidden off SiteLayout, or the sticky chapter bars stop sticking.
 - Use Radix dialog primitives for inquiry focus containment and dismissal, with SiteLayout restoring the captured opener; keep sending logic unchanged to preserve delivery behavior.
 - Keep bounded mailto fallback construction in a browser-safe inquiry-form helper so failure paths share one encoding implementation.
 - Share pricing, homepage process and FAQs through project-offer data, deriving FAQ structured data from the displayed entries so offer changes stay consistent.
@@ -34,4 +34,4 @@
 - Keep case-study fields in src/lib/work.ts, with null for unfilled screenshots, scores, stack and results; cap the shared presentation at three projects to avoid invented evidence or extra slots.
 - List header and mobile-menu links from src/components/site/nav.ts, and show the desktop nav from the lg breakpoint so six links never crowd the header.
 - Use brand red only as an accent (rules, links, buttons) outside the homepage About band; section backgrounds alternate ink, paper and cream.
-- Share decorative card diagrams and article-keyed typographic posters through card-graphics.tsx with fixed-height SVG viewports and semantic color tokens, so cards never wait on image loading and artwork stays consistent across pages.
+- Share decorative card diagrams and article-keyed typographic posters through card-graphics.tsx in fixed-size boxes with semantic color tokens, so cards never wait on image loading and artwork stays consistent across pages.

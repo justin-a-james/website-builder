@@ -36,7 +36,7 @@ export function ProcessGraphic({ kind, className }: { kind: ProcessGraphicKind; 
 }
 
 /** Article-specific posters, keyed by the article rather than its position. */
-export function InsightGraphic({ slug }: { slug: string }) {
+export function InsightGraphic({ slug, className = "h-44 w-full" }: { slug: string; className?: string }) {
   let graphic: ReactNode;
   switch (slug) {
     case "what-a-15k-website-includes":
@@ -61,5 +61,5 @@ export function InsightGraphic({ slug }: { slug: string }) {
         <g className="stroke-brand" strokeWidth="3" fill="none"><circle cx="362" cy="79" r="16" /><path d="M362 95v45m0-12h16m-16-15h12" /></g>
       </>;
   }
-  return <svg aria-hidden="true" focusable="false" viewBox="0 0 460 176" className={`h-44 w-full font-sans ${slug === "what-sets-the-timeline" ? "bg-ink" : "bg-paper"}`}>{graphic}</svg>;
+  return <svg aria-hidden="true" focusable="false" viewBox="0 0 460 176" className={`${className} font-sans ${slug === "what-sets-the-timeline" ? "bg-ink" : "bg-paper"}`}>{graphic}</svg>;
 }

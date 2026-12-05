@@ -1,7 +1,7 @@
-import { Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { inquirySteps } from "@/lib/project-offer";
+import { ChapterSection } from "./chapter-bar";
 import { ProcessGraphic, type ProcessGraphicKind } from "./card-graphics";
 import { usePrefersReducedMotion } from "./motion";
 
@@ -72,19 +72,12 @@ export function FeaturedCarousel() {
   };
 
   return (
-    <section ref={regionRef} aria-roledescription="carousel" aria-labelledby="featured-heading" onKeyDown={onKey} className="bg-paper px-5 py-20 text-ink sm:px-8 lg:px-14 lg:py-24">
-      <div className="mb-10 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-        <div>
-          <p className="mb-4 text-xs font-bold uppercase tracking-[0.2em] text-brand-text">How we work</p>
-          <h2 id="featured-heading" className="text-4xl font-semibold leading-[1.02] tracking-[-0.045em] sm:text-5xl">How a project moves.</h2>
-          <Link to="/process" className="mt-6 inline-flex min-h-11 items-center gap-3 text-xs font-bold uppercase tracking-[0.14em] text-ink underline decoration-brand underline-offset-8">See the full process <span aria-hidden="true">→</span></Link>
-        </div>
-        <div className="flex items-center gap-3">
+    <ChapterSection ref={regionRef} tone="paper" eyebrow="How we work" title="How a project moves." headingId="featured-heading" link={{ to: "/process", label: "See the full process" }} aria-roledescription="carousel" onKeyDown={onKey}>
+        <div className="mb-8 flex items-center justify-end gap-3">
           <Button variant="site" size="site" type="button" onClick={() => setPlaying((v) => !v)} aria-pressed={!playing} className="min-h-11 rounded-full border border-ink/20 px-5 text-xs font-bold uppercase tracking-[0.14em]">{playing ? "Pause" : "Play"}<span className="sr-only"> automatic slide rotation</span></Button>
           <Button variant="site" size="site" type="button" onClick={() => go(-1)} aria-label="Previous slides" aria-controls="featured-track" className="size-11 rounded-full bg-ink text-snow"><span aria-hidden="true">←</span></Button>
           <Button variant="site" size="site" type="button" onClick={() => go(1)} aria-label="Next slides" aria-controls="featured-track" className="size-11 rounded-full bg-ink text-snow"><span aria-hidden="true">→</span></Button>
         </div>
-      </div>
       <ul id="featured-track" aria-live={autoRunning ? "off" : "polite"} className="grid min-h-[26rem] gap-6 md:grid-cols-3">
         {cards.map((card, i) => {
           const isOpen = expanded === card.id;
@@ -114,6 +107,6 @@ export function FeaturedCarousel() {
           ))}
         </div>
       ))}
-    </section>
+    </ChapterSection>
   );
 }

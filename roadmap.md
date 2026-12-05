@@ -1,3 +1,7 @@
+# Chapter bars, Insights grid and page rhythm
+- [x] Sticky chapter bars on the five homepage sections, single-link Insights cards in a 3/2/1 grid, 1400px content column with 24/48px side padding and 48/80px section spacing.
+- [x] Verified sticky bars with the header shown and hidden, card sizes and navigation, 1280/768/375px with no horizontal overflow, 37 tests.
+
 # Enterprise-style header, hero and transition band
 - [x] Slim hide-on-scroll header with keyboard-accessible Services and Insights panels; full-bleed hero with left-half content; ink point-of-view band with three pill links.
 - [x] Verified panels (hover, keyboard, Esc), scroll hide/show, reduced motion, hero inquiry opening, 1280px and 375px with no horizontal overflow, 37 tests.

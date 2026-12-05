@@ -186,6 +186,10 @@
 .drawer-in { animation: drawer-in 0.35s cubic-bezier(0.2, 0.8, 0.2, 1); }
 
 [id] { scroll-margin-top: 110px; }
+/* The header is a 64px row plus its hairline. Chapter bars stick just beneath it, or at the top edge while it is hidden. */
+:root { --site-header-height: 65px; --site-header-offset: var(--site-header-height); }
+:root:has(.site-header[data-hidden="true"]) { --site-header-offset: 0px; }
+.chapter-bar { position: sticky; top: var(--site-header-offset); z-index: 10; transition: top 0.25s ease; }
 /* Slim bar: slides away on scroll down and back on scroll up. */
 .site-header { position: fixed; left: 0; right: 0; top: 0; z-index: 20; background: var(--paper); border-bottom: 1px solid color-mix(in oklab, var(--ink) 15%, transparent); transition: transform 0.25s ease; }
 .site-header[data-hidden="true"] { transform: translateY(-100%); }
@@ -202,6 +206,8 @@
   /* No sliding for visitors who prefer reduced motion: the bar simply stays in place. */
   .site-header { transition: none; }
   .site-header[data-hidden="true"] { transform: none; }
+  :root:has(.site-header[data-hidden="true"]) { --site-header-offset: var(--site-header-height); }
+  .chapter-bar { transition: none; }
 }
 
 /* Title-card motion system */

@@ -116,7 +116,7 @@ function InsightArticle() {
           <Link to="/insights" className={`${textLinkClass} text-ink`}>All insights <span aria-hidden="true">→</span></Link>
         </div>
         <ul className="grid gap-6 md:grid-cols-2">
-          {others.map((other) => <li key={other.slug}><InsightCard insight={other} showSummary /></li>)}
+          {others.map((other) => <li key={other.slug} className="flex"><InsightCard insight={other} /></li>)}
         </ul>
       </section>
     </>

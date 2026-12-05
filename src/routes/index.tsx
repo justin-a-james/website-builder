@@ -10,7 +10,8 @@ import { Arrow } from "@/components/site/brand";
 import { useSiteInquiry } from "@/components/site/layout";
 import { FeaturedCarousel } from "@/components/site/featured-carousel";
 import { Reveal, usePrefersReducedMotion } from "@/components/site/motion";
-import { AudienceStrip, InsightCard, containerClass, sectionHeadingClass, textLinkClass } from "@/components/site/cards";
+import { AudienceStrip, InsightCard, containerClass } from "@/components/site/cards";
+import { ChapterSection } from "@/components/site/chapter-bar";
 import { WorkProjects } from "@/components/site/work-projects";
 import { IntroCallLink } from "@/components/site/secondary-ctas";
 import { insights } from "@/lib/insights";
@@ -120,19 +121,17 @@ function Index() {
 
       <FeaturedCarousel />
 
-      <AudienceStrip headingId="audiences-heading" />
+      <AudienceStrip headingId="audiences-heading" contained />
 
-      <section id="services" aria-labelledby="services-heading" className="bg-ink px-5 py-24 text-snow sm:px-8 lg:px-14 lg:py-36">
-        <div className="grid gap-12 lg:grid-cols-[0.75fr_1.25fr] lg:gap-24">
+      <ChapterSection id="services" tone="ink" eyebrow="What we do" title="From first thought to finish line." headingId="services-heading">
+        <div className="grid gap-10 lg:grid-cols-[0.75fr_1.25fr] lg:gap-24">
           <Reveal>
-            <p className={`${eyebrow} text-brand-on-dark`}>What we do</p>
-            <h2 id="services-heading" className="max-w-md text-4xl font-semibold leading-[1.02] tracking-[-0.045em] sm:text-5xl">From first thought to finish line.</h2>
-            <Button variant="site" size="site" type="button" onClick={() => setAllServices((v) => !v)} aria-expanded={allServices} aria-controls="services-list" className="mt-8 inline-flex min-h-11 items-center gap-3 text-xs font-bold uppercase tracking-[0.14em] text-snow underline decoration-brand underline-offset-8">{allServices ? "Show fewer services" : "See all services"} <span aria-hidden="true" className="inline-block">{allServices ? "↑" : "↓"}</span></Button>
-            <p className="mt-5 text-sm leading-relaxed text-snow/80">{projectPriceSignal}</p>
+            <Button variant="site" size="site" type="button" onClick={() => setAllServices((v) => !v)} aria-expanded={allServices} aria-controls="services-list" className="inline-flex min-h-11 items-center gap-3 text-xs font-bold uppercase tracking-[0.14em] text-snow underline decoration-brand underline-offset-8">{allServices ? "Show fewer services" : "See all services"} <span aria-hidden="true" className="inline-block">{allServices ? "↑" : "↓"}</span></Button>
+            <p className="mt-4 text-sm leading-relaxed text-snow/80">{projectPriceSignal}</p>
           </Reveal>
-          <div id="services-list" className="self-center border-t border-snow/20">
+          <div id="services-list" className="border-t border-snow/20">
             {serviceRows.map((service, i) => (
-              <Reveal as="article" delay={Math.min(i, 2) * 80} key={service.number} className="group grid gap-5 border-b border-snow/20 py-8 sm:grid-cols-[80px_1fr_1fr] sm:py-10">
+              <Reveal as="article" delay={Math.min(i, 1) * 80} key={service.number} className="group grid gap-5 border-b border-snow/20 py-8 sm:grid-cols-[80px_1fr_1fr] sm:py-10">
                 <span className="font-mono text-xs text-brand-on-dark">{service.number}</span>
                 <h3 className="text-2xl font-semibold tracking-[-0.03em]">{service.title}</h3>
                 <p className="text-sm leading-relaxed text-snow/80">{service.text}</p>
@@ -140,38 +139,22 @@ function Index() {
             ))}
           </div>
         </div>
-      </section>
+      </ChapterSection>
 
-      <section id="work" aria-labelledby="work-heading" className="bg-paper px-5 py-20 text-ink sm:px-8 lg:px-14 lg:py-28">
-        <div className="mb-10 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-          <Reveal>
-            <p className={`${eyebrow} text-brand-text`}>Selected work</p>
-            <h2 id="work-heading" className={sectionHeadingClass}>One project, shown honestly.</h2>
-          </Reveal>
-          <Link to="/work" className={`${textLinkClass} text-ink`}>See work <span aria-hidden="true">→</span></Link>
-        </div>
+      <ChapterSection id="work" tone="paper" eyebrow="Selected work" title="One project, shown honestly." headingId="work-heading" link={{ to: "/work", label: "See work" }}>
         <WorkProjects />
-      </section>
+      </ChapterSection>
 
-      <section id="thinking" aria-labelledby="thinking-heading" className="bg-cream px-5 py-20 text-ink sm:px-8 lg:px-14 lg:py-28">
-        <div className="mb-10 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-          <Reveal>
-            <p className={`${eyebrow} text-brand-text`}>Insights</p>
-            <h2 id="thinking-heading" className={sectionHeadingClass}>Our thinking.</h2>
-          </Reveal>
-          <Link to="/insights" className={`${textLinkClass} text-ink`}>All insights <span aria-hidden="true">→</span></Link>
-        </div>
-        <ul className="grid gap-6 md:grid-cols-3">
-          {insights.map((insight) => <li key={insight.slug}><InsightCard insight={insight} /></li>)}
+      <ChapterSection id="thinking" tone="cream" eyebrow="Insights" title="Our thinking." headingId="thinking-heading" link={{ to: "/insights", label: "All insights" }}>
+        <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {insights.map((insight) => <Reveal as="li" key={insight.slug} className="flex"><InsightCard insight={insight} /></Reveal>)}
         </ul>
-      </section>
+      </ChapterSection>
 
-      <section id="about" aria-labelledby="about-heading" className="bg-brand px-5 py-20 text-snow sm:px-8 lg:px-14 lg:py-28">
+      <ChapterSection id="about" tone="brand" eyebrow="About" title="Senior thinking. Sharp execution. No slow handoffs." headingId="about-heading" headingWeight="font-medium">
         <div className="grid items-start gap-12 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,0.6fr)] lg:gap-16">
           <div className="min-w-0">
-            <Reveal><p className={`${eyebrow} mb-6 text-snow`}>About</p></Reveal>
-            <Reveal delay={80}><h2 id="about-heading" className="max-w-4xl text-4xl font-medium leading-[1.05] tracking-[-0.045em] sm:text-5xl">Senior thinking. Sharp execution. No slow handoffs.</h2></Reveal>
-            <p className="mt-8 max-w-prose text-lg leading-relaxed text-snow">{aboutProfile.bio}</p>
+            <p className="max-w-prose text-lg leading-relaxed text-snow">{aboutProfile.bio}</p>
             <dl className="mt-10 grid gap-6 border-t border-snow/40 pt-6 sm:grid-cols-3">
               {aboutProfile.credentials.map((credential) => (
                 <div key={credential.label} className="min-w-0">
@@ -192,7 +175,7 @@ function Index() {
             </figcaption>
           </figure>
         </div>
-      </section>
+      </ChapterSection>
     </>
   );
 }
