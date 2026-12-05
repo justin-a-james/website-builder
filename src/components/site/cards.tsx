@@ -3,6 +3,8 @@ import { audiences } from "@/lib/audiences";
 import { INSIGHT_TYPE, type Insight } from "@/lib/insights";
 import { InsightGraphic } from "./card-graphics";
 
+/** Page content column: about 1400px wide with the site's side padding. Full-bleed bands put this inside. */
+export const containerClass = "mx-auto w-full max-w-[1400px] px-5 sm:px-8 lg:px-14";
 export const eyebrowClass = "mb-4 text-xs font-bold uppercase tracking-[0.2em]";
 export const sectionHeadingClass = "text-4xl font-semibold leading-[1.02] tracking-[-0.045em] sm:text-5xl";
 export const textLinkClass = "inline-flex min-h-11 items-center gap-3 text-xs font-bold uppercase tracking-[0.14em] underline decoration-brand underline-offset-8";

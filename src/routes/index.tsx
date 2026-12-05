@@ -10,15 +10,22 @@ import { Arrow } from "@/components/site/brand";
 import { useSiteInquiry } from "@/components/site/layout";
 import { FeaturedCarousel } from "@/components/site/featured-carousel";
 import { Reveal, usePrefersReducedMotion } from "@/components/site/motion";
-import { AudienceStrip, InsightCard, sectionHeadingClass, textLinkClass } from "@/components/site/cards";
+import { AudienceStrip, InsightCard, containerClass, sectionHeadingClass, textLinkClass } from "@/components/site/cards";
 import { WorkProjects } from "@/components/site/work-projects";
-import { SecondaryCtas } from "@/components/site/secondary-ctas";
+import { IntroCallLink } from "@/components/site/secondary-ctas";
 import { insights } from "@/lib/insights";
 
 const TITLE = "MOD 12 | Web Design & Development";
+// Shared by the page description and the point-of-view band so the two never drift apart.
+const TAGLINE = "Thoughtful strategy, distinctive design and fast websites for ambitious brands.";
+const povLinks = [
+  { to: "/services", name: "Services" },
+  { to: "/work", name: "Work" },
+  { to: "/process", name: "Process" },
+] as const;
 
 export const Route = createFileRoute("/")({
-  head: () => ({ ...pageHead("/", TITLE, "MOD 12 is a web design and development group with members across the country. Thoughtful strategy, distinctive design and fast websites for ambitious brands."), scripts: [jsonLd(websiteSchema)] }),
+  head: () => ({ ...pageHead("/", TITLE, `MOD 12 is a web design and development group with members across the country. ${TAGLINE}`), scripts: [jsonLd(websiteSchema)] }),
   component: Index,
 });
 
@@ -32,7 +39,8 @@ function useHeroParallax() {
     const update = () => {
       frame = 0;
       const y = Math.min(window.scrollY, window.innerHeight);
-      el.style.transform = `translate3d(0, ${y * 0.12}px, 0) scale(${1 - y / window.innerHeight * 0.04})`;
+      // The artwork is 10% taller than the hero, so this drift never uncovers an edge.
+      el.style.transform = `translate3d(0, ${y * 0.06}px, 0)`;
     };
     const onScroll = () => { if (!frame) frame = requestAnimationFrame(update); };
     update();
@@ -64,43 +72,53 @@ function Index() {
   const serviceRows = allServices ? [...services, ...moreServices] : services;
   return (
     <>
-      <section data-hero className="relative min-h-[92vh] overflow-x-clip px-5 pb-12 pt-5 sm:px-8 lg:px-14 lg:pb-16">
-        <div className="speed-line absolute right-0 top-0 h-full w-[42%] bg-brand" />
-        <div aria-hidden="true" className="h-[65px] md:h-[61px]" />
-        <div className="relative z-10 flex min-h-[calc(92vh-92px)] flex-col justify-end pt-10 lg:pt-12">
-          <div className="relative min-h-[20vh] w-full flex-1 overflow-hidden rounded-[1.5rem] ring-1 ring-ink/10 sm:min-h-[26vh] lg:min-h-[30vh]">
-            <div ref={parallaxRef} className="hero-parallax absolute inset-0">
-              <img src={heroSpeed} alt="Long-exposure red and black motion streaks racing across a warm paper background" width={1600} height={800} loading="eager" fetchPriority="high" className="h-full w-full object-cover object-center" />
+      <section data-hero className="relative isolate flex min-h-[85vh] flex-col overflow-hidden bg-ink pt-16 text-snow">
+        <div ref={parallaxRef} className="hero-parallax absolute inset-x-0 -top-[10%] -z-10 h-[110%]">
+          <img src={heroSpeed} alt="Long-exposure red and black motion streaks racing across a warm paper background" width={1600} height={800} loading="eager" fetchPriority="high" className="h-full w-full object-cover object-right" />
+        </div>
+        <div aria-hidden="true" className="speed-line absolute right-0 top-0 -z-10 h-full w-[42%] bg-brand" />
+        <div aria-hidden="true" className="hero-overlay absolute inset-0 -z-10" />
+        <div className={`${containerClass} grid flex-1 grid-cols-12 items-end py-12 lg:py-20`}>
+          <div className="col-span-12 min-w-0 lg:col-span-6">
+            <p className="hero-enter mb-5 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] text-snow/85"><span className="h-px w-10 shrink-0 bg-brand" />Web design &amp; development · Nationwide</p>
+            <h1 className="text-[clamp(3rem,6vw,6.5rem)] font-semibold leading-[0.86] tracking-[-0.075em]">
+              <span className="title-line title-line-left"><span>{lines[0]}</span></span>
+              <span className="title-line title-line-right pl-[4vw]"><span>at <span className="text-brand">full speed.</span></span></span>
+            </h1>
+            <p className="hero-enter mt-7 max-w-md text-lg leading-relaxed text-snow/85">We bring web design and development together to build high-performing websites for ambitious brands ready to move forward.</p>
+            <div className="hero-enter mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+              <Button variant="site" size="site" onClick={startProject} className="min-h-11 gap-3 rounded-full bg-brand px-6 py-4 text-xs font-bold uppercase tracking-[0.14em] text-snow focus-visible:outline-snow motion-safe:transition-transform motion-safe:hover:-translate-y-0.5">Start a project <Arrow /></Button>
+              <IntroCallLink dark text />
             </div>
-          </div>
-          <p className="hero-enter mb-4 mt-6 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] text-ink/80"><span className="h-px w-10 bg-brand" />Web design &amp; development · Nationwide</p>
-          <h1 className="max-w-[1100px] text-[clamp(4.2rem,11vw,10rem)] font-semibold leading-[0.82] tracking-[-0.075em]">
-            <span className="title-line title-line-left"><span>{lines[0]}</span></span>
-            <span className="title-line title-line-right pl-[10vw]"><span>at <span className="text-brand">full speed.</span></span></span>
-          </h1>
-          <div className="mt-9 flex flex-col gap-8 border-t border-ink/15 pt-6 md:flex-row md:items-end md:justify-between">
-            <p className="hero-enter max-w-md text-lg leading-relaxed text-ink/65">We bring web design and development together to build high-performing websites for ambitious brands ready to move forward.</p>
-            <div className="flex flex-col items-start gap-5 md:items-end">
-              <div className="hero-enter flex flex-wrap items-center gap-x-6 gap-y-4">
-                <Button variant="site" size="site" onClick={startProject} className="min-h-11 rounded-full bg-ink px-6 py-4 text-xs font-bold uppercase tracking-[0.14em] text-snow motion-safe:transition-transform motion-safe:hover:-translate-y-0.5">Start a project <Arrow /></Button>
-                <SecondaryCtas />
-              </div>
-              <p data-testid="hero-trust" className="hero-enter max-w-full text-xs font-bold uppercase leading-relaxed tracking-[0.16em] md:text-right">{projectTrustFacts.join(" · ")}</p>
-              <div className="hero-enter flex items-center gap-3 text-xs font-bold uppercase tracking-[0.16em]">
-                <span className="relative flex size-2"><span className="absolute inline-flex size-full motion-safe:animate-ping rounded-full bg-brand opacity-40" /><span className="relative inline-flex size-2 rounded-full bg-brand" /></span>
-                Now booking new projects
-              </div>
+            <p data-testid="hero-trust" className="hero-enter mt-6 text-xs font-bold uppercase leading-relaxed tracking-[0.16em] text-snow/85">{projectTrustFacts.join(" · ")}</p>
+            <div className="hero-enter mt-3 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.16em] text-snow/85">
+              <span className="relative flex size-2"><span className="absolute inline-flex size-full motion-safe:animate-ping rounded-full bg-brand opacity-40" /><span className="relative inline-flex size-2 rounded-full bg-brand" /></span>
+              Now booking new projects
             </div>
           </div>
         </div>
       </section>
 
-      <FeaturedCarousel />
-
-      <section aria-labelledby="pov-heading" className="bg-cream px-5 py-24 text-ink sm:px-8 lg:px-14 lg:py-32">
-        <Reveal><p className={`${eyebrow} text-brand-text`}>Point of view</p></Reveal>
-        <Reveal delay={80}><h2 id="pov-heading" className="max-w-5xl text-4xl font-medium leading-[1.05] tracking-[-0.045em] sm:text-5xl">A website should move a business forward, not just sit there looking good.</h2></Reveal>
+      <section aria-labelledby="pov-heading" className="border-t border-snow/15 bg-ink py-12 text-snow lg:py-20">
+        <div className={`${containerClass} grid grid-cols-12 gap-y-10 lg:items-end lg:gap-x-10`}>
+          <div className="col-span-12 lg:col-span-6">
+            <p className={`${eyebrow} text-brand-on-dark`}>Point of view</p>
+            <h2 id="pov-heading" className="text-4xl font-medium leading-[1.05] tracking-[-0.045em] sm:text-5xl">A website should move a business forward, not just sit there looking good.</h2>
+            <p className="mt-6 max-w-prose text-lg leading-relaxed text-snow/80">{TAGLINE}</p>
+          </div>
+          <ul className="col-span-12 flex flex-wrap gap-3 lg:col-span-6 lg:justify-end">
+            {povLinks.map(({ to, name }) => (
+              <li key={to}>
+                <Button asChild variant="site" size="site" className="min-h-11 gap-3 rounded-full border border-snow/40 px-6 py-3 text-xs font-bold uppercase tracking-[0.14em] text-snow focus-visible:outline-snow motion-safe:transition-colors hover:bg-snow hover:text-ink">
+                  <Link to={to}>{name} <Arrow /></Link>
+                </Button>
+              </li>
+            ))}
+          </ul>
+        </div>
       </section>
+
+      <FeaturedCarousel />
 
       <AudienceStrip headingId="audiences-heading" />
 

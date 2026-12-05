@@ -1,3 +1,7 @@
+# Enterprise-style header, hero and transition band
+- [x] Slim hide-on-scroll header with keyboard-accessible Services and Insights panels; full-bleed hero with left-half content; ink point-of-view band with three pill links.
+- [x] Verified panels (hover, keyboard, Esc), scroll hide/show, reduced motion, hero inquiry opening, 1280px and 375px with no horizontal overflow, 37 tests.
+
 # Footer and legal pages
 - [x] Add Privacy Policy and Terms drafts, footer legal links, a configurable LinkedIn placeholder and Back to top; retain service anchors, project CTA and contact email without changing the inquiry form.
 - [x] Verify both legal pages, every footer link, desktop/375px layouts, 37 route/regression tests and automatic build.

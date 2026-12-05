@@ -186,15 +186,23 @@
 .drawer-in { animation: drawer-in 0.35s cubic-bezier(0.2, 0.8, 0.2, 1); }
 
 [id] { scroll-margin-top: 110px; }
-.site-header { position: absolute; left: 0; right: 0; top: 0; z-index: 20; padding: 20px 20px 0; }
-.site-header-pinned { position: fixed; background: var(--paper); }
+/* Slim bar: slides away on scroll down and back on scroll up. */
+.site-header { position: fixed; left: 0; right: 0; top: 0; z-index: 20; background: var(--paper); border-bottom: 1px solid color-mix(in oklab, var(--ink) 15%, transparent); transition: transform 0.25s ease; }
+.site-header[data-hidden="true"] { transform: translateY(-100%); }
+.mega-panel { box-shadow: 0 24px 40px -24px color-mix(in oklab, var(--ink) 35%, transparent); }
+/* Hero legibility: ink fading to clear over the brand artwork. Rises from the bottom on phones, runs left to right on desktop. */
+.hero-overlay { background: linear-gradient(to top, var(--ink) 0%, color-mix(in oklab, var(--ink) 94%, transparent) 62%, color-mix(in oklab, var(--ink) 62%, transparent) 100%); }
+@media (min-width: 1024px) { .hero-overlay { background: linear-gradient(to right, var(--ink) 0%, color-mix(in oklab, var(--ink) 94%, transparent) 38%, transparent 82%); } }
 .site-nav-link { position: relative; }
 .site-nav-link[aria-current="page"]::after { content: ""; position: absolute; left: 0; right: 0; bottom: -8px; height: 2px; background: var(--brand); }
 .skip-link { position: fixed; top: 12px; left: 20px; z-index: 100; transform: translateY(-200%); background: var(--ink); color: var(--snow); padding: 12px 20px; }
 .skip-link:focus { transform: translateY(0); outline: 2px solid var(--brand); outline-offset: 2px; }
-@media (min-width: 640px) { .site-header { padding-left: 32px; padding-right: 32px; } }
-@media (min-width: 1024px) { .site-header { padding-left: 56px; padding-right: 56px; } }
-@media (prefers-reduced-motion: reduce) { .drawer-in { animation: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .drawer-in { animation: none; }
+  /* No sliding for visitors who prefer reduced motion: the bar simply stays in place. */
+  .site-header { transition: none; }
+  .site-header[data-hidden="true"] { transform: none; }
+}
 
 /* Title-card motion system */
 .title-line { display: block; padding-bottom: 0.08em; }

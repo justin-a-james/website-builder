@@ -19,7 +19,9 @@
 - Render every carousel card on the server and choose the visible ones with breakpoint classes, animating only after a slide change, so nothing swaps or fades in on first paint.
 - Keep one main landmark in SiteLayout; content routes return sections and share its inquiry context rather than create another modal.
 - Share service content through src/lib/services.ts so the home teaser, full services page and structured data stay aligned.
-- Keep the header out of document flow and pin it only after the route's data-hero section; manage drawer keyboard focus and body scrolling independently of inquiry behavior.
+- Keep the header a fixed slim bar out of document flow that hides on scroll down and returns on scroll up, staying put while a panel is open, focus is inside it or reduced motion is preferred; manage drawer keyboard focus and body scrolling independently of inquiry behavior.
+- Build desktop mega-menu panels in header.tsx from the shared services, insights and offer data, each behind a toggle button with aria-expanded next to its nav link, so panels never drift from the pages they link to.
+- Wrap full-bleed bands' content in containerClass from cards.tsx so the content column and side padding stay consistent.
 - Use Radix dialog primitives for inquiry focus containment and dismissal, with SiteLayout restoring the captured opener; keep sending logic unchanged to preserve delivery behavior.
 - Keep bounded mailto fallback construction in a browser-safe inquiry-form helper so failure paths share one encoding implementation.
 - Share pricing, homepage process and FAQs through project-offer data, deriving FAQ structured data from the displayed entries so offer changes stay consistent.
