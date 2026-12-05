@@ -1,3 +1,7 @@
+# Selected Work peek slider
+- [x] Homepage Selected Work as a scroll-snap slider with a peeking next slide, progress bar, counter, round buttons and an Explore more work link; /work grid unchanged.
+- [x] Verified buttons, arrow keys, scroll-driven counter, reduced motion, 1280/768/375px with no horizontal overflow, 37 tests.
+
 # Chapter bars, Insights grid and page rhythm
 - [x] Sticky chapter bars on the five homepage sections, single-link Insights cards in a 3/2/1 grid, 1400px content column with 24/48px side padding and 48/80px section spacing.
 - [x] Verified sticky bars with the header shown and hidden, card sizes and navigation, 1280/768/375px with no horizontal overflow, 37 tests.

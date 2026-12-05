@@ -30,7 +30,7 @@
 - Derive the /process page and its HowTo structured data from the shared inquiry steps in project-offer data; show the FAQ accordion and FAQPage data together on /contact.
 - Serve each Insights article at /insights/$slug from src/lib/insights.ts (insights.index.tsx lists them), with read time derived from word count and specific claims limited to approved offer data.
 - Keep Insights articles, the Work story and the audience lines as data in src/lib (insights, work, audiences) built from the shared offer and services copy, so no page states a claim the approved data lacks.
-- Render Insights cards and the audience strip from src/components/site/cards.tsx; share case-study presentation through src/components/site/work-projects.tsx so home and Work stay aligned.
+- Render Insights cards and the audience strip from src/components/site/cards.tsx; share ProjectScreens between the /work grid (work-projects.tsx) and the homepage scroll-snap slider (work-slider.tsx), whose controls only read and set scroll position.
 - Keep case-study fields in src/lib/work.ts, with null for unfilled screenshots, scores, stack and results; cap the shared presentation at three projects to avoid invented evidence or extra slots.
 - List header and mobile-menu links from src/components/site/nav.ts, and show the desktop nav from the lg breakpoint so six links never crowd the header.
 - Use brand red only as an accent (rules, links, buttons) outside the homepage About band; section backgrounds alternate ink, paper and cream.

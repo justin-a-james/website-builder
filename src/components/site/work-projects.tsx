@@ -22,13 +22,21 @@ function ScreenshotSlot({ project, device }: { project: ProjectCaseStudy; device
   );
 }
 
+/** The desktop and mobile screenshot frames side by side; shared by the Work grid and the homepage slider. */
+const screenColumns = "grid-cols-[minmax(0,1fr)_minmax(0,0.28fr)]";
+export function ProjectScreens({ project, className = "", columns = screenColumns }: { project: ProjectCaseStudy; className?: string; columns?: string }) {
+  return (
+    <div className={`grid ${columns} items-center gap-3 bg-stone p-5 sm:gap-5 sm:p-8 ${className}`}>
+      <ScreenshotSlot project={project} device="desktop" />
+      <ScreenshotSlot project={project} device="mobile" />
+    </div>
+  );
+}
+
 function ProjectCard({ project, headingLevel: Heading, featured }: { project: ProjectCaseStudy; headingLevel: "h2" | "h3"; featured: boolean }) {
   return (
     <article className={`min-w-0 overflow-hidden rounded-lg border border-ink/15 bg-cream text-ink ${featured ? "lg:col-span-2 lg:grid lg:grid-cols-2" : ""}`}>
-      <div className={`grid grid-cols-[minmax(0,1fr)_minmax(0,0.28fr)] items-center gap-3 bg-stone p-5 sm:gap-5 sm:p-8 ${featured ? "lg:content-center" : ""}`}>
-        <ScreenshotSlot project={project} device="desktop" />
-        <ScreenshotSlot project={project} device="mobile" />
-      </div>
+      <ProjectScreens project={project} className={featured ? "lg:content-center" : ""} />
       <div className="p-6 sm:p-8">
         <p className="mb-4 text-xs font-bold uppercase text-brand-text">{project.label}</p>
         <Heading className="text-3xl font-semibold leading-tight">{project.title ?? "Project name — placeholder"}</Heading>

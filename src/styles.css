@@ -190,6 +190,17 @@
 :root { --site-header-height: 65px; --site-header-offset: var(--site-header-height); }
 :root:has(.site-header[data-hidden="true"]) { --site-header-offset: 0px; }
 .chapter-bar { position: sticky; top: var(--site-header-offset); z-index: 10; transition: top 0.25s ease; }
+/* Page gutter: the content column's side padding, including the centring margin once the page is wider than the column. */
+:root { --page-gutter: 24px; }
+@media (min-width: 1024px) { :root { --page-gutter: max(48px, calc((100vw - 1400px) / 2 + 48px)); } }
+/* Peek slider: an edge-to-edge scroll-snap row whose slides start on the content column and leave the next one showing (about 12% of the width on phones, 9% from tablets up). */
+.peek-track { display: flex; gap: 16px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; padding-inline: var(--page-gutter); scroll-padding-inline: var(--page-gutter); scrollbar-width: none; }
+.peek-track::-webkit-scrollbar { display: none; }
+.peek-track > * { flex: 0 0 calc(88% + 0.76 * var(--page-gutter) - 16px); scroll-snap-align: start; }
+@media (min-width: 768px) {
+  .peek-track { gap: 24px; }
+  .peek-track > * { flex-basis: calc(91% + 0.82 * var(--page-gutter) - 24px); }
+}
 /* Slim bar: slides away on scroll down and back on scroll up. */
 .site-header { position: fixed; left: 0; right: 0; top: 0; z-index: 20; background: var(--paper); border-bottom: 1px solid color-mix(in oklab, var(--ink) 15%, transparent); transition: transform 0.25s ease; }
 .site-header[data-hidden="true"] { transform: translateY(-100%); }

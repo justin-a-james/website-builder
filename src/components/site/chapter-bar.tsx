@@ -27,8 +27,13 @@ function BarLink({ link, className }: { link: ChapterLink; className: string }) 
  * link on the right. The bar sticks under the header while its section is on screen. On phones
  * the link moves to the end of the section so the bar stays one slim row.
  */
-export function ChapterSection({ tone, eyebrow, title, headingId, link, headingWeight = "font-semibold", children, ...section }: {
-  tone: Tone; eyebrow: string; title: string; headingId: string; link?: ChapterLink; headingWeight?: string; children: ReactNode;
+export function ChapterSection({ tone, eyebrow, title, headingId, link, headingWeight = "font-semibold", bleed = false, linkOnPhones = true, children, ...section }: {
+  tone: Tone; eyebrow: string; title: string; headingId: string; link?: ChapterLink; headingWeight?: string;
+  /** Let the content run edge to edge; it then applies containerClass to its own parts. */
+  bleed?: boolean;
+  /** Repeat the bar link at the end of the section on phones. Turn off when the content ends with its own link there. */
+  linkOnPhones?: boolean;
+  children: ReactNode;
 } & Omit<ComponentPropsWithRef<"section">, "title" | "className" | "children">) {
   const t = tones[tone];
   return (
@@ -42,9 +47,9 @@ export function ChapterSection({ tone, eyebrow, title, headingId, link, headingW
           {link && <BarLink link={link} className={`hidden sm:inline-flex ${t.link}`} />}
         </div>
       </div>
-      <div className={`${containerClass} ${sectionSpacingClass}`}>
+      <div className={`${bleed ? "" : containerClass} ${sectionSpacingClass}`}>
         {children}
-        {link && <BarLink link={link} className={`mt-8 inline-flex sm:hidden ${t.link}`} />}
+        {link && linkOnPhones && <BarLink link={link} className={`mt-8 inline-flex sm:hidden ${t.link}`} />}
       </div>
     </section>
   );

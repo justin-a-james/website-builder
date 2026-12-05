@@ -12,7 +12,7 @@ import { FeaturedCarousel } from "@/components/site/featured-carousel";
 import { Reveal, usePrefersReducedMotion } from "@/components/site/motion";
 import { AudienceStrip, InsightCard, containerClass } from "@/components/site/cards";
 import { ChapterSection } from "@/components/site/chapter-bar";
-import { WorkProjects } from "@/components/site/work-projects";
+import { WorkSlider } from "@/components/site/work-slider";
 import { IntroCallLink } from "@/components/site/secondary-ctas";
 import { insights } from "@/lib/insights";
 
@@ -141,8 +141,8 @@ function Index() {
         </div>
       </ChapterSection>
 
-      <ChapterSection id="work" tone="paper" eyebrow="Selected work" title="One project, shown honestly." headingId="work-heading" link={{ to: "/work", label: "See work" }}>
-        <WorkProjects />
+      <ChapterSection id="work" tone="paper" eyebrow="Selected work" title="One project, shown honestly." headingId="work-heading" link={{ to: "/work", label: "See work" }} bleed linkOnPhones={false}>
+        <WorkSlider />
       </ChapterSection>
 
       <ChapterSection id="thinking" tone="cream" eyebrow="Insights" title="Our thinking." headingId="thinking-heading" link={{ to: "/insights", label: "All insights" }}>
