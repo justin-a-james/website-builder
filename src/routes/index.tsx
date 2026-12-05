@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { UserRound } from "lucide-react";
-import heroSpeed from "@/assets/hero-speed.jpg";
+import { HeroBackground } from "@/components/site/hero-background";
 import { jsonLd, pageHead, websiteSchema } from "@/lib/site";
 import { services, moreServices } from "@/lib/services";
 import { projectPriceSignal, projectTrustFacts } from "@/lib/project-offer";
@@ -74,7 +74,7 @@ function Index() {
     <>
       <section data-hero className="relative isolate flex min-h-[85vh] flex-col overflow-hidden bg-ink pt-16 text-snow">
         <div ref={parallaxRef} className="hero-parallax absolute inset-x-0 -top-[10%] -z-10 h-[110%]">
-          <img src={heroSpeed} alt="Long-exposure red and black motion streaks racing across a warm paper background" width={1600} height={800} loading="eager" fetchPriority="high" className="h-full w-full object-cover object-right" />
+          <HeroBackground />
         </div>
         <div aria-hidden="true" className="speed-line absolute right-0 top-0 -z-10 h-full w-[42%] bg-brand" />
         <div aria-hidden="true" className="hero-overlay absolute inset-0 -z-10" />

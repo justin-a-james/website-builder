@@ -1,3 +1,7 @@
+# Homepage hero video
+- [x] Use the uploaded video and poster in the existing hero artwork position; poster only below 768px and for reduced motion.
+- [x] Verified playback, poster-only fallbacks with no video requests, live preference changes, parallax and no horizontal overflow at 1280/768/375px; all 40 tests pass and automatic build is clean.
+
 # Homepage consolidation
 - [x] Six blocks: hero, intro band with the audience row, What we do with the how-we-work carousel under a hairline, Work slider, three Insights cards, About.
 - [x] Verified six blocks, carousel controls on the dark band, services toggle, 1280/768/375px with no horizontal overflow, 37 tests.

@@ -10,6 +10,7 @@
 <!-- LOVABLE:END -->
 
 ## Site architecture
+- Gate hero video mounting until hydration and only at >=768px without reduced motion; use the uploaded poster otherwise to avoid unwanted downloads and autoplay.
 - Share secondary call and teardown CTAs through src/components/site/secondary-ctas.tsx and keep the booking URL in site configuration so destinations stay consistent.
 - Share the header, mobile drawer, footer and single inquiry modal through SiteLayout around the root Outlet so every page uses the same interactions.
 - Keep inquiry-modal extraction behavior-identical and leave src/lib/inquiry.ts untouched during presentation changes.
