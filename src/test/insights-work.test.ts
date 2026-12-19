@@ -59,7 +59,7 @@ describe("Work", () => {
   });
   it("keeps the previous in-house address pointing to the law firm story", () => {
     expect(movedWorkSlugs["mod12-website"]).toBe("law-firm");
-    expect(findCaseStudy(movedWorkSlugs["mod12-website"] ?? "")?.title).toBe("Law firm");
+    expect(findCaseStudy(movedWorkSlugs["mod12-website"] ?? "")?.title).toBe("Alder & Vale");
     expect(findCaseStudy("mod12-website")).toBeUndefined();
   });
   it("gives each story a brief, design decisions and a customer journey behind a working link", () => {

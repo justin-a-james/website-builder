@@ -1,24 +1,32 @@
 import type { ReactNode } from "react";
+import lawHero from "@/assets/alder-vale-architecture.jpg.asset.json";
+import lawLogo from "@/assets/alder-vale-logo.png.asset.json";
 
 type Device = "desktop" | "mobile";
 const serif = "Georgia, 'Times New Roman', serif";
 
 /** Law firm concept: restrained typography and a clear practice-area directory. */
 const legalAreas = ["Business law", "Estate planning", "Civil matters"] as const;
+function LawHero({ mobile = false }: { mobile?: boolean }) {
+  return <foreignObject x="0" y={mobile ? 40 : 60} width={mobile ? 180 : 800} height={mobile ? 204 : 380}>
+    <img src={lawHero.url} alt="" loading="lazy" width={1792} height={1008} className="h-full w-full object-cover object-right" />
+  </foreignObject>;
+}
 const lawFirm: Record<Device, ReactNode> = {
   desktop: <>
     <rect width="800" height="500" className="fill-paper" />
-    <text x="36" y="36" fontSize="20" fontFamily={serif} className="fill-ink">Law firm</text>
+    <image href={lawLogo.url} x="36" y="13" width="190" height="34" preserveAspectRatio="xMinYMid meet" />
     <text y="34" fontSize="10" className="fill-ink"><tspan x="360">Practice areas</tspan><tspan x="458">Our approach</tspan><tspan x="550">Contact</tspan></text>
     <rect x="636" y="16" width="128" height="28" rx="14" className="fill-ink" />
     <text x="700" y="34" textAnchor="middle" fontSize="9" className="fill-paper">Request a consultation</text>
-    <path d="M36 60h728" className="stroke-ink" opacity="0.18" />
-    <text x="36" y="116" fontSize="11" className="fill-brand-text">Legal support, clearly explained.</text>
-    <text fontSize="54" fontFamily={serif} className="fill-ink"><tspan x="34" y="184">A clear path</tspan><tspan x="34" y="244">through complex</tspan><tspan x="34" y="304">decisions.</tspan></text>
-    <text fontSize="12" className="fill-ink" opacity="0.8"><tspan x="36" y="342">Understand your options.</tspan><tspan x="36" y="360">Start with a conversation about what you need.</tspan></text>
-    <rect x="36" y="386" width="162" height="34" rx="17" className="fill-ink" />
-    <text x="117" y="407" textAnchor="middle" fontSize="10" className="fill-paper">Request a consultation →</text>
-    <rect x="482" y="100" width="282" height="322" className="fill-cream" />
+    <LawHero />
+    <rect y="60" width="800" height="380" className="fill-ink" opacity="0.52" />
+    <text x="36" y="116" fontSize="11" className="fill-snow">Legal support, clearly explained.</text>
+    <text fontSize="54" fontFamily={serif} className="fill-snow"><tspan x="34" y="184">A clear path</tspan><tspan x="34" y="244">through complex</tspan><tspan x="34" y="304">decisions.</tspan></text>
+    <text fontSize="12" className="fill-snow" opacity="0.9"><tspan x="36" y="342">Understand your options.</tspan><tspan x="36" y="360">Start with a conversation about what you need.</tspan></text>
+    <rect x="36" y="386" width="162" height="34" rx="17" className="fill-paper" />
+    <text x="117" y="407" textAnchor="middle" fontSize="10" className="fill-ink">Request a consultation →</text>
+    <rect x="482" y="100" width="282" height="322" className="fill-paper" opacity="0.94" />
     <text x="506" y="140" fontSize="22" fontFamily={serif} className="fill-ink">How we can help</text>
     {legalAreas.map((area, i) => <g key={area}>
       <path d={`M506 ${164 + i * 70}h234`} className="stroke-ink" opacity="0.18" />
@@ -31,14 +39,15 @@ const lawFirm: Record<Device, ReactNode> = {
   </>,
   mobile: <>
     <rect width="180" height="380" className="fill-paper" />
-    <text x="12" y="26" fontSize="15" fontFamily={serif} className="fill-ink">Law firm</text>
+    <image href={lawLogo.url} x="12" y="9" width="116" height="24" preserveAspectRatio="xMinYMid meet" />
     <path d="M152 18h16M152 24h16" strokeWidth="1.2" className="stroke-ink" />
-    <path d="M12 40h156" className="stroke-ink" opacity="0.18" />
-    <text x="12" y="65" fontSize="7" className="fill-brand-text">Legal support, clearly explained.</text>
-    <text fontSize="22" fontFamily={serif} className="fill-ink"><tspan x="12" y="104">A clear path</tspan><tspan x="12" y="136">through complex</tspan><tspan x="12" y="168">decisions.</tspan></text>
-    <text x="12" y="191" fontSize="8" className="fill-ink">Understand your options.</text>
-    <rect x="12" y="208" width="156" height="28" rx="14" className="fill-ink" />
-    <text x="90" y="225" textAnchor="middle" fontSize="8" className="fill-paper">Request a consultation →</text>
+    <LawHero mobile />
+    <rect y="40" width="180" height="204" className="fill-ink" opacity="0.63" />
+    <text x="12" y="65" fontSize="7" className="fill-snow">Legal support, clearly explained.</text>
+    <text fontSize="22" fontFamily={serif} className="fill-snow"><tspan x="12" y="104">A clear path</tspan><tspan x="12" y="136">through complex</tspan><tspan x="12" y="168">decisions.</tspan></text>
+    <text x="12" y="191" fontSize="8" className="fill-snow">Understand your options.</text>
+    <rect x="12" y="208" width="156" height="28" rx="14" className="fill-paper" />
+    <text x="90" y="225" textAnchor="middle" fontSize="8" className="fill-ink">Request a consultation →</text>
     {legalAreas.map((area, i) => <g key={area}>
       <path d={`M12 ${254 + i * 34}h156`} className="stroke-ink" opacity="0.18" />
       <text x="12" y={276 + i * 34} fontSize="12" fontFamily={serif} className="fill-ink">{area}</text>
