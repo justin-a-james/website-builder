@@ -7,7 +7,7 @@ import { insights } from "@/lib/insights";
 import { breadcrumbSchema, jsonLd, pageHead } from "@/lib/site";
 
 export const Route = createFileRoute("/insights/")({
-  head: () => ({ ...pageHead("/insights", "Insights — Our Thinking on Website Projects | MOD 12", "Articles from MOD 12 on what a $15k website includes, what sets a one to three month timeline, and owning your code, content and accounts at launch."), scripts: [jsonLd(breadcrumbSchema("/insights", "Insights"))] }),
+  head: () => ({ ...pageHead("/insights", "Insights — Our Thinking on Website Projects | MOD 12", "Articles from MOD 12 on what a custom website includes, what sets a one to three month timeline, and owning your code, content and accounts at launch."), scripts: [jsonLd(breadcrumbSchema("/insights", "Insights"))] }),
   component: Insights,
 });
 
@@ -20,7 +20,7 @@ function Insights() {
         <div className="relative z-10">
           <p className="mb-6 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] text-ink/80"><span className="h-px w-10 bg-brand" />Insights</p>
           <h1 className="max-w-5xl text-5xl font-semibold leading-[0.95] tracking-[-0.055em] sm:text-7xl lg:text-8xl">Our <span className="text-brand">thinking.</span></h1>
-          <p className="mt-9 max-w-xl border-t border-ink/15 pt-6 text-lg leading-relaxed text-ink/80">Three articles on cost, timeline and ownership: the questions that come up before a website project starts.</p>
+          <p className="mt-9 max-w-xl border-t border-ink/15 pt-6 text-lg leading-relaxed text-ink/80">Three articles on scope, timeline and ownership: the questions that come up before a website project starts.</p>
         </div>
       </section>
 

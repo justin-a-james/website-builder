@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { buildMailto } from '@/lib/inquiry-form';
 import { CONTACT_EMAIL, inquiryToText, type Inquiry } from '@/lib/inquiry';
 
-const inquiry: Inquiry = { name: 'Justin James', email: 'justin@example.com', scope: ['Development'], notes: 'A new website.' };
+const inquiry: Inquiry = { name: 'Justin James', email: 'justin@example.com', notes: 'A new website.' };
 
 describe('Inquiry email fallback', () => {
   it('preserves a short inquiry and the existing email destination', () => {

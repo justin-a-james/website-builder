@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Arrow } from "@/components/site/brand";
 import { useSiteInquiry } from "@/components/site/layout";
 import { breadcrumbSchema, jsonLd, pageHead } from "@/lib/site";
-import { clientNeeds, ownershipHandover, processSchema, processSteps, processTimeline, projectPriceSignal, reviewRounds } from "@/lib/project-offer";
+import { clientNeeds, ownershipHandover, processSchema, processSteps, processTimeline, reviewRounds } from "@/lib/project-offer";
 
 export const Route = createFileRoute("/process")({
   head: () => ({ ...pageHead("/process", "Our Process — How a MOD 12 Website Project Works", "From inquiry to launch: a scoping call, a fixed proposal, structured review rounds, and a website you own. Most MOD 12 projects take one to three months."), scripts: [jsonLd(breadcrumbSchema("/process", "Process")), jsonLd(processSchema)] }),
@@ -39,7 +39,6 @@ function Process() {
             </li>
           ))}
         </ol>
-        <p className="mt-8 text-sm leading-relaxed text-snow/80">{projectPriceSignal}</p>
       </section>
 
       <section aria-labelledby="timeline-heading" className="bg-cream px-5 py-24 text-ink sm:px-8 lg:px-14 lg:py-32">

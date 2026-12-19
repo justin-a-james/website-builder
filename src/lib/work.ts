@@ -25,18 +25,18 @@ export const workStory: CaseStudy = {
   summary: "The site you are on now, designed and built in-house to explain what MOD 12 does and make starting a project simple.",
   brief: [
     "MOD 12 needed its own site to do what it promises clients: explain the offer clearly, show how a project runs, and make it easy to start a conversation.",
-    "It also had to state the starting price, the usual timeline and who owns the finished work, without making visitors dig for them.",
+    "It also had to explain the usual timeline and who owns the finished work, without making visitors dig for them.",
   ],
   decisions: [
     { title: "One loud idea", text: "Red speed lines and a single headline carry the brand, so the rest of each page can stay quiet and readable." },
-    { title: "Answers before the form", text: "Price, timeline and ownership sit on the page, so the inquiry form only asks for what is needed to reply." },
+    { title: "Answers before the form", text: "Timeline and ownership are answered on the site, so the inquiry form only asks what you need and how to reply." },
     { title: "One form everywhere", text: "Every Start a project button opens the same short form, so there is one path to learn rather than several." },
     { title: "Motion you can turn off", text: "The hero video plays only on larger screens and gives way to a still image when reduced motion is switched on." },
   ],
   journey: [
     "Arrive on the homepage and see what MOD 12 does.",
     "Look through the work and the services.",
-    "Check the price, the timeline and how a project runs.",
+    "Check the timeline and how a project runs.",
     "Open the inquiry form and send a short brief.",
     "Get a reply within two working days.",
   ],

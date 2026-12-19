@@ -5,51 +5,20 @@ import { CONTACT_EMAIL, inquirySchema, sendInquiry, type Inquiry } from "@/lib/i
 import { buildMailto } from "@/lib/inquiry-form";
 import { Arrow } from "./brand";
 
-const scopes = ['Branding', 'Web design', 'Development', 'Full studio partner']
-const budgets = ['$15k–$30k', '$30k–$60k', '$60k+']
-const timelines = ['ASAP (<1 mo)', '1–3 months', 'Flexible']
-
-type Field = 'scope' | 'name' | 'email' | 'notes';
-const fieldOrder: Field[] = ['scope', 'name', 'email', 'notes'];
+type Field = 'notes' | 'name' | 'email';
+// Visual order, so a failed submit focuses the first invalid field on screen.
+const fieldOrder: Field[] = ['notes', 'name', 'email'];
 type FieldErrors = Partial<Record<Field, string>>;
 const fieldLabel = 'mb-3 block text-xs font-bold uppercase tracking-[0.16em] text-ink/55';
 const fieldControl = 'w-full border-b border-ink/25 bg-transparent py-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-paper';
 
-function Chips({ label, options, value, onChange, multi, error }: { label: string; options: string[]; value: string[]; onChange: (v: string[]) => void; multi?: boolean; error?: string | undefined }) {
-  return (
-    <fieldset aria-describedby={error ? 'inquiry-scope-error' : undefined}>
-      <legend className="mb-3 text-xs font-bold uppercase tracking-[0.16em] text-ink/55">{label}</legend>
-      <div className="flex flex-wrap gap-2">
-        {options.map((o) => {
-          const active = value.includes(o)
-          return (
-            <Button variant="site" size="site"
-              key={o}
-              type="button"
-              aria-pressed={active}
-              data-inquiry-field={label === 'Scope' ? 'scope' : undefined}
-              onClick={() => onChange(multi ? (active ? value.filter((v) => v !== o) : [...value, o]) : [o])}
-              className={`min-h-11 rounded-full border px-4 py-2 text-sm font-medium transition-colors ${active ? 'border-brand bg-brand text-snow' : 'border-ink/20 hover:border-ink'}`}
-            >
-              {o}
-            </Button>
-          )
-        })}
-      </div>
-      {error && <p id="inquiry-scope-error" className="mt-2 text-sm font-medium text-brand-text">{error}</p>}
-    </fieldset>
-  )
-}
-
-export function InquiryModal({ onClose, onRestoreFocus }: { onClose: () => void; onRestoreFocus: () => void }) {
+/** The one inquiry form: what you need, plus a name and email to reply to. `initialNotes` carries text typed elsewhere on the site. */
+export function InquiryModal({ onClose, onRestoreFocus, initialNotes = '' }: { onClose: () => void; onRestoreFocus: () => void; initialNotes?: string }) {
   const headingRef = useRef<HTMLHeadingElement>(null);
   const formRef = useRef<HTMLFormElement>(null);
-  const [scope, setScope] = useState<string[]>([])
-  const [budget, setBudget] = useState<string[]>([])
-  const [timeline, setTimeline] = useState<string[]>([])
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
-  const [notes, setNotes] = useState('')
+  const [notes, setNotes] = useState(initialNotes)
   const [company, setCompany] = useState('')
   const [errors, setErrors] = useState<FieldErrors>({})
   const [sending, setSending] = useState(false)
@@ -65,15 +34,12 @@ export function InquiryModal({ onClose, onRestoreFocus }: { onClose: () => void;
   const submit = async (e: React.FormEvent) => {
     e.preventDefault()
     if (sending) return
-    const parsed = inquirySchema.safeParse({
-      name, email, scope, notes, company,
-      budget: budget[0], timeline: timeline[0],
-    })
+    const parsed = inquirySchema.safeParse({ name, email, notes, company })
     if (!parsed.success) {
       const nextErrors: FieldErrors = {};
       for (const issue of parsed.error.issues) {
         const field = issue.path[0];
-        if (field !== 'scope' && field !== 'name' && field !== 'email' && field !== 'notes') continue;
+        if (field !== 'name' && field !== 'email' && field !== 'notes') continue;
         nextErrors[field] ??= issue.message;
       }
       const firstInvalid = fieldOrder.find((field) => nextErrors[field]);
@@ -113,19 +79,16 @@ export function InquiryModal({ onClose, onRestoreFocus }: { onClose: () => void;
         </div>
         {sent ? (
           <div>
-            <p className="max-w-md leading-relaxed text-ink/65">We got your brief and will reply to {email.trim()} within two working days.</p>
+            <p className="max-w-md leading-relaxed text-ink/65">We got your message and will reply to {email.trim()} within two working days.</p>
             <Button variant="site" size="site" onClick={onClose} className="mt-8 rounded-full bg-ink px-6 py-3 text-xs font-bold uppercase tracking-[0.14em] text-snow">Close</Button>
           </div>
         ) : (
           <form ref={formRef} noValidate onSubmit={submit} className="flex flex-col gap-7">
-            <Chips label="Scope" options={scopes} value={scope} onChange={setScope} multi error={errors.scope} />
-            <Chips label="Budget" options={budgets} value={budget} onChange={setBudget} />
-            <Chips label="Timeline" options={timelines} value={timeline} onChange={setTimeline} />
+            <div><label htmlFor="inquiry-notes" className={fieldLabel}>How can we help?</label><textarea id="inquiry-notes" data-inquiry-field="notes" placeholder="A few words about what you need" rows={4} maxLength={1000} value={notes} onChange={(e) => setNotes(e.target.value)} aria-invalid={errors.notes ? true : undefined} aria-describedby={errors.notes ? 'inquiry-notes-error' : undefined} className={`resize-none ${fieldControl}`} />{errors.notes && <p id="inquiry-notes-error" className="mt-2 text-sm font-medium text-brand-text">{errors.notes}</p>}</div>
             <div className="grid gap-4 sm:grid-cols-2">
               <div><label htmlFor="inquiry-name" className={fieldLabel}>Name</label><input id="inquiry-name" data-inquiry-field="name" placeholder="Your name" maxLength={100} value={name} onChange={(e) => setName(e.target.value)} aria-invalid={errors.name ? true : undefined} aria-describedby={errors.name ? 'inquiry-name-error' : undefined} className={fieldControl} />{errors.name && <p id="inquiry-name-error" className="mt-2 text-sm font-medium text-brand-text">{errors.name}</p>}</div>
               <div><label htmlFor="inquiry-email" className={fieldLabel}>Email</label><input id="inquiry-email" data-inquiry-field="email" type="email" placeholder="Email" maxLength={255} value={email} onChange={(e) => setEmail(e.target.value)} aria-invalid={errors.email ? true : undefined} aria-describedby={errors.email ? 'inquiry-email-error' : undefined} className={fieldControl} />{errors.email && <p id="inquiry-email-error" className="mt-2 text-sm font-medium text-brand-text">{errors.email}</p>}</div>
             </div>
-            <div><label htmlFor="inquiry-notes" className={fieldLabel}>Project notes</label><textarea id="inquiry-notes" data-inquiry-field="notes" placeholder="A few words about the project" rows={3} maxLength={1000} value={notes} onChange={(e) => setNotes(e.target.value)} aria-invalid={errors.notes ? true : undefined} aria-describedby={errors.notes ? 'inquiry-notes-error' : undefined} className={`resize-none ${fieldControl}`} />{errors.notes && <p id="inquiry-notes-error" className="mt-2 text-sm font-medium text-brand-text">{errors.notes}</p>}</div>
             <input type="text" name="company" tabIndex={-1} autoComplete="off" aria-hidden="true" value={company} onChange={(e) => setCompany(e.target.value)} className="absolute -left-[9999px] size-px opacity-0" />
             {fallback && (
               <div role="alert" className="rounded-2xl border border-ink/15 p-5 text-sm leading-relaxed">

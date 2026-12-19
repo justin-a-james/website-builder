@@ -4,7 +4,7 @@ import { containerClass } from "./cards";
 import { focusRingClass, textLinkHoverClass } from "./styles";
 
 // Same look as the site's text links; the display is set per placement so one copy can hide per breakpoint.
-const barLinkClass = `min-h-11 shrink-0 items-center gap-3 rounded-sm text-xs font-bold uppercase tracking-[0.14em] ${textLinkHoverClass} ${focusRingClass}`;
+const barLinkClass = `min-h-11 shrink-0 items-center gap-3 rounded-sm text-sm font-medium ${textLinkHoverClass} ${focusRingClass}`;
 
 type Tone = "paper" | "cream" | "ink" | "brand";
 type ChapterLink = { to: "/process" | "/work" | "/insights"; label: string };
@@ -42,7 +42,7 @@ export function ChapterSection({ tone, eyebrow, title, headingId, link, bleed = 
       <div className={`chapter-bar border-y ${t.bar}`}>
         <div className={`${containerClass} flex min-h-[54px] items-center justify-between gap-6 py-1.5 lg:min-h-[86px]`}>
           <div className="min-w-0">
-            <p className={`text-xs font-bold uppercase tracking-[0.2em] lg:mb-1 ${t.eyebrow}`}>{eyebrow}</p>
+            <p className={`text-sm font-medium lg:mb-1 ${t.eyebrow}`}>{eyebrow}</p>
             <h2 id={headingId} className={`text-lg font-semibold leading-tight tracking-[-0.045em] sm:text-2xl lg:text-3xl`}>{title}</h2>
           </div>
           {link && <BarLink link={link} className={`hidden sm:inline-flex ${t.link}`} />}

@@ -1,8 +1,18 @@
+# Remove all public prices
+- [x] Removed every price, minimum, budget range and budget question from pages, FAQs, forms, metadata, mockups and Insights; scanned all 15 pages.
+- [x] Pricing article renamed "What a custom website includes" at /insights/what-a-custom-website-includes, with the old address redirecting.
+- [x] /services#faqs: five non-price FAQs beside a "How can we help?" box that hands its text to the shared form (help text, name, email only).
+
+# Focused simplification
+- [x] Hero: no eyebrow or availability line, shorter copy, Start a project plus a quiet Explore our work link, slightly darker overlay.
+- [x] Menu: four sentence-case categories (Who we are, What we do, Our work, Our thinking) on desktop and mobile.
+- [x] Homepage: hero, work, services, why us, insights, footer; process detail stays on /process, all FAQs moved to the Services page.
+- [ ] Waiting on the owner: inquiry delivery by email is still not set up (the form falls back to the visitor's email app).
+
 # Homepage reorder and case studies
 - [x] Homepage: hero, Selected work, What we do best, Why MOD 12 with Who we build for, From kickoff to launch, Pricing & FAQs, Inside MOD 12, then the footer CTA. Testimonials omitted: none supplied.
 - [x] Three case studies with drawn desktop and mobile mockups and a story page each at /work/[slug]; the tax firm and fitness brand are labeled concept designs.
 - [x] Hero refinements, "Request an intro call" opens the inquiry form, Calendly and LinkedIn placeholders removed, $15k moved to Pricing & FAQs.
-- [ ] Waiting on the owner: inquiry delivery by email is still not set up (the form falls back to the visitor's email app).
 
 # Homepage hero video
 - [x] Use the uploaded video and poster in the existing hero artwork position; poster only below 768px and for reduced motion.

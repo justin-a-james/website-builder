@@ -1,14 +1,16 @@
 import { describe, expect, it } from "vitest";
 import { audiences } from "@/lib/audiences";
-import { countWords, findInsight, insights, insightSchemas, WORDS_PER_MINUTE } from "@/lib/insights";
+import { countWords, findInsight, insights, insightSchemas, movedInsightSlugs, WORDS_PER_MINUTE } from "@/lib/insights";
+import { inquirySteps, processSteps, projectFaqs } from "@/lib/project-offer";
+import { allServices } from "@/lib/services";
 import { caseStudies, CONCEPT_NOTE, findCaseStudy, selectedProjects, workStory } from "@/lib/work";
-import { companyNav, siteNav } from "@/components/site/nav";
+import { companyNav, navLinks, siteNav } from "@/components/site/nav";
 
 const allText = (value: unknown) => JSON.stringify(value);
 
 describe("Insights", () => {
   it("has exactly the three approved pieces, each with a measured read time", () => {
-    expect(insights.map((insight) => insight.title)).toEqual(["What a $15k website actually includes", "One to three months: what sets the timeline", "You own everything at launch"]);
+    expect(insights.map((insight) => insight.title)).toEqual(["What a custom website includes", "One to three months: what sets the timeline", "You own everything at launch"]);
     expect(insights.every((insight) => /^\d+ min read$/.test(insight.readTime))).toBe(true);
     expect(insightSchemas.map((schema) => schema.headline)).toEqual(insights.map((insight) => insight.title));
   });
@@ -31,14 +33,17 @@ describe("Insights", () => {
   });
   it("states no figures beyond the approved offer and no client claims", () => {
     const text = allText(insights.map((insight) => insight.sections));
-    expect(text.match(/\d+/g) ?? []).toEqual(expect.arrayContaining(["15"]));
-    expect((text.match(/\d+/g) ?? []).every((number) => number === "15")).toBe(true);
+    expect(text).not.toMatch(/\d/);
     expect(text).not.toMatch(/%|testimonial|our clients|draft genius|sarasota/i);
   });
-  it("mentions no price other than the $15k start", () => {
-    const prices = allText([insights, caseStudies, audiences]).match(/\$\s?\d[\d,.]*k?/g) ?? [];
-    expect(prices.length).toBeGreaterThan(0);
-    expect(prices.every((price) => price === "$15k")).toBe(true);
+  it("states no price, minimum or budget anywhere in the site's content", () => {
+    const text = allText([insights, caseStudies, audiences, projectFaqs, inquirySteps, processSteps, allServices, siteNav]);
+    expect(text).not.toMatch(/\$|\d+k\b|pric|budget|minimum|\bcosts?\b|\bfees?\b/i);
+  });
+  it("serves the renamed article at a price-free address and redirects the old one", () => {
+    expect(insights[0]?.slug).toBe("what-a-custom-website-includes");
+    expect(movedInsightSlugs).toEqual({ "what-a-15k-website-includes": "what-a-custom-website-includes" });
+    expect(findInsight(movedInsightSlugs["what-a-15k-website-includes"] ?? "")).toBe(insights[0]);
   });
 });
 
@@ -72,7 +77,13 @@ describe("Audiences and navigation", () => {
     expect(audiences.map((audience) => audience.name)).toEqual(["Small businesses", "Startups", "Established brands"]);
   });
   it("links Insights and Work from the header, mobile menu and footer", () => {
-    expect(siteNav.map((item) => item.to)).toEqual(expect.arrayContaining(["/insights", "/work"]));
+    expect(navLinks.map((item) => item.to)).toEqual(expect.arrayContaining(["/insights", "/work"]));
     expect(companyNav.map((item) => item.name)).toEqual(["Home", "Process", "Insights", "Work", "About"]);
+  });
+  it("groups the primary navigation into four sentence-case categories", () => {
+    expect(siteNav.map((item) => item.name)).toEqual(["Who we are", "What we do", "Our work", "Our thinking"]);
+    expect(navLinks.map((link) => `${link.name} ${link.to}${link.hash ? `#${link.hash}` : ""}`)).toEqual([
+      "About /about", "Contact /contact", "Services /services", "Process /process", "FAQs /services#faqs", "Our work /work", "Our thinking /insights",
+    ]);
   });
 });

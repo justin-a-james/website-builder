@@ -1,7 +1,7 @@
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { projectFaqs } from "@/lib/project-offer";
 
-/** The shared FAQ accordion, used on /contact (all entries) and in the homepage pricing block (a subset). */
+/** The shared FAQ accordion, shown in full at /services#faqs. */
 export function FaqList({ faqs = projectFaqs }: { faqs?: typeof projectFaqs }) {
   return (
     <Accordion type="single" collapsible className="border-t border-ink/15">

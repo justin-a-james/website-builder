@@ -89,7 +89,7 @@ export function WorkSlider() {
         <div aria-hidden="true" className="relative h-0.5 min-w-full flex-1 bg-ink/15 sm:min-w-0">
           <span className="absolute inset-y-0 bg-brand" style={{ width: `${share}%`, left: `${position.progress * (100 - share)}%` }} />
         </div>
-        <p aria-live="polite" aria-atomic="true" className="text-xs font-bold tabular-nums tracking-[0.14em]">
+        <p aria-live="polite" aria-atomic="true" className="text-sm font-medium tabular-nums">
           <span className="sr-only">Project </span>{position.index + 1} <span aria-hidden="true">/</span><span className="sr-only">of</span> {projects.length}
         </p>
         <div className="flex items-center gap-3">

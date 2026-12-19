@@ -1,15 +1,17 @@
-import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound, redirect } from "@tanstack/react-router";
 import type { ErrorComponentProps } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { Arrow } from "@/components/site/brand";
 import { eyebrowClass, InsightCard, sectionHeadingClass, textLinkClass } from "@/components/site/cards";
 import { useSiteInquiry } from "@/components/site/layout";
 import { SecondaryCtas } from "@/components/site/secondary-ctas";
-import { findInsight, INSIGHT_AUTHOR, insightBreadcrumbSchema, insightPath, insights, insightSchema } from "@/lib/insights";
+import { findInsight, INSIGHT_AUTHOR, insightBreadcrumbSchema, insightPath, insights, insightSchema, movedInsightSlugs } from "@/lib/insights";
 import { jsonLd, pageHead } from "@/lib/site";
 
 export const Route = createFileRoute("/insights/$slug")({
   loader: ({ params }) => {
+    const moved = movedInsightSlugs[params.slug];
+    if (moved) throw redirect({ to: "/insights/$slug", params: { slug: moved }, statusCode: 301 });
     const insight = findInsight(params.slug);
     if (!insight) throw notFound();
     return { insight };

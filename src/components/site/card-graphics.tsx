@@ -1,5 +1,4 @@
 import type { ReactNode } from "react";
-import { projectStartingPrice } from "@/lib/project-offer";
 
 export type ProcessGraphicKind = "inquiry" | "scoping" | "build" | "collaboration" | "performance" | "ownership";
 
@@ -39,11 +38,11 @@ export function ProcessGraphic({ kind, className }: { kind: ProcessGraphicKind; 
 export function InsightGraphic({ slug, className = "h-44 w-full" }: { slug: string; className?: string }) {
   let graphic: ReactNode;
   switch (slug) {
-    case "what-a-15k-website-includes":
+    case "what-a-custom-website-includes":
       graphic = <>
         <path d="M30 28h46M30 28v46M430 148h-46M430 148v-46" className="stroke-brand" strokeWidth="3" fill="none" />
-        <text x="230" y="110" textAnchor="middle" fontSize="90" fontWeight="700" className="fill-ink">${projectStartingPrice / 1000}k</text>
-        <text x="230" y="145" textAnchor="middle" fontSize="12" fontWeight="600" className="fill-ink">PROJECTS START HERE</text>
+        <text x="230" y="104" textAnchor="middle" fontSize="72" fontWeight="700" letterSpacing="-3" className="fill-ink">Made to fit.</text>
+        <text x="230" y="140" textAnchor="middle" fontSize="13" fontWeight="500" className="fill-ink">Scoped around what you need</text>
       </>;
       break;
     case "what-sets-the-timeline":

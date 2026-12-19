@@ -15,7 +15,7 @@ function PrivacyPolicy() {
   return (
     <LegalPage title="Privacy Policy" intro="This plain-language draft explains what this website does with information and which services are involved. It covers this website only, not a separate client agreement.">
       <LegalSection title="When you send an inquiry">
-        <p>The inquiry form asks for your name, email address and project scope. You can also choose a budget and timeline and add project notes.</p>
+        <p>The inquiry form asks for your name, your email address and a short description of what you need.</p>
         <p>Submitting the form sends those details to the website server. If email delivery is configured, Resend, the email delivery provider, receives the message and your email address so it can deliver the inquiry to <a className={legalLinkClass} href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
         <p>If email delivery is not configured or fails, the site prepares a pre-filled email for your email app. That fallback sends nothing until you choose to send the email. You can also write to MOD 12 directly.</p>
         <p>MOD 12 uses inquiry information to respond and discuss a possible project. It does not sell that information or use this form to add you to a marketing list.</p>

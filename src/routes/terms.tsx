@@ -19,7 +19,7 @@ function TermsOfUse() {
       </LegalSection>
 
       <LegalSection title="Inquiries are not project agreements">
-        <p>Sending an inquiry or booking an introductory call does not create a client relationship or commit either side to a project. Scope, price, timing, responsibilities and other project terms are agreed separately before work begins.</p>
+        <p>Sending an inquiry or booking an introductory call does not create a client relationship or commit either side to a project. Scope, timing, responsibilities and other project terms are agreed separately before work begins.</p>
         <p>Website content about services and starting points is general information, not a binding proposal for your project.</p>
       </LegalSection>
 

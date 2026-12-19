@@ -6,7 +6,7 @@ import { pillClass, pillTone, textLinkHoverClass } from "./styles";
 
 type CtaProps = { dark?: boolean; onNavigate?: () => void };
 const tone = (dark: boolean) => (dark ? "text-snow focus-visible:outline-snow" : "text-ink");
-const textLink = `min-h-11 gap-3 whitespace-normal text-xs font-bold uppercase ${textLinkHoverClass}`;
+const textLink = `min-h-11 gap-3 whitespace-normal text-sm font-medium ${textLinkHoverClass}`;
 
 /** "Request an intro call" opens the shared inquiry form: an outlined pill by default, or a plain text link beside a primary button. */
 export function IntroCallLink({ dark = false, text = false, onNavigate }: CtaProps & { text?: boolean }) {

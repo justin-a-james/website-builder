@@ -21,11 +21,11 @@ export function InsightCard({ insight, headingLevel: Heading = "h3" }: { insight
       <div className="flex flex-1 flex-col p-6">
         <Heading id={`${id}-title`} className="text-2xl font-semibold leading-tight tracking-[-0.03em] group-hover:underline group-hover:decoration-brand group-hover:underline-offset-4">{insight.title}</Heading>
         <p id={`${id}-summary`} className="mt-4 line-clamp-4 text-sm leading-relaxed text-ink/80">{insight.summary}</p>
-        <p id={`${id}-meta`} className="mt-auto pt-6 text-xs font-semibold uppercase tracking-[0.14em] text-ink/80"><span className="font-bold text-brand-text">{insight.kicker}</span> · {insight.readTime}</p>
+        <p id={`${id}-meta`} className="mt-auto pt-6 text-sm text-ink/80"><span className="font-medium text-brand-text">{insight.kicker}</span> · {insight.readTime}</p>
       </div>
       <div className="relative aspect-[3/2] border-t border-ink/15">
         <InsightGraphic slug={insight.slug} className="h-full w-full" />
-        <span className="absolute left-3 top-3 rounded-sm border border-ink/15 bg-cream px-2 py-1 text-[0.6875rem] font-bold uppercase leading-none tracking-[0.14em] text-ink">{INSIGHT_TYPE}</span>
+        <span className="absolute left-3 top-3 rounded-sm border border-ink/15 bg-cream px-2 py-1 text-xs font-medium leading-none text-ink">{INSIGHT_TYPE}</span>
       </div>
     </Link>
   );

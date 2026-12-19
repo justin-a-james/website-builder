@@ -32,7 +32,7 @@ export function ProjectScreens({ project, className = "", columns = screenColumn
 }
 
 export function ProjectLabel({ project, className = "" }: { project: CaseStudy; className?: string }) {
-  return <p className={`text-xs font-bold uppercase tracking-[0.16em] text-brand-text ${className}`}>{project.label}{project.kind === "concept" && <span className="font-semibold text-ink/80"> · Not a client project</span>}</p>;
+  return <p className={`text-sm font-medium text-brand-text ${className}`}>{project.label}{project.kind === "concept" && <span className="font-normal text-ink/80"> · Not a client project</span>}</p>;
 }
 
 /** The Work page list: one wide card per project, alternating sides, each linking to its own story. */

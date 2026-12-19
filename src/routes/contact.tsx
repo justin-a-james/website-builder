@@ -1,14 +1,12 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { Arrow } from "@/components/site/brand";
 import { useSiteInquiry } from "@/components/site/layout";
 import { CONTACT_EMAIL } from "@/lib/inquiry";
 import { breadcrumbSchema, jsonLd, pageHead } from "@/lib/site";
-import { projectFaqSchema } from "@/lib/project-offer";
-import { FaqList } from "@/components/site/faq-list";
 
 export const Route = createFileRoute('/contact')({
-  head: () => ({ ...pageHead('/contact', 'Contact MOD 12 — Start a Web Project', 'Have a website in mind? Talk with MOD 12 about web design and development. Our group lives across the country and works with clients anywhere.'), scripts: [jsonLd(breadcrumbSchema('/contact', 'Contact')), jsonLd(projectFaqSchema)] }),
+  head: () => ({ ...pageHead('/contact', 'Contact MOD 12 — Start a Web Project', 'Have a website in mind? Talk with MOD 12 about web design and development. Our group lives across the country and works with clients anywhere.'), scripts: [jsonLd(breadcrumbSchema('/contact', 'Contact'))] }),
   component: Contact,
 });
 function Contact() {
@@ -20,7 +18,10 @@ function Contact() {
   <section aria-labelledby="faq-heading" className="bg-cream px-5 py-20 text-ink sm:px-8 lg:px-14 lg:py-28">
     <div className="grid gap-12 lg:grid-cols-[0.75fr_1.25fr] lg:gap-24">
       <div><p className="mb-4 text-xs font-bold uppercase tracking-[0.2em] text-brand-text">Before you write</p><h2 id="faq-heading" className="max-w-md text-4xl font-semibold leading-[0.95] tracking-[-0.045em] sm:text-5xl">Common questions.</h2></div>
-      <FaqList />
+      <div className="self-center border-t border-ink/15 pt-6">
+        <p className="max-w-xl text-lg leading-relaxed text-ink/80">Timelines and the questions we hear most are answered on the Services page.</p>
+        <Link to="/services" hash="faqs" className="mt-4 inline-flex min-h-11 items-center gap-3 text-sm font-medium text-ink underline decoration-brand underline-offset-8">FAQs <span aria-hidden="true">→</span></Link>
+      </div>
     </div>
   </section></>;
 }

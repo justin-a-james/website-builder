@@ -20,20 +20,17 @@ const mod12: Record<Device, ReactNode> = {
     {streaks.map(([y, length, height, opacity]) => <rect key={y} x={800 - length} y={y} width={length} height={height} opacity={opacity} className="fill-brand" />)}
     <rect width="800" height="46" className="fill-paper" />
     <Mod12Mark x={28} y={16} />
-    <text y="27" fontSize="9" fontWeight="600" letterSpacing="1.2" className="fill-ink"><tspan x="420">SERVICES</tspan><tspan x="486">WORK</tspan><tspan x="532">PROCESS</tspan><tspan x="596">INSIGHTS</tspan></text>
+    <text y="27" fontSize="9" fontWeight="500" className="fill-ink"><tspan x="372">Who we are</tspan><tspan x="438">What we do</tspan><tspan x="504">Our work</tspan><tspan x="558">Our thinking</tspan></text>
     <rect x="672" y="12" width="104" height="22" rx="11" className="fill-ink" />
-    <text x="724" y="26.5" textAnchor="middle" fontSize="8" fontWeight="600" letterSpacing="1" className="fill-snow">START A PROJECT</text>
-    <rect x="40" y="118" width="34" height="1.5" className="fill-brand" />
-    <text x="84" y="122" fontSize="8" fontWeight="700" letterSpacing="1.6" className="fill-snow">WEB DESIGN &amp; DEVELOPMENT</text>
+    <text x="724" y="26.5" textAnchor="middle" fontSize="9" fontWeight="600" className="fill-snow">Start a project</text>
     <text fontSize="68" fontWeight="600" letterSpacing="-4" className="fill-snow"><tspan x="38" y="204">Ideas built</tspan><tspan x="66" y="268">at <tspan className="fill-brand-on-dark">full speed.</tspan></tspan></text>
-    <text fontSize="12" className="fill-snow" opacity="0.85"><tspan x="40" y="308">Custom websites that turn visitors into customers,</tspan><tspan x="40" y="326">strengthen your brand and grow with your business.</tspan></text>
+    <text fontSize="12" className="fill-snow" opacity="0.85"><tspan x="40" y="308">We design and build websites that</tspan><tspan x="40" y="326">turn visitors into customers.</tspan></text>
     <rect x="40" y="350" width="136" height="32" rx="16" className="fill-brand" />
-    <text x="108" y="370" textAnchor="middle" fontSize="9" fontWeight="600" letterSpacing="1.2" className="fill-snow">START A PROJECT →</text>
-    <text x="194" y="370" fontSize="9" fontWeight="700" letterSpacing="1.2" className="fill-snow">REQUEST AN INTRO CALL →</text>
+    <text x="108" y="370" textAnchor="middle" fontSize="10" fontWeight="600" className="fill-snow">Start a project →</text>
+    <text x="198" y="370" fontSize="10" fontWeight="500" className="fill-snow" opacity="0.85">Explore our work →</text>
     <rect y="430" width="800" height="70" className="fill-paper" />
-    <text x="40" y="456" fontSize="8" fontWeight="700" letterSpacing="1.6" className="fill-brand-text">SELECTED WORK</text>
+    <text x="40" y="456" fontSize="9" fontWeight="500" className="fill-brand-text">Selected work</text>
     <text x="40" y="480" fontSize="18" fontWeight="600" letterSpacing="-0.8" className="fill-ink">Projects and concepts.</text>
-    <text x="760" y="472" textAnchor="end" fontSize="8" fontWeight="700" letterSpacing="1.2" className="fill-ink">ALL WORK →</text>
   </>,
   mobile: <>
     <rect width="180" height="380" className="fill-ink" />
@@ -42,11 +39,10 @@ const mod12: Record<Device, ReactNode> = {
     <Mod12Mark x={10} y={12} scale={0.7} />
     <circle cx="162" cy="17" r="9" className="fill-ink" /><path d="M157 15h10M157 19h10" className="stroke-snow" strokeWidth="1.2" />
     <text fontSize="30" fontWeight="600" letterSpacing="-1.8" className="fill-snow"><tspan x="12" y="210">Ideas built</tspan><tspan x="12" y="240">at <tspan className="fill-brand-on-dark">full speed.</tspan></tspan></text>
-    <text fontSize="7.5" className="fill-snow" opacity="0.85"><tspan x="12" y="262">Custom websites that turn visitors</tspan><tspan x="12" y="273">into customers.</tspan></text>
+    <text fontSize="7.5" className="fill-snow" opacity="0.85"><tspan x="12" y="262">We design and build websites that</tspan><tspan x="12" y="273">turn visitors into customers.</tspan></text>
     <rect x="12" y="290" width="104" height="26" rx="13" className="fill-brand" />
-    <text x="64" y="306.5" textAnchor="middle" fontSize="7" fontWeight="600" letterSpacing="0.9" className="fill-snow">START A PROJECT →</text>
-    <circle cx="15" cy="340" r="2.5" className="fill-brand" />
-    <text x="23" y="342.5" fontSize="6" fontWeight="700" letterSpacing="0.9" className="fill-snow">NOW BOOKING NEW PROJECTS</text>
+    <text x="64" y="306.5" textAnchor="middle" fontSize="7.5" fontWeight="600" className="fill-snow">Start a project →</text>
+    <text x="12" y="340" fontSize="7.5" fontWeight="500" className="fill-snow" opacity="0.85">Explore our work →</text>
   </>,
 };
 

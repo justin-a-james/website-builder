@@ -7,10 +7,8 @@ export const CONTACT_EMAIL = "hello@mod12.co";
 export const inquirySchema = z.object({
   name: z.string().trim().min(1, "Please enter your name.").max(100),
   email: z.string().trim().email("Please enter a valid email.").max(255),
-  scope: z.array(z.string().max(50)).min(1, "Pick at least one scope.").max(10),
-  budget: z.string().max(50).optional(),
-  timeline: z.string().max(50).optional(),
-  notes: z.string().trim().max(1000, "Notes must be under 1000 characters.").optional(),
+  // "How can we help?": the only question besides the reply details.
+  notes: z.string().trim().min(1, "Please tell us how we can help.").max(1000, "Please keep your message under 1000 characters."),
   // Honeypot: real visitors never see or fill this field.
   company: z.string().max(200).optional(),
 });
@@ -29,11 +27,8 @@ export function inquiryToText(i: Inquiry) {
   return [
     `Name: ${i.name}`,
     `Email: ${i.email}`,
-    `Scope: ${i.scope.join(", ")}`,
-    `Budget: ${i.budget || "-"}`,
-    `Timeline: ${i.timeline || "-"}`,
     "",
-    i.notes || "(no notes)",
+    i.notes,
   ].join("\n");
 }
 

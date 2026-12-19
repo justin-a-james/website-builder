@@ -9,16 +9,16 @@ import { companyNav } from "./nav";
 import { SecondaryCtas } from "./secondary-ctas";
 import { focusRingClass, pillClass, pillTone } from "./styles";
 
-const columnHeading = "mb-3 text-xs font-bold uppercase tracking-[0.2em] text-brand-on-dark lg:mb-4";
+const columnHeading = "mb-3 text-sm font-medium text-brand-on-dark lg:mb-4";
 // 44px tap targets on phones and tablets; tighter rows once there is a pointer-sized layout.
 const footerLink = `inline-flex min-h-11 items-center rounded-sm underline-offset-4 hover:text-brand-on-dark hover:underline lg:min-h-8 ${focusRingClass}`;
-const meta = "text-xs font-semibold uppercase tracking-[0.14em] text-snow/80";
+const meta = "text-sm text-snow/80";
 
 export function SiteFooter({ onStartProject }: { onStartProject: () => void }) {
   return (
     <footer id="contact" className="bg-ink pb-8 pt-12 text-snow lg:pt-20">
       <div className={containerClass}>
-        <p className="mb-5 text-xs font-bold uppercase tracking-[0.2em] text-brand-on-dark">Have a project in mind?</p>
+        <p className="mb-5 text-sm font-medium text-brand-on-dark">Have a project in mind?</p>
         <div className="flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-end">
           <p className="text-[clamp(3rem,8vw,8rem)] font-semibold leading-none tracking-[-0.065em]">Let’s make it move.</p>
           <Button variant="site" size="site" onClick={onStartProject} className={`shrink-0 ${pillClass} ${pillTone.brand}`}>Start a project <Arrow /></Button>

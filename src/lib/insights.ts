@@ -1,34 +1,33 @@
 import { allServices } from "@/lib/services";
-import { clientNeeds, ownershipHandover, processTimeline, projectPriceSignal, projectStartingPrice, reviewRounds } from "@/lib/project-offer";
+import { clientNeeds, ownershipHandover, processTimeline, reviewRounds } from "@/lib/project-offer";
 import { SITE_NAME, SITE_URL, siteUrl } from "@/lib/site";
 
 export type InsightSection = { id: string; heading: string; paragraphs: string[]; list?: string[] };
 type Article = { slug: string; kicker: string; title: string; summary: string; publishedAt: string; sections: InsightSection[] };
 
-const START = `$${projectStartingPrice / 1000}k`;
 export const INSIGHT_AUTHOR = SITE_NAME;
 // Publish date shown on every article (ISO, YYYY-MM-DD). Edit per article below when one is revised.
 const PUBLISHED = "2026-12-04";
 
 /**
  * Articles for /insights/[slug]. Specific claims restate approved offer and services copy
- * (the starting price, the timeline, ownership at launch, the first-reply time);
+ * (the timeline, ownership at launch, the first-reply time) and never state a price;
  * everything else stays general and non-numeric.
  */
 const articles: Article[] = [
   {
-    slug: "what-a-15k-website-includes",
-    kicker: "Pricing",
-    title: `What a ${START} website actually includes`,
-    summary: `${projectPriceSignal} After a scoping call you get a fixed proposal based on what you actually need.`,
+    slug: "what-a-custom-website-includes",
+    kicker: "Scope",
+    title: "What a custom website includes",
+    summary: "Strategy, design, development and launch, shaped around what your project needs. After a scoping call you get a fixed proposal based on what you actually need.",
     publishedAt: PUBLISHED,
     sections: [
       {
         id: "starting-point",
-        heading: "A starting point, not a package",
+        heading: "A scope, not a package",
         paragraphs: [
-          `${projectPriceSignal} That figure is where a full project begins, not a bundle with a set list of pages attached. A website for a new product and a website for an established brand with years of content are different jobs, and pricing them identically would mean overcharging one or under-serving the other.`,
-          "So the number is a signal. It tells you early whether we are in the same range, before either side spends time on a call. What you actually pay is set out in a fixed proposal, written after a scoping call: a direct conversation about goals, scope, budget and timeline.",
+          "A custom website is not a bundle with a set list of pages attached. A website for a new product and a website for an established brand with years of content are different jobs, and treating them identically would mean over-building one or under-serving the other.",
+          "So every project starts with what it needs to do. That is worked out in a scoping call, a direct conversation about goals, scope and timeline, and set out afterwards in a fixed proposal based on what you actually need.",
         ],
       },
       {
@@ -70,18 +69,18 @@ const articles: Article[] = [
         ],
       },
       {
-        id: "above-the-start",
-        heading: "What moves a project above the start",
+        id: "what-shapes-scope",
+        heading: "What shapes the scope",
         paragraphs: [
-          "Scope is what moves the price. More page types, more content to shape or migrate, more complex functionality and more services from the list above all add work, and the proposal reflects that honestly.",
-          "The reverse is also true. If part of the work is already done, such as a brand identity you are happy with or content that is ready to go, the proposal can focus on what is left. The scoping call is where that gets sorted out, so the figure you see is tied to a specific piece of work rather than a guess.",
+          "Scope is what changes the size of a project. More page types, more content to shape or migrate, more complex functionality and more services from the list above all add work, and the proposal reflects that honestly.",
+          "The reverse is also true. If part of the work is already done, such as a brand identity you are happy with or content that is ready to go, the proposal can focus on what is left. The scoping call is where that gets sorted out, so the proposal you see is tied to a specific piece of work rather than a guess.",
         ],
       },
       {
         id: "what-you-keep",
         heading: "What you keep",
         paragraphs: [
-          `${ownershipHandover} Whatever the final scope, that part does not change: the website you pay for is yours to run, change and build on.`,
+          `${ownershipHandover} Whatever the final scope, that part does not change: the website we build is yours to run, change and build on.`,
           "If you want to know what your project would involve, start an inquiry and tell us what you are building. You will hear back within two working days.",
         ],
       },
@@ -136,7 +135,7 @@ const articles: Article[] = [
         id: "agreeing-the-schedule",
         heading: "How the schedule gets agreed",
         paragraphs: [
-          "Timeline is part of the scoping call, alongside goals, scope and budget. Afterwards you get a clear, fixed proposal based on what you actually need, with the review rounds agreed up front.",
+          "Timeline is part of the scoping call, alongside goals and scope. Afterwards you get a clear, fixed proposal based on what you actually need, with the review rounds agreed up front.",
           "That means the schedule is not something you find out along the way. You know what is being made, when you will be asked to review it, and what the project is working toward, before any work begins. Regular check-ins then run through launch and handover, so a slipping date is something you hear about early.",
         ],
       },
@@ -259,6 +258,9 @@ export const insights = articles.map((article) => {
 });
 
 export type Insight = (typeof insights)[number];
+
+/** Addresses of renamed articles, each pointing at its current slug so old links keep working. */
+export const movedInsightSlugs: Record<string, string> = { "what-a-15k-website-includes": "what-a-custom-website-includes" };
 
 export function findInsight(slug: string) {
   return insights.find((insight) => insight.slug === slug);
