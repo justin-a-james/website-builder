@@ -4,7 +4,7 @@ import { HeroBackground } from "@/components/site/hero-background";
 import { jsonLd, pageHead, siteContextFrom, websiteSchema } from "@/lib/site";
 import { services, moreServices } from "@/lib/services";
 import { Button } from "@/components/ui/button";
-import { Arrow, SpeedMark } from "@/components/site/brand";
+import { Arrow } from "@/components/site/brand";
 import { useSiteInquiry } from "@/components/site/layout";
 import { Reveal, usePrefersReducedMotion } from "@/components/site/motion";
 import { AudienceRow, InsightCard, containerClass, textLinkClass } from "@/components/site/cards";
@@ -15,15 +15,37 @@ import { insights } from "@/lib/insights";
 
 const TITLE = "MOD 12 | Web Design & Development";
 // Shared by the hero and the page description so the two never drift apart.
-const HERO_COPY = "We design and build websites that turn visitors into customers.";
+const HERO_COPY = "Custom websites for small businesses, startups and established brands, scoped to one fixed proposal.";
 
-const reasons = [
-  { title: "You work with the people doing the work", text: "From the first conversation to launch, you talk directly to the group designing and building your site." },
-  { title: "You always know what's next", text: "Straight answers, clear next steps and regular check-ins through launch and handover." },
-  { title: "Fast and findable from day one", text: "Page speed and search are planned from the start, not patched on before launch." },
-  { title: "It's yours at launch", text: "Your code, content and accounts are handed over at launch, with no lock-in." },
+type ReasonIconName = "people" | "next" | "findable" | "ownership";
+const reasons: Array<{ title: string; text: string; icon: ReasonIconName }> = [
+  { title: "You work with the people doing the work", text: "From the first conversation to launch, you talk directly to the group designing and building your site.", icon: "people" },
+  { title: "You always know what's next", text: "Straight answers, clear next steps and regular check-ins through launch and handover.", icon: "next" },
+  { title: "Fast and findable from day one", text: "Page speed and search are planned from the start, not patched on before launch.", icon: "findable" },
+  { title: "It's yours at launch", text: "Your code, content and accounts are handed over at launch, with no lock-in.", icon: "ownership" },
 ];
 const slideRight = "motion-safe:transition-transform motion-safe:duration-200 motion-safe:group-hover:translate-x-1.5";
+
+function ReasonIcon({ name }: { name: ReasonIconName }) {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 40 40" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" className={`size-9 text-brand ${slideRight}`}>
+      {name === "people" && <>
+        <circle cx="14" cy="13" r="4" /><circle cx="28" cy="15" r="3" />
+        <path d="M5 31c.7-6 3.5-9 9-9s8.3 3 9 9M25 23c4.5-.8 7.5 1.4 8 6" />
+      </>}
+      {name === "next" && <>
+        <path d="M6 31h9V22h9V13h9" /><path d="m28 8 5 5-5 5" />
+        <circle cx="6" cy="31" r="2" /><circle cx="15" cy="22" r="2" /><circle cx="24" cy="13" r="2" />
+      </>}
+      {name === "findable" && <>
+        <circle cx="22" cy="19" r="8" /><path d="m28 25 6 6M4 12h8M2 19h7M5 26h8" />
+      </>}
+      {name === "ownership" && <>
+        <rect x="8" y="18" width="24" height="15" rx="2" /><path d="M14 18v-5a7 7 0 0 1 13-3M20 24v4" />
+      </>}
+    </svg>
+  );
+}
 
 export const Route = createFileRoute("/")({
   staticData: { sitemap: true },
@@ -71,7 +93,7 @@ function Index() {
               <span className="title-line title-line-left"><span>Ideas built</span></span>
               <span className="title-line title-line-right pl-[4vw]"><span>at <span className="text-brand-on-dark">full speed.</span></span></span>
             </h1>
-            <p data-testid="hero-copy" className="hero-enter mt-8 max-w-md text-balance text-lg leading-relaxed text-snow/90 lg:mt-10 lg:text-xl">{HERO_COPY}</p>
+            <p data-testid="hero-copy" className="hero-enter mt-8 max-w-xl text-balance text-lg leading-relaxed text-snow/90 lg:mt-10 lg:text-xl">{HERO_COPY}</p>
             <div className="hero-enter mt-9 flex flex-wrap items-center gap-x-7 gap-y-3">
               <Button variant="site" size="site" onClick={startProject} className={`${pillClass} ${pillTone.brand}`}>Start a project <Arrow /></Button>
               <Link to="/work" className={`${textLinkClass} text-snow/85 hover:text-snow`}>Explore our work <span aria-hidden="true">→</span></Link>
@@ -86,13 +108,13 @@ function Index() {
 
       <ChapterSection id="services" tone="ink" eyebrow="What we do best" title="From first thought to finish line." headingId="services-heading">
         <div className="grid gap-10 lg:grid-cols-[0.75fr_1.25fr] lg:gap-24">
-          <Reveal>
+          <Reveal className="lg:sticky lg:top-40 lg:self-start">
             <p className="max-w-sm text-lg leading-relaxed text-snow/80">Strategy, design and development from one group, so nothing gets lost between them.</p>
             <Button variant="site" size="site" type="button" onClick={() => setAllServices((v) => !v)} aria-expanded={allServices} aria-controls="services-list" className="mt-6 inline-flex min-h-11 items-center gap-3 text-sm font-medium text-snow underline-offset-8 hover:underline hover:decoration-brand">{allServices ? "Show fewer services" : "See all services"} <span aria-hidden="true" className="inline-block">{allServices ? "↑" : "↓"}</span></Button>
           </Reveal>
           <div id="services-list" className="border-t border-snow/20 [&>*:last-child]:border-b-0">
             {serviceRows.map((service, i) => (
-              <Reveal as="article" delay={Math.min(i, 1) * 80} key={service.number} className="group grid gap-5 border-b border-snow/20 py-8 sm:grid-cols-[80px_1fr_1fr] sm:py-10">
+              <Reveal as="article" delay={Math.min(i, 1) * 80} key={service.number} className="group grid gap-2 border-b border-snow/20 py-5 sm:grid-cols-[40px_minmax(0,1fr)_minmax(0,1fr)] sm:gap-x-4 sm:py-6">
                 <span className="font-mono text-xs text-brand-on-dark">{service.number}</span>
                 <h3 className={`text-2xl font-semibold tracking-[-0.03em] ${slideRight}`}>{service.title}</h3>
                 <p className="text-sm leading-relaxed text-snow/80">{service.text}</p>
@@ -106,7 +128,7 @@ function Index() {
         <ul className="grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
           {reasons.map((reason) => (
             <Reveal as="li" key={reason.title} className="group">
-              <SpeedMark className={slideRight} />
+              <ReasonIcon name={reason.icon} />
               <h3 className="mt-5 text-xl font-semibold leading-snug tracking-[-0.03em]">{reason.title}</h3>
               <p className="mt-3 text-sm leading-relaxed text-ink/80">{reason.text}</p>
             </Reveal>

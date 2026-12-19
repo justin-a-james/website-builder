@@ -1,7 +1,7 @@
 /** Shared class recipes so every call to action and text link on the site looks and behaves the same. */
 
 /** Brand focus ring for links and custom controls (site Buttons already carry it). */
-export const focusRingClass = "outline-hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand";
+export const focusRingClass = "outline-hidden focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-brand";
 
 /** The one pill: fully rounded, sentence case, 600 weight, 44px tall, nudges right on hover unless reduced motion is on. Pair with a pillTone. */
 export const pillClass = "min-h-11 gap-3 rounded-full px-6 py-3 text-sm font-semibold motion-safe:transition-transform motion-safe:hover:translate-x-1";

@@ -1,3 +1,10 @@
+# Homepage refinements
+- [x] Added four distinct decorative red line icons to Why MOD 12.
+- [x] Tightened service rows and kept the intro sticky on desktop.
+- [x] Faded the hero artwork's bottom-right corner to ink and used the approved custom-website sentence on two balanced desktop lines.
+- [x] Balanced footer link columns and moved legal links beside the copyright; confirmed visible keyboard focus.
+- [x] Verified 1280/768/375px layouts with no overflow, keyboard controls and unchanged video/poster behavior; 55 tests and production build pass.
+
 # Prelaunch audit (20 checks)
 - [x] Audited the built site on every static route and every article and case-study page; fixed titles, share tags and images, preview noindex, robots and sitemap routes, unknown-address title, image formats and font-swap layout shift.
 - [x] 51 tests pass; desktop and phone smoke, keyboard and lab loading checks run against the production build.

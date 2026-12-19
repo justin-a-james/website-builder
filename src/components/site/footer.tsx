@@ -24,7 +24,7 @@ export function SiteFooter({ onStartProject }: { onStartProject: () => void }) {
           <Button variant="site" size="site" onClick={onStartProject} className={`shrink-0 ${pillClass} ${pillTone.brand}`}>Start a project <Arrow /></Button>
         </div>
 
-        <div className="mt-12 grid gap-x-10 gap-y-10 border-t border-snow/20 pt-12 sm:grid-cols-2 lg:grid-cols-[1.2fr_1fr_0.8fr_1.4fr] lg:gap-x-12">
+        <div className="mt-12 grid gap-x-10 gap-y-10 border-t border-snow/20 pt-12 sm:grid-cols-2 lg:grid-cols-[1.2fr_1fr_1fr_1fr] lg:gap-x-12">
           <div>
             <Wordmark />
             <p className="mt-5 max-w-xs text-sm leading-relaxed text-snow/80">{SITE_DESCRIPTION}</p>
@@ -48,18 +48,19 @@ export function SiteFooter({ onStartProject }: { onStartProject: () => void }) {
               <li><a href={`mailto:${CONTACT_EMAIL}`} className={`${footerLink} break-all`}>{CONTACT_EMAIL}</a></li>
             </ul>
             <div className="mt-4 flex flex-col items-start gap-3"><SecondaryCtas dark /></div>
-            <nav aria-labelledby="footer-legal-heading" className="mt-8">
-              <h2 id="footer-legal-heading" className={columnHeading}>Legal</h2>
-              <ul className="text-sm">
+          </div>
+        </div>
+
+        <div className={`mt-12 flex flex-col gap-2 border-t border-snow/20 pt-6 sm:flex-row sm:items-center sm:justify-between ${meta}`}>
+          <div className="flex flex-col sm:flex-row sm:items-center sm:gap-6">
+            <p>© {new Date().getFullYear()} MOD 12</p>
+            <nav aria-label="Legal">
+              <ul className="flex flex-wrap items-center gap-x-5 text-sm">
                 <li><Link to="/privacy" className={footerLink}>Privacy Policy</Link></li>
                 <li><Link to="/terms" className={footerLink}>Terms</Link></li>
               </ul>
             </nav>
           </div>
-        </div>
-
-        <div className={`mt-12 flex flex-col gap-2 border-t border-snow/20 pt-6 sm:flex-row sm:items-center sm:justify-between ${meta}`}>
-          <p>© {new Date().getFullYear()} MOD 12</p>
           <a href="#top" className={`${footerLink} gap-2 lg:min-h-11`}>Back to top <span aria-hidden="true">↑</span></a>
         </div>
       </div>
