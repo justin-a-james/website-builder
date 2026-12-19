@@ -2,6 +2,7 @@ import "./lib/error-capture";
 
 import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
+import { canonicalRedirect } from "./lib/moved-urls";
 
 type ServerEntry = {
   fetch: (request: Request, env: unknown, ctx: unknown) => Promise<Response> | Response;
@@ -47,6 +48,13 @@ function isH3SwallowedErrorBody(body: string): boolean {
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     try {
+      // One permanent hop to the single address of a page. It runs here, ahead of the framework, because
+      // the framework answers a doubled leading slash with a redirect of its own before any middleware.
+      if (request.method === "GET" || request.method === "HEAD") {
+        const url = new URL(request.url);
+        const target = canonicalRedirect(url.pathname, url.search);
+        if (target) return new Response(null, { status: 301, headers: { Location: target } });
+      }
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
       return await normalizeCatastrophicSsrResponse(response);

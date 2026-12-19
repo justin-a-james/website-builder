@@ -1,3 +1,8 @@
+# Launch follow-ups
+- [x] A doubled leading slash now folds into the same single permanent redirect as trailing slashes and renamed pages (handled ahead of the framework in src/server.ts).
+- [x] Legal drafts checked against the site; Terms now says "requesting" an intro call, since nothing is booked.
+- [ ] Owner: confirm the production address (then set SITE_URL), choose inquiry email delivery, and have the legal drafts reviewed (business name, governing law, date).
+
 # Homepage refinements
 - [x] Added four distinct decorative red line icons to Why MOD 12.
 - [x] Tightened service rows and kept the intro sticky on desktop.

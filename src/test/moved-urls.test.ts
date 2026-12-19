@@ -22,6 +22,8 @@ describe("One address per page", () => {
   it("never redirects to another site or in a loop", () => {
     expect(canonicalRedirect("//evil.example/")).toBe("/evil.example");
     expect(canonicalRedirect("///")).toBe("/");
+    expect(canonicalRedirect("//about/", "?a=1")).toBe("/about?a=1");
+    expect(canonicalRedirect("//work//mod12-website/")).toBe("/work/law-firm");
     for (const path of ["/about/", "//about//", "/insights/what-a-15k-website-includes/", "/work/mod12-website/"]) {
       const target = canonicalRedirect(path) ?? "";
       expect(target.startsWith("/") && !target.startsWith("//")).toBe(true);

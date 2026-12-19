@@ -1,7 +1,6 @@
 import { createStart, createCsrfMiddleware, createMiddleware } from "@tanstack/react-start";
 
 import { renderErrorPage } from "./lib/error-page";
-import { canonicalRedirect } from "./lib/moved-urls";
 import { SITE_URL } from "./lib/site";
 import { resolveSiteContext } from "./lib/site-origin";
 
@@ -18,17 +17,6 @@ const errorMiddleware = createMiddleware().server(async ({ next }) => {
       headers: { "content-type": "text/html; charset=utf-8" },
     });
   }
-});
-
-// One permanent hop to the single address of a page: trailing and repeated slashes and renamed
-// pages are folded together here, before routing, and the query string is kept.
-const canonicalPathMiddleware = createMiddleware().server(async ({ next, request }) => {
-  if (request.method === "GET" || request.method === "HEAD") {
-    const url = new URL(request.url);
-    const target = canonicalRedirect(url.pathname, url.search);
-    if (target) return new Response(null, { status: 301, headers: { Location: target } });
-  }
-  return next();
 });
 
 // Editor previews and local runs must not be indexed: mark every response they serve.
@@ -53,5 +41,5 @@ const csrfMiddleware = createCsrfMiddleware({
 });
 
 export const startInstance = createStart(() => ({
-  requestMiddleware: [errorMiddleware, canonicalPathMiddleware, previewNoindexMiddleware, csrfMiddleware],
+  requestMiddleware: [errorMiddleware, previewNoindexMiddleware, csrfMiddleware],
 }));
