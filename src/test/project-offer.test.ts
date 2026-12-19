@@ -13,7 +13,7 @@ describe('Approved project offer', () => {
   it('lists the same six services on the Services page as the homepage toggle', () => {
     expect(allServices.map((service) => service.title)).toEqual([...services, ...moreServices].map((service) => service.title));
     expect(allServices.map((service) => service.title)).toEqual(['Strategy & direction', 'Design that performs', 'Development', 'SEO & performance', 'Content & CMS', 'Launch & ongoing support']);
-    expect(serviceSchemas.map((schema) => schema.name)).toEqual(allServices.map((service) => service.title));
+    expect(serviceSchemas("").map((schema) => schema.name)).toEqual(allServices.map((service) => service.title));
   });
   it('keeps only the non-price FAQs', () => {
     expect(projectFaqs.map((faq) => faq.question)).toEqual(['How long does a website take?', 'Who will I be working with?', 'How many revisions are included?', 'What do you need from me?', 'Do I own the website?']);

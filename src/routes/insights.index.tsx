@@ -4,10 +4,11 @@ import { Arrow } from "@/components/site/brand";
 import { eyebrowClass, InsightCard, sectionHeadingClass, textLinkClass } from "@/components/site/cards";
 import { useSiteInquiry } from "@/components/site/layout";
 import { insights } from "@/lib/insights";
-import { breadcrumbSchema, jsonLd, pageHead } from "@/lib/site";
+import { breadcrumbSchema, jsonLd, pageHead, siteContextFrom } from "@/lib/site";
 
 export const Route = createFileRoute("/insights/")({
-  head: () => ({ ...pageHead("/insights", "Insights — Our Thinking on Website Projects | MOD 12", "Articles from MOD 12 on what a custom website includes, what sets a one to three month timeline, and owning your code, content and accounts at launch."), scripts: [jsonLd(breadcrumbSchema("/insights", "Insights"))] }),
+  staticData: { sitemap: true },
+  head: ({ matches }) => ({ ...pageHead("/insights", "Insights — Our Thinking on Website Projects | MOD 12", "Articles from MOD 12 on what a custom website includes, what sets a one to three month timeline, and owning your code, content and accounts at launch.", siteContextFrom(matches)), scripts: [jsonLd(breadcrumbSchema("/insights", "Insights", siteContextFrom(matches).origin))] }),
   component: Insights,
 });
 

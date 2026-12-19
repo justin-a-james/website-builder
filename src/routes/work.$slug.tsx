@@ -6,10 +6,12 @@ import { eyebrowClass, sectionHeadingClass, textLinkClass } from "@/components/s
 import { useSiteInquiry } from "@/components/site/layout";
 import { pillClass, pillTone } from "@/components/site/styles";
 import { ProjectLabel, ProjectScreens } from "@/components/site/work-projects";
-import { breadcrumbSchema, jsonLd, pageHead } from "@/lib/site";
+import { workShareImage } from "@/lib/share-images";
+import { breadcrumbSchema, jsonLd, pageHead, siteContextFrom } from "@/lib/site";
 import { caseStudies, caseStudyPath, CONCEPT_NOTE, findCaseStudy, movedWorkSlugs } from "@/lib/work";
 
 export const Route = createFileRoute("/work/$slug")({
+  staticData: { sitemap: true },
   loader: ({ params }) => {
     const movedSlug = movedWorkSlugs[params.slug];
     if (movedSlug) throw redirect({ to: "/work/$slug", params: { slug: movedSlug }, statusCode: 301 });
@@ -17,11 +19,16 @@ export const Route = createFileRoute("/work/$slug")({
     if (!project) throw notFound();
     return { project };
   },
-  head: ({ loaderData }) => {
+  head: ({ loaderData, matches }) => {
     const project = loaderData?.project;
     if (!project) return { meta: [{ title: "Project not found | MOD 12" }, { name: "robots", content: "noindex" }] };
     const kind = project.kind === "concept" ? "Concept design" : "In-house project";
-    return { ...pageHead(caseStudyPath(project.slug), `${project.title} — ${kind} | MOD 12`, project.summary), scripts: [jsonLd(breadcrumbSchema(caseStudyPath(project.slug), project.title))] };
+    const site = siteContextFrom(matches);
+    const image = workShareImage(project.slug);
+    return {
+      ...pageHead(caseStudyPath(project.slug), `${project.title} — ${kind} | MOD 12`, project.summary, site, image ? { image: { url: image, alt: `${project.title}: desktop ${kind.toLowerCase()} mockup` } } : {}),
+      scripts: [jsonLd(breadcrumbSchema(caseStudyPath(project.slug), project.title, site.origin))],
+    };
   },
   component: CaseStudyPage,
   notFoundComponent: () => <Shell label="404 · Project not found" title="No project here." text="This project doesn't exist or has moved. Everything we show is on the Work page." />,

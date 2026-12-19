@@ -1,9 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { breadcrumbSchema, jsonLd, pageHead } from "@/lib/site";
+import { breadcrumbSchema, jsonLd, pageHead, siteContextFrom } from "@/lib/site";
 import { AudienceStrip } from "@/components/site/cards";
 
 export const Route = createFileRoute("/about")({
-  head: () => ({ ...pageHead("/about", "About MOD 12 — A Nationwide Web Design & Development Group", "Meet MOD 12, a web design and development group with members across the country. Direct collaboration, thoughtful web design and performance-minded development for businesses everywhere."), scripts: [jsonLd(breadcrumbSchema('/about', 'About'))] }),
+  staticData: { sitemap: true },
+  head: ({ matches }) => ({ ...pageHead("/about", "About MOD 12 — A Nationwide Web Design & Development Group", "Meet MOD 12, a web design and development group with members across the country. Direct collaboration, thoughtful web design and performance-minded development for businesses everywhere.", siteContextFrom(matches)), scripts: [jsonLd(breadcrumbSchema('/about', 'About', siteContextFrom(matches).origin))] }),
   component: About,
 });
 

@@ -1,3 +1,9 @@
+# Prelaunch audit (20 checks)
+- [x] Audited the built site on every static route and every article and case-study page; fixed titles, share tags and images, preview noindex, robots and sitemap routes, unknown-address title, image formats and font-swap layout shift.
+- [x] 51 tests pass; desktop and phone smoke, keyboard and lab loading checks run against the production build.
+- [ ] After the first publish: confirm HTTPS, response security headers, and the live robots.txt and sitemap.xml on the real address; set SITE_URL if a custom domain becomes the main address.
+- [ ] SPF and DMARC for mod12.co: needs a DNS check once email sending is set up.
+
 # Law firm concept branding
 - [x] Named the fictional firm Alder & Vale; generated courthouse-inspired imagery and two logo concepts, using the column-and-scales logo.
 - [x] Added the imagery and logo to both mockups; verified image loading, story navigation and no overflow at 1280/768/375px; 45 tests pass.
@@ -9,5 +15,4 @@
 
 # Waiting on the owner
 - [ ] Inquiry email delivery setup; preserve the existing email-app fallback meanwhile.
-- [ ] Public origin and sitemap setup; site remains unpublished.
 - [ ] Lovable badge publishing preference.

@@ -6,9 +6,11 @@ import { eyebrowClass, InsightCard, sectionHeadingClass, textLinkClass } from "@
 import { useSiteInquiry } from "@/components/site/layout";
 import { SecondaryCtas } from "@/components/site/secondary-ctas";
 import { findInsight, INSIGHT_AUTHOR, insightBreadcrumbSchema, insightPath, insights, insightSchema, movedInsightSlugs } from "@/lib/insights";
-import { jsonLd, pageHead } from "@/lib/site";
+import { insightShareImage } from "@/lib/share-images";
+import { jsonLd, pageHead, siteContextFrom } from "@/lib/site";
 
 export const Route = createFileRoute("/insights/$slug")({
+  staticData: { sitemap: true },
   loader: ({ params }) => {
     const moved = movedInsightSlugs[params.slug];
     if (moved) throw redirect({ to: "/insights/$slug", params: { slug: moved }, statusCode: 301 });
@@ -16,14 +18,18 @@ export const Route = createFileRoute("/insights/$slug")({
     if (!insight) throw notFound();
     return { insight };
   },
-  head: ({ loaderData }) => {
+  head: ({ loaderData, matches }) => {
     const insight = loaderData?.insight;
     if (!insight) return { meta: [{ title: "Article not found | MOD 12" }, { name: "robots", content: "noindex" }] };
-    const head = pageHead(insightPath(insight.slug), `${insight.title} | MOD 12`, insight.summary);
+    const site = siteContextFrom(matches);
+    const image = insightShareImage(insight.slug);
     return {
-      ...head,
-      meta: head.meta.map((tag) => ("property" in tag && tag.property === "og:type" ? { property: "og:type", content: "article" } : tag)),
-      scripts: [jsonLd(insightSchema(insight)), jsonLd(insightBreadcrumbSchema(insight))],
+      ...pageHead(insightPath(insight.slug), `${insight.title} | MOD 12`, insight.summary, site, {
+        type: "article",
+        publishedTime: insight.publishedAt,
+        ...(image ? { image: { url: image, alt: `${insight.title} — article artwork` } } : {}),
+      }),
+      scripts: [jsonLd(insightSchema(insight, site.origin)), jsonLd(insightBreadcrumbSchema(insight, site.origin))],
     };
   },
   component: InsightArticle,

@@ -13,7 +13,8 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { SiteLayout } from "@/components/site/layout";
-import { INK_THEME_COLOR, jsonLd, professionalService } from "@/lib/site";
+import { INK_THEME_COLOR, jsonLd, professionalService, UNKNOWN_SITE } from "@/lib/site";
+import { getSiteContext } from "@/lib/site-context.functions";
 import { Button } from "@/components/ui/button";
 
 function NotFoundComponent() {
@@ -64,7 +65,15 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
-  head: () => ({
+  staticData: { sitemap: false },
+  // Origin and indexability of the address being served; resolved once on the server and reused on every navigation.
+  loader: () => getSiteContext(),
+  staleTime: Infinity,
+  head: ({ loaderData, matches }) => {
+    const site = loaderData ?? UNKNOWN_SITE;
+    // Only the root matched: an address no page answers. It gets its own title and is never indexed.
+    const unmatched = matches.length === 1;
+    return {
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
@@ -72,6 +81,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:site_name", content: "MOD 12" },
       { property: "og:locale", content: "en_US" },
       { name: "theme-color", content: INK_THEME_COLOR },
+      ...(unmatched ? [{ title: "Page not found | MOD 12" }] : []),
+      // Previews and local runs are never indexed; the public address is.
+      ...(site.indexable && !unmatched ? [] : [{ name: "robots", content: site.indexable ? "noindex" : "noindex, nofollow" }]),
     ],
     links: [
       {
@@ -84,8 +96,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
       { rel: "apple-touch-icon", href: "/apple-touch-icon.png", sizes: "180x180" },
     ],
-    scripts: [jsonLd(professionalService)],
-  }),
+    scripts: [jsonLd(professionalService(site.origin))],
+  };
+  },
   shellComponent: RootShell,
   component: RootComponent,
   notFoundComponent: NotFoundComponent,

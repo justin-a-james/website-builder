@@ -1,6 +1,7 @@
 import { allServices } from "@/lib/services";
 import { clientNeeds, ownershipHandover, processTimeline, reviewRounds } from "@/lib/project-offer";
-import { SITE_NAME, SITE_URL, siteUrl } from "@/lib/site";
+import { insightShareImage } from "@/lib/share-images";
+import { SITE_NAME, UNKNOWN_SITE, siteUrl } from "@/lib/site";
 
 export type InsightSection = { id: string; heading: string; paragraphs: string[]; list?: string[] };
 type Article = { slug: string; kicker: string; title: string; summary: string; publishedAt: string; sections: InsightSection[] };
@@ -270,7 +271,9 @@ export function insightPath(slug: string) {
   return `/insights/${slug}`;
 }
 
-export function insightSchema(insight: Insight) {
+export function insightSchema(insight: Insight, origin: string = UNKNOWN_SITE.origin) {
+  const image = insightShareImage(insight.slug);
+  const organization = { "@type": "Organization", name: SITE_NAME, ...(origin ? { url: siteUrl("/", origin) } : {}) };
   return {
     "@context": "https://schema.org",
     "@type": "Article",
@@ -278,19 +281,20 @@ export function insightSchema(insight: Insight) {
     description: insight.summary,
     datePublished: insight.publishedAt,
     wordCount: insight.wordCount,
-    author: { "@type": "Organization", name: INSIGHT_AUTHOR },
-    publisher: { "@type": "Organization", name: SITE_NAME },
-    ...(SITE_URL ? { url: siteUrl(insightPath(insight.slug)), mainEntityOfPage: siteUrl(insightPath(insight.slug)) } : {}),
+    author: { ...organization, name: INSIGHT_AUTHOR },
+    publisher: organization,
+    ...(origin ? { url: siteUrl(insightPath(insight.slug), origin), mainEntityOfPage: siteUrl(insightPath(insight.slug), origin) } : {}),
+    ...(origin && image ? { image: siteUrl(image, origin) } : {}),
   };
 }
 
-export const insightSchemas = insights.map(insightSchema);
+export const insightSchemas = insights.map((insight) => insightSchema(insight));
 
-export function insightBreadcrumbSchema(insight: Insight) {
+export function insightBreadcrumbSchema(insight: Insight, origin: string = UNKNOWN_SITE.origin) {
   const crumbs = [["Home", "/"], ["Insights", "/insights"], [insight.title, insightPath(insight.slug)]] as const;
   return {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
-    itemListElement: crumbs.map(([name, path], index) => ({ "@type": "ListItem", position: index + 1, name, ...(SITE_URL ? { item: siteUrl(path) } : {}) })),
+    itemListElement: crumbs.map(([name, path], index) => ({ "@type": "ListItem", position: index + 1, name, ...(origin ? { item: siteUrl(path, origin) } : {}) })),
   };
 }

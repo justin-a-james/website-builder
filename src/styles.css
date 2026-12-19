@@ -7,7 +7,46 @@
 /*
  * Design system definition.
  *
- * The @theme inline block maps CSS custom properties to Tailwind utility
+ * The /* Local stand-in shown until DM Sans arrives, sized to DM Sans's measured widths so lines
+   wrap the same way and the page does not jump when the web font swaps in. */
+@font-face {
+  font-family: "DM Sans Fallback";
+  font-weight: 100 400;
+  src: local("Arial"), local("Helvetica"), local("Liberation Sans"), local("Roboto");
+  size-adjust: 104.06%;
+  ascent-override: 95.3%;
+  descent-override: 29.8%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "DM Sans Fallback";
+  font-weight: 500;
+  src: local("Arial"), local("Helvetica"), local("Liberation Sans"), local("Roboto");
+  size-adjust: 105.84%;
+  ascent-override: 93.7%;
+  descent-override: 29.3%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "DM Sans Fallback";
+  font-weight: 600;
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Helvetica Bold"), local("Liberation Sans Bold"), local("Roboto Bold");
+  size-adjust: 100.52%;
+  ascent-override: 98.7%;
+  descent-override: 30.8%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "DM Sans Fallback";
+  font-weight: 700 900;
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Helvetica Bold"), local("Liberation Sans Bold"), local("Roboto Bold");
+  size-adjust: 102.09%;
+  ascent-override: 97.2%;
+  descent-override: 30.4%;
+  line-gap-override: 0%;
+}
+
+@theme inline block maps CSS custom properties to Tailwind utility
  * classes (e.g. --color-primary -> bg-primary, text-primary).
  *
  * The :root and .dark blocks define the actual color values using oklch.
@@ -19,7 +58,7 @@
  */
 
 @theme inline {
-  --font-sans: "DM Sans", sans-serif;
+  --font-sans: "DM Sans", "DM Sans Fallback", sans-serif;
   --color-brand: var(--brand);
   --color-brand-text: var(--brand-text);
   --color-brand-on-dark: var(--brand-on-dark);

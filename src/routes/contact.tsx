@@ -3,10 +3,11 @@ import { Button } from "@/components/ui/button";
 import { Arrow } from "@/components/site/brand";
 import { useSiteInquiry } from "@/components/site/layout";
 import { CONTACT_EMAIL } from "@/lib/inquiry";
-import { breadcrumbSchema, jsonLd, pageHead } from "@/lib/site";
+import { breadcrumbSchema, jsonLd, pageHead, siteContextFrom } from "@/lib/site";
 
 export const Route = createFileRoute('/contact')({
-  head: () => ({ ...pageHead('/contact', 'Contact MOD 12 — Start a Web Project', 'Have a website in mind? Talk with MOD 12 about web design and development. Our group lives across the country and works with clients anywhere.'), scripts: [jsonLd(breadcrumbSchema('/contact', 'Contact'))] }),
+  staticData: { sitemap: true },
+  head: ({ matches }) => ({ ...pageHead('/contact', 'Contact MOD 12 — Start a Web Project', 'Have a website in mind? Talk with MOD 12 about web design and development. Our group lives across the country and works with clients anywhere.', siteContextFrom(matches)), scripts: [jsonLd(breadcrumbSchema('/contact', 'Contact', siteContextFrom(matches).origin))] }),
   component: Contact,
 });
 function Contact() {

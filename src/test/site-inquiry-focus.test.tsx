@@ -12,8 +12,8 @@ function InquiryOpener() {
 }
 
 it('closing the shared inquiry modal restores focus to the actual opening button', async () => {
-  const root = createRootRoute({ component: () => <SiteLayout><Outlet /></SiteLayout> });
-  const index = createRoute({ getParentRoute: () => root, path: '/', component: InquiryOpener });
+  const root = createRootRoute({ staticData: { sitemap: false }, component: () => <SiteLayout><Outlet /></SiteLayout> });
+  const index = createRoute({ getParentRoute: () => root, path: '/', staticData: { sitemap: false }, component: InquiryOpener });
   const router = createRouter({ routeTree: root.addChildren([index]), history: createMemoryHistory({ initialEntries: ['/'] }) });
   await router.load();
   render(<RouterProvider router={router} />);

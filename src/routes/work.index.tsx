@@ -1,10 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { WorkProjects } from "@/components/site/work-projects";
-import { breadcrumbSchema, jsonLd, pageHead } from "@/lib/site";
+import { breadcrumbSchema, jsonLd, pageHead, siteContextFrom } from "@/lib/site";
 import { workSchema } from "@/lib/work";
 
 export const Route = createFileRoute("/work/")({
-  head: () => ({ ...pageHead("/work", "Work — MOD 12 Web Design & Development", "Selected work from MOD 12: three clearly labeled concept designs for a law firm, a tax firm and a fitness brand, each with its brief, design decisions and customer journey."), scripts: [jsonLd(breadcrumbSchema("/work", "Work")), jsonLd(workSchema)] }),
+  staticData: { sitemap: true },
+  head: ({ matches }) => ({ ...pageHead("/work", "Work — MOD 12 Web Design & Development", "Selected work from MOD 12: three clearly labeled concept designs for a law firm, a tax firm and a fitness brand, each with its brief, design decisions and customer journey.", siteContextFrom(matches)), scripts: [jsonLd(breadcrumbSchema("/work", "Work", siteContextFrom(matches).origin)), jsonLd(workSchema)] }),
   component: Work,
 });
 

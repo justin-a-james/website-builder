@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { HeroBackground } from "@/components/site/hero-background";
-import { jsonLd, pageHead, websiteSchema } from "@/lib/site";
+import { jsonLd, pageHead, siteContextFrom, websiteSchema } from "@/lib/site";
 import { services, moreServices } from "@/lib/services";
 import { Button } from "@/components/ui/button";
 import { Arrow, SpeedMark } from "@/components/site/brand";
@@ -26,7 +26,8 @@ const reasons = [
 const slideRight = "motion-safe:transition-transform motion-safe:duration-200 motion-safe:group-hover:translate-x-1.5";
 
 export const Route = createFileRoute("/")({
-  head: () => ({ ...pageHead("/", TITLE, `MOD 12 is a web design and development group with members across the country. ${HERO_COPY}`), scripts: [jsonLd(websiteSchema)] }),
+  staticData: { sitemap: true },
+  head: ({ matches }) => ({ ...pageHead("/", TITLE, `MOD 12 is a web design and development group with members across the country. ${HERO_COPY}`, siteContextFrom(matches)), scripts: [jsonLd(websiteSchema(siteContextFrom(matches).origin))] }),
   component: Index,
 });
 

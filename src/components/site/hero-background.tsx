@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import heroVideo from "@/assets/hero-speed.mp4.asset.json";
-import heroPoster from "@/assets/hero-speed-poster.jpg.asset.json";
+import heroPoster from "@/assets/hero-speed-poster.webp.asset.json";
 import { shouldPlayHeroVideo } from "@/lib/hero-media";
 
 export function HeroBackground() {

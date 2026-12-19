@@ -2,11 +2,12 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { Arrow } from "@/components/site/brand";
 import { useSiteInquiry } from "@/components/site/layout";
-import { breadcrumbSchema, jsonLd, pageHead } from "@/lib/site";
+import { breadcrumbSchema, jsonLd, pageHead, siteContextFrom } from "@/lib/site";
 import { clientNeeds, ownershipHandover, processSchema, processSteps, processTimeline, reviewRounds } from "@/lib/project-offer";
 
 export const Route = createFileRoute("/process")({
-  head: () => ({ ...pageHead("/process", "Our Process — How a MOD 12 Website Project Works", "From inquiry to launch: a scoping call, a fixed proposal, structured review rounds, and a website you own. Most MOD 12 projects take one to three months."), scripts: [jsonLd(breadcrumbSchema("/process", "Process")), jsonLd(processSchema)] }),
+  staticData: { sitemap: true },
+  head: ({ matches }) => ({ ...pageHead("/process", "Our Process — How a MOD 12 Website Project Works", "From inquiry to launch: a scoping call, a fixed proposal, structured review rounds, and a website you own. Most MOD 12 projects take one to three months.", siteContextFrom(matches)), scripts: [jsonLd(breadcrumbSchema("/process", "Process", siteContextFrom(matches).origin)), jsonLd(processSchema)] }),
   component: Process,
 });
 

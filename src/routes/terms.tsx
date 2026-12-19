@@ -1,12 +1,13 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { LegalPage, LegalSection, legalLinkClass } from "@/components/site/legal-page";
 import { CONTACT_EMAIL } from "@/lib/inquiry";
-import { breadcrumbSchema, jsonLd, pageHead } from "@/lib/site";
+import { breadcrumbSchema, jsonLd, pageHead, siteContextFrom } from "@/lib/site";
 
 export const Route = createFileRoute("/terms")({
-  head: () => ({
-    ...pageHead("/terms", "Terms of Use — MOD 12", "Read MOD 12's draft website Terms of Use, covering inquiries, website content, outside links and acceptable use in plain language."),
-    scripts: [jsonLd(breadcrumbSchema("/terms", "Terms of Use"))],
+  staticData: { sitemap: true },
+  head: ({ matches }) => ({
+    ...pageHead("/terms", "Terms of Use — MOD 12 Web Design & Development", "Read MOD 12's draft website Terms of Use, covering inquiries, website content, outside links and acceptable use in plain language.", siteContextFrom(matches)),
+    scripts: [jsonLd(breadcrumbSchema("/terms", "Terms of Use", siteContextFrom(matches).origin))],
   }),
   component: TermsOfUse,
 });

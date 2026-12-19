@@ -16,7 +16,9 @@
 - One inquiry form (InquiryModal: help text, name, email) for the whole site; other pages hand it text through useSiteInquiryWithText rather than send anything themselves.
 - Use the site's neutral Button variant and size for existing controls so extraction preserves their original appearance.
 - Use a brand-colored outline for site Button focus indicators so the shared variant works on both light and dark sections without offset halos.
-- Centralize public URL and leaf metadata in src/lib/site.ts; emit self-referencing canonical and og:url as relative paths until the public URL is set, and defer absolute image tags and sitemap setup rather than use preview URLs.
+- Build absolute URLs (canonical, og:url, share images, JSON-LD, sitemap) from the root loader site context: SITE_URL in src/lib/site.ts, else the non-preview host served; preview and local hosts (site-origin.ts) get noindex and no sitemap.
+- Serve /robots.txt and /sitemap.xml from routes; every route declares staticData.sitemap, and stories come from their src/lib collections without lastmod.
+- Keep per-story 1200x630 share images in src/lib/share-images.ts, and the metric-matched "DM Sans Fallback" faces in the font stack so text does not reflow.
 - Keep one main landmark in SiteLayout; content routes return sections and share its inquiry context rather than create another modal.
 - Share service content through src/lib/services.ts so the home teaser, full services page and structured data stay aligned.
 - Keep the header a fixed slim bar that hides on scroll down and returns on scroll up, except while a panel is open, focus is inside or reduced motion is preferred; manage drawer keyboard focus and body scrolling independently of inquiry behavior.

@@ -1,12 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { LegalList, LegalPage, LegalSection, legalLinkClass } from "@/components/site/legal-page";
 import { CONTACT_EMAIL } from "@/lib/inquiry";
-import { breadcrumbSchema, jsonLd, pageHead } from "@/lib/site";
+import { breadcrumbSchema, jsonLd, pageHead, siteContextFrom } from "@/lib/site";
 
 export const Route = createFileRoute("/privacy")({
-  head: () => ({
-    ...pageHead("/privacy", "Privacy Policy — MOD 12", "Read MOD 12's draft Privacy Policy for clear details about inquiries, visitor analytics, hosting, fonts and third-party services."),
-    scripts: [jsonLd(breadcrumbSchema("/privacy", "Privacy Policy"))],
+  staticData: { sitemap: true },
+  head: ({ matches }) => ({
+    ...pageHead("/privacy", "Privacy Policy — MOD 12 Web Design & Development", "Read MOD 12's draft Privacy Policy for clear details about inquiries, visitor analytics, hosting, fonts and third-party services.", siteContextFrom(matches)),
+    scripts: [jsonLd(breadcrumbSchema("/privacy", "Privacy Policy", siteContextFrom(matches).origin))],
   }),
   component: PrivacyPolicy,
 });

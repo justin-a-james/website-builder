@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
-import lawHero from "@/assets/alder-vale-architecture.jpg.asset.json";
-import lawLogo from "@/assets/alder-vale-logo.png.asset.json";
+import lawHero from "@/assets/alder-vale-architecture.webp.asset.json";
+import lawLogo from "@/assets/alder-vale-logo.webp.asset.json";
 
 type Device = "desktop" | "mobile";
 const serif = "Georgia, 'Times New Roman', serif";
@@ -9,7 +9,7 @@ const serif = "Georgia, 'Times New Roman', serif";
 const legalAreas = ["Business law", "Estate planning", "Civil matters"] as const;
 function LawHero({ mobile = false }: { mobile?: boolean }) {
   return <foreignObject x="0" y={mobile ? 40 : 60} width={mobile ? 180 : 800} height={mobile ? 204 : 380}>
-    <img src={lawHero.url} alt="" loading="lazy" width={1792} height={1008} className="h-full w-full object-cover object-right" />
+    <img src={lawHero.url} alt="" loading="lazy" width={1200} height={675} className="h-full w-full object-cover object-right" />
   </foreignObject>;
 }
 const lawFirm: Record<Device, ReactNode> = {
