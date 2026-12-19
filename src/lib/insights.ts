@@ -4,11 +4,11 @@ import { insightShareImage } from "@/lib/share-images";
 import { SITE_NAME, UNKNOWN_SITE, siteUrl } from "@/lib/site";
 
 export type InsightSection = { id: string; heading: string; paragraphs: string[]; list?: string[] };
-type Article = { slug: string; kicker: string; title: string; summary: string; publishedAt: string; sections: InsightSection[] };
+type Article = { slug: string; kicker: string; title: string; summary: string; publishedAt?: string; sections: InsightSection[] };
 
 export const INSIGHT_AUTHOR = SITE_NAME;
-// Publish date shown on every article (ISO, YYYY-MM-DD). Edit per article below when one is revised.
-const PUBLISHED = "2026-12-04";
+// No article carries a publish date until a real one is confirmed: add `publishedAt: "YYYY-MM-DD"` to an
+// article below and the date appears on its page and in its metadata. Never fill one in by guesswork.
 
 /**
  * Articles for /insights/[slug]. Specific claims restate approved offer and services copy
@@ -21,7 +21,6 @@ const articles: Article[] = [
     kicker: "Scope",
     title: "What a custom website includes",
     summary: "Strategy, design, development and launch, shaped around what your project needs. After a scoping call you get a fixed proposal based on what you actually need.",
-    publishedAt: PUBLISHED,
     sections: [
       {
         id: "starting-point",
@@ -92,7 +91,6 @@ const articles: Article[] = [
     kicker: "Timeline",
     title: "One to three months: what sets the timeline",
     summary: processTimeline,
-    publishedAt: PUBLISHED,
     sections: [
       {
         id: "short-answer",
@@ -162,7 +160,6 @@ const articles: Article[] = [
     kicker: "Ownership",
     title: "You own everything at launch",
     summary: ownershipHandover,
-    publishedAt: PUBLISHED,
     sections: [
       {
         id: "what-it-means",
@@ -255,13 +252,12 @@ const dateFormat = new Intl.DateTimeFormat("en-US", { dateStyle: "long", timeZon
 export const insights = articles.map((article) => {
   const wordCount = countWords(article.sections);
   const minutes = Math.max(1, Math.ceil(wordCount / WORDS_PER_MINUTE));
-  return { ...article, wordCount, readTime: `${minutes} min read`, publishedLabel: dateFormat.format(new Date(`${article.publishedAt}T00:00:00Z`)) };
+  return { ...article, wordCount, readTime: `${minutes} min read`, publishedLabel: article.publishedAt ? dateFormat.format(new Date(`${article.publishedAt}T00:00:00Z`)) : undefined };
 });
 
 export type Insight = (typeof insights)[number];
 
-/** Addresses of renamed articles, each pointing at its current slug so old links keep working. */
-export const movedInsightSlugs: Record<string, string> = { "what-a-15k-website-includes": "what-a-custom-website-includes" };
+export { movedInsightSlugs } from "@/lib/moved-urls";
 
 export function findInsight(slug: string) {
   return insights.find((insight) => insight.slug === slug);
@@ -279,7 +275,7 @@ export function insightSchema(insight: Insight, origin: string = UNKNOWN_SITE.or
     "@type": "Article",
     headline: insight.title,
     description: insight.summary,
-    datePublished: insight.publishedAt,
+    ...(insight.publishedAt ? { datePublished: insight.publishedAt } : {}),
     wordCount: insight.wordCount,
     author: { ...organization, name: INSIGHT_AUTHOR },
     publisher: organization,

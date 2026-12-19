@@ -1,6 +1,8 @@
 # Prelaunch audit (20 checks)
 - [x] Audited the built site on every static route and every article and case-study page; fixed titles, share tags and images, preview noindex, robots and sitemap routes, unknown-address title, image formats and font-swap layout shift.
 - [x] 51 tests pass; desktop and phone smoke, keyboard and lab loading checks run against the production build.
+- [x] Follow-up: three long descriptions trimmed (132-149 chars), unverified article dates removed from pages and metadata, trailing-slash and renamed addresses fold into one 301 with the query kept, stylesheet cut from 102 to 55 KB (throttled phone LCP 3.25/2.65 s to 2.1/1.9 s); 55 tests pass.
+- [ ] Add a real publish date per article in src/lib/insights.ts once confirmed.
 - [ ] After the first publish: confirm HTTPS, response security headers, and the live robots.txt and sitemap.xml on the real address; set SITE_URL if a custom domain becomes the main address.
 - [ ] SPF and DMARC for mod12.co: needs a DNS check once email sending is set up.
 

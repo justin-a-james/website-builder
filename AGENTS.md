@@ -31,7 +31,8 @@
 - Keep scroll reveals visible by default and play only a short one-off entrance animation on entry, so observer or script failures never leave content faded.
 - Build the Services page and Service structured data from allServices in src/lib/services.ts so they always match the homepage toggle.
 - Derive the /process page and its HowTo structured data from the shared inquiry steps in project-offer data; every FAQ (FaqList, with FAQPage data) lives only at /services#faqs, so other pages link there.
-- Serve each Insights article at /insights/$slug from src/lib/insights.ts (insights.index.tsx lists them), read time derived from word count; a renamed article keeps its old address in movedInsightSlugs for a permanent redirect.
+- Serve each Insights article at /insights/$slug from src/lib/insights.ts, read time derived from word count; renamed pages go in src/lib/moved-urls.ts, whose request middleware (src/start.ts) folds them and trailing slashes into one 301.
+- Unused src/components/ui parts are excluded from Tailwind scanning in src/styles.css to keep the blocking stylesheet small; remove a name from that list before using the part.
 - Keep Insights articles, case studies and audience lines as data in src/lib (insights, work, audiences), so no page states a claim the approved data lacks.
 - Render Insights cards, the audience strip (/about) and the audience row (homepage Why band) from cards.tsx; share ProjectScreens between the /work list, /work/$slug stories and the homepage slider.
 - Keep case studies in src/lib/work.ts (kind in-house or concept; concepts always labeled, never with results) and draw their desktop and mobile mockups as inline SVG in project-mockups.tsx, so no screenshot files or placeholders are needed.

@@ -5,7 +5,7 @@ import { workSchema } from "@/lib/work";
 
 export const Route = createFileRoute("/work/")({
   staticData: { sitemap: true },
-  head: ({ matches }) => ({ ...pageHead("/work", "Work — MOD 12 Web Design & Development", "Selected work from MOD 12: three clearly labeled concept designs for a law firm, a tax firm and a fitness brand, each with its brief, design decisions and customer journey.", siteContextFrom(matches)), scripts: [jsonLd(breadcrumbSchema("/work", "Work", siteContextFrom(matches).origin)), jsonLd(workSchema)] }),
+  head: ({ matches }) => ({ ...pageHead("/work", "Work — MOD 12 Web Design & Development", "Selected work from MOD 12: three clearly labeled concept designs for a law firm, a tax firm and a fitness brand, with the thinking behind each one.", siteContextFrom(matches)), scripts: [jsonLd(breadcrumbSchema("/work", "Work", siteContextFrom(matches).origin)), jsonLd(workSchema)] }),
   component: Work,
 });
 

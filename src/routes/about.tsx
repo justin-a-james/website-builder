@@ -4,7 +4,7 @@ import { AudienceStrip } from "@/components/site/cards";
 
 export const Route = createFileRoute("/about")({
   staticData: { sitemap: true },
-  head: ({ matches }) => ({ ...pageHead("/about", "About MOD 12 — A Nationwide Web Design & Development Group", "Meet MOD 12, a web design and development group with members across the country. Direct collaboration, thoughtful web design and performance-minded development for businesses everywhere.", siteContextFrom(matches)), scripts: [jsonLd(breadcrumbSchema('/about', 'About', siteContextFrom(matches).origin))] }),
+  head: ({ matches }) => ({ ...pageHead("/about", "About MOD 12 — A Nationwide Web Design & Development Group", "Meet MOD 12, a nationwide web design and development group. Direct collaboration, thoughtful design and performance-minded websites.", siteContextFrom(matches)), scripts: [jsonLd(breadcrumbSchema('/about', 'About', siteContextFrom(matches).origin))] }),
   component: About,
 });
 

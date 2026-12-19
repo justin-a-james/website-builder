@@ -43,7 +43,7 @@ export const workStory: CaseStudy = {
 };
 
 /** Preserve the previous story address after replacing the in-house project. */
-export const movedWorkSlugs: Record<string, string> = { "mod12-website": "law-firm" };
+export { movedWorkSlugs } from "@/lib/moved-urls";
 
 export const caseStudies: CaseStudy[] = [
   workStory,

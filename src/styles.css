@@ -1,5 +1,8 @@
 @import "tailwindcss" source(none);
 @source "../src";
+/* Built-in interface parts the site does not use: left out of the stylesheet so first paint is not
+   held back by their styles. Remove a name from this list before using that part. */
+@source not "../src/components/ui/{alert,alert-dialog,aspect-ratio,avatar,badge,breadcrumb,calendar,card,carousel,chart,checkbox,collapsible,command,context-menu,dialog,drawer,dropdown-menu,form,hover-card,input,input-otp,label,menubar,navigation-menu,pagination,popover,progress,radio-group,resizable,scroll-area,select,separator,sheet,sidebar,skeleton,slider,sonner,switch,table,tabs,textarea,toggle,toggle-group,tooltip}.tsx";
 @import "tw-animate-css";
 
 @custom-variant dark (&:is(.dark *));

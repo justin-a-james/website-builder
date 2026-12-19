@@ -12,7 +12,7 @@ import { FaqList } from "@/components/site/faq-list";
 
 export const Route = createFileRoute('/services')({
   staticData: { sitemap: true },
-  head: ({ matches }) => ({ ...pageHead('/services', 'Web Design & Development Services — MOD 12', 'Explore web strategy, design, development, SEO, content and launch support from MOD 12. A nationwide group building distinctive, performance-minded websites through direct collaboration.', siteContextFrom(matches)), scripts: [jsonLd(breadcrumbSchema('/services', 'Services', siteContextFrom(matches).origin)), ...serviceSchemas(siteContextFrom(matches).origin).map(jsonLd), jsonLd(projectFaqSchema)] }),
+  head: ({ matches }) => ({ ...pageHead('/services', 'Web Design & Development Services — MOD 12', 'Web strategy, design, development, SEO, content and launch support from MOD 12, a nationwide group building distinctive, performance-minded websites.', siteContextFrom(matches)), scripts: [jsonLd(breadcrumbSchema('/services', 'Services', siteContextFrom(matches).origin)), ...serviceSchemas(siteContextFrom(matches).origin).map(jsonLd), jsonLd(projectFaqSchema)] }),
   component: Services,
 });
 /** "How can we help?": a first note that carries into the shared inquiry form, where the visitor adds a name and email. Nothing is sent from here. */

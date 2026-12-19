@@ -26,7 +26,7 @@ export const Route = createFileRoute("/insights/$slug")({
     return {
       ...pageHead(insightPath(insight.slug), `${insight.title} | MOD 12`, insight.summary, site, {
         type: "article",
-        publishedTime: insight.publishedAt,
+        ...(insight.publishedAt ? { publishedTime: insight.publishedAt } : {}),
         ...(image ? { image: { url: image, alt: `${insight.title} — article artwork` } } : {}),
       }),
       scripts: [jsonLd(insightSchema(insight, site.origin)), jsonLd(insightBreadcrumbSchema(insight, site.origin))],
@@ -73,8 +73,10 @@ function InsightArticle() {
           <p className="mt-8 max-w-2xl text-xl leading-relaxed text-ink/80">{insight.summary}</p>
           <p className="mt-8 flex max-w-2xl flex-wrap gap-x-3 gap-y-1 border-t border-ink/15 pt-6 text-xs font-semibold uppercase tracking-[0.14em] text-ink/80">
             <span>By {INSIGHT_AUTHOR}</span>
-            <span aria-hidden="true">·</span>
-            <span>Published <time dateTime={insight.publishedAt}>{insight.publishedLabel}</time></span>
+            {insight.publishedAt && insight.publishedLabel && <>
+              <span aria-hidden="true">·</span>
+              <span>Published <time dateTime={insight.publishedAt}>{insight.publishedLabel}</time></span>
+            </>}
             <span aria-hidden="true">·</span>
             <span>{insight.readTime}</span>
           </p>

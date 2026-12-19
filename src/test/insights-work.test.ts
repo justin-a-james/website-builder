@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { audiences } from "@/lib/audiences";
-import { countWords, findInsight, insights, insightSchemas, movedInsightSlugs, WORDS_PER_MINUTE } from "@/lib/insights";
+import { countWords, findInsight, insights, insightSchema, insightSchemas, movedInsightSlugs, WORDS_PER_MINUTE } from "@/lib/insights";
 import { inquirySteps, processSteps, projectFaqs } from "@/lib/project-offer";
 import { allServices } from "@/lib/services";
 import { caseStudies, CONCEPT_NOTE, findCaseStudy, selectedProjects, workStory, movedWorkSlugs } from "@/lib/work";
@@ -23,9 +23,11 @@ describe("Insights", () => {
       expect(insight.readTime).not.toBe("1 min read");
     }
   });
-  it("gives every article a publish date, unique section anchors and a slug lookup", () => {
+  it("shows a publish date only when a real one is set, with unique section anchors and a slug lookup", () => {
     for (const insight of insights) {
-      expect(insight.publishedAt).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      expect(insight.publishedAt).toBeUndefined();
+      expect(insight.publishedLabel).toBeUndefined();
+      expect(insightSchema(insight, "https://example.com")).not.toHaveProperty("datePublished");
       expect(new Set(insight.sections.map((section) => section.id)).size).toBe(insight.sections.length);
       expect(findInsight(insight.slug)).toBe(insight);
     }
