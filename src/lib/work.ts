@@ -17,30 +17,33 @@ export type CaseStudy = {
 export const CONCEPT_NOTE = "This is a concept design by MOD 12. The brand is invented to show how we would approach this kind of business. It is not client work and no results are claimed.";
 
 export const workStory: CaseStudy = {
-  slug: "mod12-website",
-  kind: "in-house",
-  label: "In-house project",
-  title: "The MOD 12 website",
-  sector: "Web design & development group",
-  summary: "The site you are on now, designed and built in-house to explain what MOD 12 does and make starting a project simple.",
+  slug: "law-firm",
+  kind: "concept",
+  label: "Concept design",
+  title: "Law firm",
+  sector: "Legal services · Individuals and businesses",
+  summary: "A law firm concept built around clear practice areas, a calm first impression and a straightforward path to an initial inquiry.",
   brief: [
-    "MOD 12 needed its own site to do what it promises clients: explain the offer clearly, show how a project runs, and make it easy to start a conversation.",
-    "It also had to explain the usual timeline and who owns the finished work, without making visitors dig for them.",
+    "The imagined firm helps individuals and businesses understand their legal options. This design exercise explores how its website could make that first conversation easier.",
+    "The site should explain practice areas in plain language and help visitors find the right place to ask for help, without promising outcomes or inventing credentials.",
   ],
   decisions: [
-    { title: "One loud idea", text: "Red speed lines and a single headline carry the brand, so the rest of each page can stay quiet and readable." },
-    { title: "Answers before the form", text: "Timeline and ownership are answered on the site, so the inquiry form only asks what you need and how to reply." },
-    { title: "One form everywhere", text: "Every Start a project button opens the same short form, so there is one path to learn rather than several." },
-    { title: "Motion you can turn off", text: "The hero video plays only on larger screens and gives way to a still image when reduced motion is switched on." },
+    { title: "Clarity before complexity", text: "Plain-language practice areas help visitors recognize the kind of support they need without navigating legal jargon." },
+    { title: "A calm first impression", text: "Warm paper, dark ink and restrained red accents frame generous spacing and clear headings." },
+    { title: "One clear inquiry path", text: "A consistent consultation action leads to a short inquiry rather than a long questionnaire." },
+    { title: "Set expectations early", text: "The design separates an initial inquiry from an engagement, without suggesting that a message creates an attorney-client relationship." },
   ],
   journey: [
-    "Arrive on the homepage and see what MOD 12 does.",
-    "Look through the work and the services.",
-    "Check the timeline and how a project runs.",
-    "Open the inquiry form and send a short brief.",
-    "Get a reply within two working days.",
+    "Arrive on the homepage and understand the firm's focus.",
+    "Explore the practice area that fits the situation.",
+    "Read how an initial conversation would work.",
+    "Open a short inquiry and describe the help needed.",
+    "Wait for the firm to respond before sharing sensitive documents.",
   ],
 };
+
+/** Preserve the previous story address after replacing the in-house project. */
+export const movedWorkSlugs: Record<string, string> = { "mod12-website": "law-firm" };
 
 export const caseStudies: CaseStudy[] = [
   workStory,

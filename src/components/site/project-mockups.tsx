@@ -3,46 +3,48 @@ import type { ReactNode } from "react";
 type Device = "desktop" | "mobile";
 const serif = "Georgia, 'Times New Roman', serif";
 
-/** Speed-line wordmark for the MOD 12 mockups. */
-function Mod12Mark({ x, y, scale = 1 }: { x: number; y: number; scale?: number }) {
-  return (
-    <g transform={`translate(${x} ${y}) scale(${scale})`}>
-      <g transform="skewX(-28)" className="fill-brand"><rect x="4" y="0" width="20" height="3" /><rect x="10" y="5.5" width="14" height="3" /><rect x="16" y="11" width="8" height="3" /></g>
-      <text x="28" y="13" fontSize="15" fontWeight="700" fontStyle="italic" className="fill-ink">MOD<tspan className="fill-brand"> 12</tspan></text>
-    </g>
-  );
-}
-const streaks = [[70, 250, 12, 1], [104, 180, 5, 0.7], [150, 300, 20, 1], [196, 140, 6, 0.55], [232, 260, 10, 0.9], [276, 200, 4, 0.6], [318, 320, 16, 1], [362, 170, 7, 0.75]] as const;
-
-const mod12: Record<Device, ReactNode> = {
+/** Law firm concept: restrained typography and a clear practice-area directory. */
+const legalAreas = ["Business law", "Estate planning", "Civil matters"] as const;
+const lawFirm: Record<Device, ReactNode> = {
   desktop: <>
-    <rect width="800" height="500" className="fill-ink" />
-    {streaks.map(([y, length, height, opacity]) => <rect key={y} x={800 - length} y={y} width={length} height={height} opacity={opacity} className="fill-brand" />)}
-    <rect width="800" height="46" className="fill-paper" />
-    <Mod12Mark x={28} y={16} />
-    <text y="27" fontSize="9" fontWeight="500" className="fill-ink"><tspan x="372">Who we are</tspan><tspan x="438">What we do</tspan><tspan x="504">Our work</tspan><tspan x="558">Our thinking</tspan></text>
-    <rect x="672" y="12" width="104" height="22" rx="11" className="fill-ink" />
-    <text x="724" y="26.5" textAnchor="middle" fontSize="9" fontWeight="600" className="fill-snow">Start a project</text>
-    <text fontSize="68" fontWeight="600" letterSpacing="-4" className="fill-snow"><tspan x="38" y="204">Ideas built</tspan><tspan x="66" y="268">at <tspan className="fill-brand-on-dark">full speed.</tspan></tspan></text>
-    <text fontSize="12" className="fill-snow" opacity="0.85"><tspan x="40" y="308">We design and build websites that</tspan><tspan x="40" y="326">turn visitors into customers.</tspan></text>
-    <rect x="40" y="350" width="136" height="32" rx="16" className="fill-brand" />
-    <text x="108" y="370" textAnchor="middle" fontSize="10" fontWeight="600" className="fill-snow">Start a project →</text>
-    <text x="198" y="370" fontSize="10" fontWeight="500" className="fill-snow" opacity="0.85">Explore our work →</text>
-    <rect y="430" width="800" height="70" className="fill-paper" />
-    <text x="40" y="456" fontSize="9" fontWeight="500" className="fill-brand-text">Selected work</text>
-    <text x="40" y="480" fontSize="18" fontWeight="600" letterSpacing="-0.8" className="fill-ink">Projects and concepts.</text>
+    <rect width="800" height="500" className="fill-paper" />
+    <text x="36" y="36" fontSize="20" fontFamily={serif} className="fill-ink">Law firm</text>
+    <text y="34" fontSize="10" className="fill-ink"><tspan x="360">Practice areas</tspan><tspan x="458">Our approach</tspan><tspan x="550">Contact</tspan></text>
+    <rect x="636" y="16" width="128" height="28" rx="14" className="fill-ink" />
+    <text x="700" y="34" textAnchor="middle" fontSize="9" className="fill-paper">Request a consultation</text>
+    <path d="M36 60h728" className="stroke-ink" opacity="0.18" />
+    <text x="36" y="116" fontSize="11" className="fill-brand-text">Legal support, clearly explained.</text>
+    <text fontSize="54" fontFamily={serif} className="fill-ink"><tspan x="34" y="184">A clear path</tspan><tspan x="34" y="244">through complex</tspan><tspan x="34" y="304">decisions.</tspan></text>
+    <text fontSize="12" className="fill-ink" opacity="0.8"><tspan x="36" y="342">Understand your options.</tspan><tspan x="36" y="360">Start with a conversation about what you need.</tspan></text>
+    <rect x="36" y="386" width="162" height="34" rx="17" className="fill-ink" />
+    <text x="117" y="407" textAnchor="middle" fontSize="10" className="fill-paper">Request a consultation →</text>
+    <rect x="482" y="100" width="282" height="322" className="fill-cream" />
+    <text x="506" y="140" fontSize="22" fontFamily={serif} className="fill-ink">How we can help</text>
+    {legalAreas.map((area, i) => <g key={area}>
+      <path d={`M506 ${164 + i * 70}h234`} className="stroke-ink" opacity="0.18" />
+      <text x="506" y={202 + i * 70} fontSize="17" fontFamily={serif} className="fill-ink">{area}</text>
+      <text x="736" y={202 + i * 70} textAnchor="end" fontSize="18" className="fill-brand-text">→</text>
+    </g>)}
+    <path d="M36 456h728" className="stroke-ink" opacity="0.18" />
+    <text x="36" y="482" fontSize="10" className="fill-ink">Understand the process. Decide your next step.</text>
+    <text x="764" y="482" textAnchor="end" fontSize="9" className="fill-brand-text">Concept design</text>
   </>,
   mobile: <>
-    <rect width="180" height="380" className="fill-ink" />
-    {[[96, 70, 6], [130, 110, 12], [168, 50, 4], [206, 90, 8]].map(([y = 0, length = 0, height = 0]) => <rect key={y} x={180 - length} y={y} width={length} height={height} opacity="0.5" className="fill-brand" />)}
-    <rect width="180" height="34" className="fill-paper" />
-    <Mod12Mark x={10} y={12} scale={0.7} />
-    <circle cx="162" cy="17" r="9" className="fill-ink" /><path d="M157 15h10M157 19h10" className="stroke-snow" strokeWidth="1.2" />
-    <text fontSize="30" fontWeight="600" letterSpacing="-1.8" className="fill-snow"><tspan x="12" y="210">Ideas built</tspan><tspan x="12" y="240">at <tspan className="fill-brand-on-dark">full speed.</tspan></tspan></text>
-    <text fontSize="7.5" className="fill-snow" opacity="0.85"><tspan x="12" y="262">We design and build websites that</tspan><tspan x="12" y="273">turn visitors into customers.</tspan></text>
-    <rect x="12" y="290" width="104" height="26" rx="13" className="fill-brand" />
-    <text x="64" y="306.5" textAnchor="middle" fontSize="7.5" fontWeight="600" className="fill-snow">Start a project →</text>
-    <text x="12" y="340" fontSize="7.5" fontWeight="500" className="fill-snow" opacity="0.85">Explore our work →</text>
+    <rect width="180" height="380" className="fill-paper" />
+    <text x="12" y="26" fontSize="15" fontFamily={serif} className="fill-ink">Law firm</text>
+    <path d="M152 18h16M152 24h16" strokeWidth="1.2" className="stroke-ink" />
+    <path d="M12 40h156" className="stroke-ink" opacity="0.18" />
+    <text x="12" y="65" fontSize="7" className="fill-brand-text">Legal support, clearly explained.</text>
+    <text fontSize="22" fontFamily={serif} className="fill-ink"><tspan x="12" y="104">A clear path</tspan><tspan x="12" y="136">through complex</tspan><tspan x="12" y="168">decisions.</tspan></text>
+    <text x="12" y="191" fontSize="8" className="fill-ink">Understand your options.</text>
+    <rect x="12" y="208" width="156" height="28" rx="14" className="fill-ink" />
+    <text x="90" y="225" textAnchor="middle" fontSize="8" className="fill-paper">Request a consultation →</text>
+    {legalAreas.map((area, i) => <g key={area}>
+      <path d={`M12 ${254 + i * 34}h156`} className="stroke-ink" opacity="0.18" />
+      <text x="12" y={276 + i * 34} fontSize="12" fontFamily={serif} className="fill-ink">{area}</text>
+      <text x="166" y={276 + i * 34} textAnchor="end" fontSize="12" className="fill-brand-text">→</text>
+    </g>)}
+    <text x="12" y="370" fontSize="7" className="fill-brand-text">Concept design</text>
   </>,
 };
 
@@ -171,7 +173,7 @@ const fitness: Record<Device, ReactNode> = {
   </>,
 };
 
-const mockups: Record<string, Record<Device, ReactNode>> = { "mod12-website": mod12, "bilingual-tax-firm": tax, "premium-fitness-brand": fitness };
+const mockups: Record<string, Record<Device, ReactNode>> = { "law-firm": lawFirm, "bilingual-tax-firm": tax, "premium-fitness-brand": fitness };
 
 /** A bespoke page mockup drawn in SVG, so it is sharp at any size and never waits on an image download. */
 export function ProjectMockup({ slug, device, label }: { slug: string; device: Device; label: string }) {

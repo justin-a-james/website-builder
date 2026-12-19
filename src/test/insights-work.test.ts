@@ -3,7 +3,7 @@ import { audiences } from "@/lib/audiences";
 import { countWords, findInsight, insights, insightSchemas, movedInsightSlugs, WORDS_PER_MINUTE } from "@/lib/insights";
 import { inquirySteps, processSteps, projectFaqs } from "@/lib/project-offer";
 import { allServices } from "@/lib/services";
-import { caseStudies, CONCEPT_NOTE, findCaseStudy, selectedProjects, workStory } from "@/lib/work";
+import { caseStudies, CONCEPT_NOTE, findCaseStudy, selectedProjects, workStory, movedWorkSlugs } from "@/lib/work";
 import { companyNav, navLinks, siteNav } from "@/components/site/nav";
 
 const allText = (value: unknown) => JSON.stringify(value);
@@ -48,14 +48,19 @@ describe("Insights", () => {
 });
 
 describe("Work", () => {
-  it("shows three case studies: the in-house MOD 12 site, then the tax firm and fitness concepts", () => {
-    expect(caseStudies.map((project) => [project.slug, project.kind])).toEqual([["mod12-website", "in-house"], ["bilingual-tax-firm", "concept"], ["premium-fitness-brand", "concept"]]);
+  it("shows three case studies: the law firm, tax firm and fitness concepts", () => {
+    expect(caseStudies.map((project) => [project.slug, project.kind])).toEqual([["law-firm", "concept"], ["bilingual-tax-firm", "concept"], ["premium-fitness-brand", "concept"]]);
     expect(selectedProjects([...caseStudies, workStory])).toHaveLength(3);
   });
-  it("labels every concept as a concept design and the MOD 12 site as in-house", () => {
-    expect(workStory.label).toBe("In-house project");
-    expect(caseStudies.filter((project) => project.kind === "concept").map((project) => project.label)).toEqual(["Concept design", "Concept design"]);
+  it("labels all three projects as concept designs", () => {
+    expect(workStory.label).toBe("Concept design");
+    expect(caseStudies.filter((project) => project.kind === "concept").map((project) => project.label)).toEqual(["Concept design", "Concept design", "Concept design"]);
     expect(CONCEPT_NOTE).toMatch(/not client work/);
+  });
+  it("keeps the previous in-house address pointing to the law firm story", () => {
+    expect(movedWorkSlugs["mod12-website"]).toBe("law-firm");
+    expect(findCaseStudy(movedWorkSlugs["mod12-website"] ?? "")?.title).toBe("Law firm");
+    expect(findCaseStudy("mod12-website")).toBeUndefined();
   });
   it("gives each story a brief, design decisions and a customer journey behind a working link", () => {
     for (const project of caseStudies) {

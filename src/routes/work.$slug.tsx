@@ -1,4 +1,4 @@
-import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound, redirect } from "@tanstack/react-router";
 import type { ErrorComponentProps } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { Arrow, SpeedMark } from "@/components/site/brand";
@@ -7,10 +7,12 @@ import { useSiteInquiry } from "@/components/site/layout";
 import { pillClass, pillTone } from "@/components/site/styles";
 import { ProjectLabel, ProjectScreens } from "@/components/site/work-projects";
 import { breadcrumbSchema, jsonLd, pageHead } from "@/lib/site";
-import { caseStudies, caseStudyPath, CONCEPT_NOTE, findCaseStudy } from "@/lib/work";
+import { caseStudies, caseStudyPath, CONCEPT_NOTE, findCaseStudy, movedWorkSlugs } from "@/lib/work";
 
 export const Route = createFileRoute("/work/$slug")({
   loader: ({ params }) => {
+    const movedSlug = movedWorkSlugs[params.slug];
+    if (movedSlug) throw redirect({ to: "/work/$slug", params: { slug: movedSlug }, statusCode: 301 });
     const project = findCaseStudy(params.slug);
     if (!project) throw notFound();
     return { project };
