@@ -28,6 +28,14 @@
   --color-stone: var(--stone);
   --color-cream: var(--cream);
   --color-snow: var(--snow);
+  --color-tax-deep: var(--tax-deep);
+  --color-tax-sand: var(--tax-sand);
+  --color-tax-gold: var(--tax-gold);
+  --color-tax-mint: var(--tax-mint);
+  --color-fit-night: var(--fit-night);
+  --color-fit-coal: var(--fit-coal);
+  --color-fit-lime: var(--fit-lime);
+  --color-fit-bone: var(--fit-bone);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -79,6 +87,15 @@
   --stone: oklch(0.915 0.01 80);
   --cream: oklch(0.982 0.004 90);
   --snow: oklch(1 0 0);
+  /* Palettes for the two concept-design mockups on Work. Used only inside those mockups. */
+  --tax-deep: oklch(0.33 0.06 175);
+  --tax-sand: oklch(0.95 0.025 85);
+  --tax-gold: oklch(0.8 0.13 80);
+  --tax-mint: oklch(0.89 0.05 165);
+  --fit-night: oklch(0.16 0.01 260);
+  --fit-coal: oklch(0.25 0.012 260);
+  --fit-lime: oklch(0.9 0.2 125);
+  --fit-bone: oklch(0.93 0.012 95);
   --radius: 0.625rem;
   --background: oklch(1 0 0);
   --foreground: oklch(0.129 0.042 264.695);

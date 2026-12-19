@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { audiences } from "@/lib/audiences";
 import { countWords, findInsight, insights, insightSchemas, WORDS_PER_MINUTE } from "@/lib/insights";
-import { selectedProjects, workProjects, workStory } from "@/lib/work";
+import { caseStudies, CONCEPT_NOTE, findCaseStudy, selectedProjects, workStory } from "@/lib/work";
 import { companyNav, siteNav } from "@/components/site/nav";
 
 const allText = (value: unknown) => JSON.stringify(value);
@@ -36,31 +36,34 @@ describe("Insights", () => {
     expect(text).not.toMatch(/%|testimonial|our clients|draft genius|sarasota/i);
   });
   it("mentions no price other than the $15k start", () => {
-    const prices = allText([insights, workStory, audiences]).match(/\$\s?\d[\d,.]*k?/g) ?? [];
+    const prices = allText([insights, caseStudies, audiences]).match(/\$\s?\d[\d,.]*k?/g) ?? [];
     expect(prices.length).toBeGreaterThan(0);
     expect(prices.every((price) => price === "$15k")).toBe(true);
   });
 });
 
 describe("Work", () => {
-  it("supports at most three projects with MOD 12 first and two unfilled client slots", () => {
-    expect(workProjects).toHaveLength(3);
-    expect(workProjects[0]?.id).toBe("mod12");
-    expect(workProjects.slice(1).map((project) => project.title)).toEqual([null, null]);
-    expect(selectedProjects([...workProjects, workStory])).toHaveLength(3);
+  it("shows three case studies: the in-house MOD 12 site, then the tax firm and fitness concepts", () => {
+    expect(caseStudies.map((project) => [project.slug, project.kind])).toEqual([["mod12-website", "in-house"], ["bilingual-tax-firm", "concept"], ["premium-fitness-brand", "concept"]]);
+    expect(selectedProjects([...caseStudies, workStory])).toHaveLength(3);
   });
-  it("leaves unverified scores, results, screenshots and stack unfilled", () => {
-    expect(workStory.lighthouse).toEqual({ performance: null, accessibility: null, bestPractices: null, seo: null });
-    expect(workStory.techStack).toBeNull();
-    for (const project of workProjects) {
-      expect(project.delivered).toHaveLength(3);
-      expect(project.screenshots).toEqual({ desktop: null, mobile: null });
-      expect(project.result).toEqual({ metric: null, value: null });
-    }
-  });
-  it("shows one in-house story with no removed project name or client claims", () => {
+  it("labels every concept as a concept design and the MOD 12 site as in-house", () => {
     expect(workStory.label).toBe("In-house project");
-    expect(allText(workStory)).not.toMatch(/draft genius|sarasota|testimonial/i);
+    expect(caseStudies.filter((project) => project.kind === "concept").map((project) => project.label)).toEqual(["Concept design", "Concept design"]);
+    expect(CONCEPT_NOTE).toMatch(/not client work/);
+  });
+  it("gives each story a brief, design decisions and a customer journey behind a working link", () => {
+    for (const project of caseStudies) {
+      expect(project.brief.length).toBeGreaterThan(0);
+      expect(project.decisions.length).toBeGreaterThanOrEqual(3);
+      expect(project.journey.length).toBeGreaterThanOrEqual(3);
+      expect(findCaseStudy(project.slug)).toBe(project);
+    }
+    expect(findCaseStudy("missing")).toBeUndefined();
+  });
+  it("claims no results, endorsements, clients or figures, and leaves no placeholders", () => {
+    const text = allText(caseStudies).replace(/mod ?12/gi, "");
+    expect(text).not.toMatch(/\d|%|testimonial|our clients|award|increased|placeholder|draft genius|sarasota/i);
   });
 });
 

@@ -134,7 +134,7 @@ export function SiteHeader({ onStartProject, onOpenMenu, menuButtonRef, menuOpen
 
   return <header ref={headerRef} data-hidden={hidden && !menuOpen ? "true" : undefined} onFocus={() => setHidden(false)} className="site-header">
     <nav aria-label="Primary" className={`${containerClass} flex h-16 items-center justify-between gap-6`}>
-      <Link to="/" aria-label="MOD 12 home" className={`rounded-sm ${focusRing}`}><Wordmark /></Link>
+      <Link to="/" aria-label="MOD 12 home" className={`inline-block origin-left scale-[1.15] rounded-sm ${focusRing}`}><Wordmark /></Link>
       <div className="hidden h-full items-center gap-5 text-xs font-semibold uppercase tracking-[0.14em] lg:flex xl:gap-7">
         {siteNav.map(({ to, name }) => {
           const link = <Link to={to} aria-current={pathname === to ? 'page' : undefined} className="site-nav-link transition-opacity hover:opacity-50">{name}</Link>;

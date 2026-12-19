@@ -1,14 +1,17 @@
 import { describe, expect, it } from 'vitest';
 import { allServices, moreServices, services } from '@/lib/services';
 import { serviceSchemas } from '@/lib/site';
-import { inquirySteps, processSteps, processSchema, projectStartingPrice, projectTrustFacts, projectFaqs, projectFaqSchema } from '@/lib/project-offer';
+import { inquirySteps, processSteps, processSchema, projectStartingPrice, projectTrustFacts, pricingFacts, projectFaqs, projectFaqSchema } from '@/lib/project-offer';
 
 describe('Approved project offer', () => {
   it('uses a typical starting price of $15k', () => {
     expect(projectStartingPrice).toBe(15000);
   });
-  it('shows the approved facts in the hero trust strip', () => {
-    expect(projectTrustFacts.join(' · ')).toBe('Projects start at $15k · First reply within 2 working days · Nationwide / remote');
+  it('keeps the hero note to availability and reply time, with nationwide once and no price', () => {
+    expect(projectTrustFacts.join(' · ')).toBe('Now booking new projects · First reply within 2 working days · Nationwide');
+  });
+  it('states the $15k minimum, the fixed proposal after scoping and the typical 1–3 months in the pricing block', () => {
+    expect(pricingFacts.map((fact) => `${fact.value} ${fact.label}`)).toEqual(['$15k Minimum project', 'Fixed Proposal after scoping', '1–3 Months, typically']);
   });
   it('expands the same three steps on the process page', () => {
     expect(processSteps.map((step) => step.title)).toEqual(['Inquiry', 'Scoping call', 'Design & build']);

@@ -1,3 +1,9 @@
+# Homepage reorder and case studies
+- [x] Homepage: hero, Selected work, What we do best, Why MOD 12 with Who we build for, From kickoff to launch, Pricing & FAQs, Inside MOD 12, then the footer CTA. Testimonials omitted: none supplied.
+- [x] Three case studies with drawn desktop and mobile mockups and a story page each at /work/[slug]; the tax firm and fitness brand are labeled concept designs.
+- [x] Hero refinements, "Request an intro call" opens the inquiry form, Calendly and LinkedIn placeholders removed, $15k moved to Pricing & FAQs.
+- [ ] Waiting on the owner: inquiry delivery by email is still not set up (the form falls back to the visitor's email app).
+
 # Homepage hero video
 - [x] Use the uploaded video and poster in the existing hero artwork position; poster only below 768px and for reduced motion.
 - [x] Verified playback, poster-only fallbacks with no video requests, live preference changes, parallax and no horizontal overflow at 1280/768/375px; all 40 tests pass and automatic build is clean.

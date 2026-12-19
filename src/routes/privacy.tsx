@@ -41,7 +41,7 @@ function PrivacyPolicy() {
 
       <LegalSection title="Fonts and outside links">
         <p>The site loads its DM Sans font from Google Fonts. Your browser requests font files from Google and may cache them. Google receives the technical request, including your IP address and browser information. <a className={legalLinkClass} href="https://policies.google.com/privacy">Google's privacy policy</a> explains its data handling.</p>
-        <p>Links to outside services, such as LinkedIn or a scheduling page, take you to that service. Anything you do there is governed by that service's own privacy terms.</p>
+        <p>If a link takes you to an outside service, anything you do there is governed by that service's own privacy terms.</p>
       </LegalSection>
 
       <LegalSection title="What this site does not do">

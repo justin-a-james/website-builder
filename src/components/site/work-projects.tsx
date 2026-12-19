@@ -1,72 +1,62 @@
-import { Monitor, Smartphone } from "lucide-react";
-import { selectedProjects, workProjects, type ProjectCaseStudy } from "@/lib/work";
+import { Link } from "@tanstack/react-router";
+import { Button } from "@/components/ui/button";
+import { selectedProjects, caseStudies, type CaseStudy } from "@/lib/work";
+import { Arrow } from "./brand";
+import { ProjectMockup } from "./project-mockups";
+import { pillClass, pillTone } from "./styles";
 
-function ScreenshotSlot({ project, device }: { project: ProjectCaseStudy; device: "desktop" | "mobile" }) {
-  const src = project.screenshots[device];
+function DeviceFrame({ project, device }: { project: CaseStudy; device: "desktop" | "mobile" }) {
   const mobile = device === "mobile";
-  const Icon = mobile ? Smartphone : Monitor;
+  const kind = project.kind === "concept" ? "concept design mockup" : "page design";
   return (
-    <figure className={`min-w-0 overflow-hidden rounded-lg border border-ink/20 bg-cream ${mobile ? "self-end" : "self-start"}`}>
-      <div aria-hidden="true" className="flex h-7 items-center gap-1 border-b border-ink/15 bg-paper px-2 sm:h-8">
+    <figure className={`min-w-0 overflow-hidden border border-ink/20 bg-cream shadow-[0_18px_40px_-24px_color-mix(in_oklab,var(--ink)_55%,transparent)] ${mobile ? "self-end rounded-xl" : "self-start rounded-lg"}`}>
+      <div aria-hidden="true" className="flex h-5 items-center gap-1 border-b border-ink/15 bg-paper px-2 sm:h-7">
         {mobile ? <span className="mx-auto h-1 w-6 rounded-full bg-ink/30" /> : <><span className="size-1.5 rounded-full bg-brand" /><span className="size-1.5 rounded-full bg-ink/25" /><span className="size-1.5 rounded-full bg-ink/25" /><span className="ml-2 h-2 flex-1 rounded-sm bg-ink/10" /></>}
       </div>
-      <div className={`relative flex items-center justify-center ${mobile ? "aspect-[9/19]" : "aspect-[16/10]"}`}>
-        {src ? <img src={src} alt={`${project.title ?? "Client project"} — ${device} screenshot`} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover object-top" /> : (
-          <div className="flex flex-col items-center gap-2 px-2 text-center text-ink/70">
-            <Icon aria-hidden="true" className="size-5 sm:size-6" strokeWidth={1.25} />
-            <span className="text-[10px] font-semibold leading-relaxed sm:text-xs">{mobile ? "Mobile" : "Desktop"}<br />Screenshot placeholder</span>
-          </div>
-        )}
+      <div className={`relative ${mobile ? "aspect-[9/19]" : "aspect-[16/10]"}`}>
+        <ProjectMockup slug={project.slug} device={device} label={`${project.title}: ${device} ${kind}`} />
       </div>
     </figure>
   );
 }
 
-/** The desktop and mobile screenshot frames side by side; shared by the Work grid and the homepage slider. */
-const screenColumns = "grid-cols-[minmax(0,1fr)_minmax(0,0.28fr)]";
-export function ProjectScreens({ project, className = "", columns = screenColumns }: { project: ProjectCaseStudy; className?: string; columns?: string }) {
+/** The desktop and mobile mockups side by side; shared by the Work list, each story page and the homepage slider. */
+const screenColumns = "grid-cols-[minmax(0,1fr)_minmax(0,0.26fr)]";
+export function ProjectScreens({ project, className = "", columns = screenColumns }: { project: CaseStudy; className?: string; columns?: string }) {
   return (
-    <div className={`grid ${columns} items-center gap-3 bg-stone p-5 sm:gap-5 sm:p-8 ${className}`}>
-      <ScreenshotSlot project={project} device="desktop" />
-      <ScreenshotSlot project={project} device="mobile" />
+    <div className={`relative grid ${columns} items-center gap-3 bg-stone p-5 sm:gap-5 sm:p-8 lg:p-10 ${className}`}>
+      <DeviceFrame project={project} device="desktop" />
+      <DeviceFrame project={project} device="mobile" />
     </div>
   );
 }
 
-function ProjectCard({ project, headingLevel: Heading, featured }: { project: ProjectCaseStudy; headingLevel: "h2" | "h3"; featured: boolean }) {
-  return (
-    <article className={`min-w-0 overflow-hidden rounded-lg border border-ink/15 bg-cream text-ink ${featured ? "lg:col-span-2 lg:grid lg:grid-cols-2" : ""}`}>
-      <ProjectScreens project={project} className={featured ? "lg:content-center" : ""} />
-      <div className="p-6 sm:p-8">
-        <p className="mb-4 text-xs font-bold uppercase text-brand-text">{project.label}</p>
-        <Heading className="text-3xl font-semibold leading-tight">{project.title ?? "Project name — placeholder"}</Heading>
-        <p className="mt-2 text-sm text-ink/75">{project.clientType ?? "Client type — placeholder"}</p>
-        <dl className="mt-6">
-          <dt className="text-xs font-bold uppercase">The goal</dt>
-          <dd className="mt-2 max-w-prose text-sm leading-relaxed text-ink/80">{project.goal ?? "Project goal — placeholder"}</dd>
-        </dl>
-        <p className="mt-6 text-xs font-bold uppercase">What MOD 12 delivered</p>
-        <ul className="mt-3 space-y-2">
-          {project.delivered.map((item, index) => <li key={index} className="flex gap-3 text-sm leading-relaxed text-ink/80"><span aria-hidden="true" className="mt-2 size-1 shrink-0 bg-brand" /><span>{item ?? `Deliverable ${index + 1} — placeholder`}</span></li>)}
-        </ul>
-        <dl className="mt-6 border-t border-ink/15 pt-5">
-          <dt className="text-xs font-bold uppercase">Measurable result</dt>
-          <dd className="mt-2 text-sm text-ink/80">{project.result.value ? `${project.result.metric ?? "Result"}: ${project.result.value}` : "Metric + verified result — placeholder"}</dd>
-        </dl>
-        {project.lighthouse && <>
-          <p className="mt-6 text-xs font-bold uppercase">Lighthouse scores</p>
-          <dl className="mt-3 grid grid-cols-2 gap-x-5 gap-y-4">
-            {([["Performance", project.lighthouse.performance], ["Accessibility", project.lighthouse.accessibility], ["Best practices", project.lighthouse.bestPractices], ["SEO", project.lighthouse.seo]] as const).map(([name, value]) => (
-              <div key={name} className="border-b border-ink/15 pb-2"><dt className="text-xs text-ink/75">{name}</dt><dd className="mt-1 text-sm font-semibold">{value ?? "Pending measurement"}</dd></div>
-            ))}
-          </dl>
-          <dl className="mt-5"><dt className="text-xs font-bold uppercase">Tech stack</dt><dd className="mt-2 text-sm text-ink/80">{project.techStack?.length ? project.techStack.join(" · ") : "Tech stack — placeholder"}</dd></dl>
-        </>}
-      </div>
-    </article>
-  );
+export function ProjectLabel({ project, className = "" }: { project: CaseStudy; className?: string }) {
+  return <p className={`text-xs font-bold uppercase tracking-[0.16em] text-brand-text ${className}`}>{project.label}{project.kind === "concept" && <span className="font-semibold text-ink/80"> · Not a client project</span>}</p>;
 }
 
-export function WorkProjects({ headingLevel = "h3" }: { headingLevel?: "h2" | "h3" }) {
-  return <div className="grid gap-6 lg:grid-cols-2">{selectedProjects(workProjects).map((project, index) => <ProjectCard key={project.id} project={project} headingLevel={headingLevel} featured={index === 0} />)}</div>;
+/** The Work page list: one wide card per project, alternating sides, each linking to its own story. */
+export function WorkProjects() {
+  return (
+    <ul className="grid gap-8 lg:gap-12">
+      {selectedProjects(caseStudies).map((project, index) => (
+        <li key={project.slug}>
+          <article className="grid min-w-0 overflow-hidden rounded-lg border border-ink/15 bg-cream text-ink lg:grid-cols-[minmax(0,1.3fr)_minmax(0,0.7fr)]">
+            <ProjectScreens project={project} className={`content-center ${index % 2 ? "lg:order-2" : ""}`} />
+            <div className="flex flex-col items-start p-6 sm:p-8 lg:p-10">
+              <ProjectLabel project={project} className="mb-4" />
+              <h2 className="text-3xl font-semibold leading-tight tracking-[-0.04em] lg:text-4xl">{project.title}</h2>
+              <p className="mt-2 text-sm font-semibold text-ink/80">{project.sector}</p>
+              <p className="mt-5 max-w-prose text-base leading-relaxed text-ink/80">{project.summary}</p>
+              <div className="mt-auto pt-8">
+                <Button asChild variant="site" size="site" className={`${pillClass} ${pillTone.ink}`}>
+                  <Link to="/work/$slug" params={{ slug: project.slug }}>Read the story<span className="sr-only">: {project.title}</span> <Arrow /></Link>
+                </Button>
+              </div>
+            </div>
+          </article>
+        </li>
+      ))}
+    </ul>
+  );
 }

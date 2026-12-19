@@ -17,3 +17,12 @@ export const Wordmark = () => (
   </span>
 )
 
+
+/** The three speed lines from the wordmark, as a small decorative icon for lists and cards. */
+export const SpeedMark = ({ className = "" }: { className?: string }) => (
+  <span aria-hidden="true" className={`flex w-9 flex-col gap-[4px] ${className}`}>
+    <span className="h-[4px] w-9 -skew-x-[28deg] bg-brand" />
+    <span className="ml-2.5 h-[4px] w-6 -skew-x-[28deg] bg-brand" />
+    <span className="ml-5 h-[4px] w-3.5 -skew-x-[28deg] bg-brand" />
+  </span>
+)

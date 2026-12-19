@@ -4,8 +4,8 @@ import { Arrow } from "@/components/site/brand";
 import { useSiteInquiry } from "@/components/site/layout";
 import { CONTACT_EMAIL } from "@/lib/inquiry";
 import { breadcrumbSchema, jsonLd, pageHead } from "@/lib/site";
-import { projectFaqs, projectFaqSchema } from "@/lib/project-offer";
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { projectFaqSchema } from "@/lib/project-offer";
+import { FaqList } from "@/components/site/faq-list";
 
 export const Route = createFileRoute('/contact')({
   head: () => ({ ...pageHead('/contact', 'Contact MOD 12 — Start a Web Project', 'Have a website in mind? Talk with MOD 12 about web design and development. Our group lives across the country and works with clients anywhere.'), scripts: [jsonLd(breadcrumbSchema('/contact', 'Contact')), jsonLd(projectFaqSchema)] }),
@@ -20,12 +20,7 @@ function Contact() {
   <section aria-labelledby="faq-heading" className="bg-cream px-5 py-20 text-ink sm:px-8 lg:px-14 lg:py-28">
     <div className="grid gap-12 lg:grid-cols-[0.75fr_1.25fr] lg:gap-24">
       <div><p className="mb-4 text-xs font-bold uppercase tracking-[0.2em] text-brand-text">Before you write</p><h2 id="faq-heading" className="max-w-md text-4xl font-semibold leading-[0.95] tracking-[-0.045em] sm:text-5xl">Common questions.</h2></div>
-      <Accordion type="single" collapsible className="border-t border-ink/15">
-        {projectFaqs.map((faq, index) => <AccordionItem key={faq.question} value={`faq-${index}`} className="border-ink/15">
-          <AccordionTrigger className="min-h-11 gap-6 py-6 text-lg font-semibold tracking-[-0.02em] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand sm:text-xl [&>svg]:text-ink">{faq.question}</AccordionTrigger>
-          <AccordionContent className="max-w-2xl pb-6 text-base leading-relaxed text-ink/80">{faq.answer}</AccordionContent>
-        </AccordionItem>)}
-      </Accordion>
+      <FaqList />
     </div>
   </section></>;
 }

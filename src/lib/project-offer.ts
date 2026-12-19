@@ -1,6 +1,14 @@
 export const projectStartingPrice = 15000;
-export const projectTrustFacts = [`Projects start at $${projectStartingPrice / 1000}k`, 'First reply within 2 working days', 'Nationwide / remote'];
+/** Hero note: availability and reply time only, with the one mention of nationwide. The price lives in pricingFacts. */
+export const projectTrustFacts = ['Now booking new projects', 'First reply within 2 working days', 'Nationwide'];
 export const projectPriceSignal = `Projects typically start at $${projectStartingPrice / 1000}k.`;
+
+/** Homepage pricing block: the minimum, how the price is set, and the usual timeline. */
+export const pricingFacts = [
+  { value: `$${projectStartingPrice / 1000}k`, label: 'Minimum project', text: 'Projects start here. What yours costs depends on what it needs.' },
+  { value: 'Fixed', label: 'Proposal after scoping', text: 'After a scoping call you get one fixed proposal based on what you actually need.' },
+  { value: '1–3', label: 'Months, typically', text: 'Most projects take one to three months, depending on scope. Smaller sites can move faster.' },
+];
 
 export const inquirySteps = [
   { number: '01', title: 'Inquiry', summary: "Tell us what you're building.", expanded: "You'll hear back within two working days." },

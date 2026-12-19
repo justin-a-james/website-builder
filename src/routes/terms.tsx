@@ -34,7 +34,7 @@ function TermsOfUse() {
       </LegalSection>
 
       <LegalSection title="Outside services and links">
-        <p>The site may link to outside services, including LinkedIn and a scheduling page. MOD 12 does not control their content, availability or practices. Their own terms apply when you use them.</p>
+        <p>The site may link to outside services. MOD 12 does not control their content, availability or practices. Their own terms apply when you use them.</p>
       </LegalSection>
 
       <LegalSection title="Availability and general information">

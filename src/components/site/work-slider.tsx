@@ -1,14 +1,14 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { Button } from "@/components/ui/button";
-import { selectedProjects, workProjects } from "@/lib/work";
+import { caseStudies, selectedProjects } from "@/lib/work";
 import { Arrow } from "./brand";
 import { containerClass } from "./cards";
 import { usePrefersReducedMotion } from "./motion";
 import { pillClass, pillTone, textLinkClass } from "./styles";
-import { ProjectScreens } from "./work-projects";
+import { ProjectLabel, ProjectScreens } from "./work-projects";
 
-const projects = selectedProjects(workProjects);
+const projects = selectedProjects(caseStudies);
 const clamp = (value: number, max: number) => Math.min(max, Math.max(0, value));
 
 /**
@@ -67,20 +67,20 @@ export function WorkSlider() {
     <div onKeyDown={onKey}>
       <div ref={trackRef} tabIndex={0} role="group" aria-roledescription="carousel" aria-label="Selected work projects" className="peek-track py-1 outline-hidden focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand">
         {projects.map((project, index) => (
-          <article key={project.id} role="group" aria-roledescription="slide" aria-label={`${index + 1} of ${projects.length}`} className="grid min-w-0 overflow-hidden rounded-lg border border-ink/15 bg-cream text-ink md:grid-cols-2 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
+          <article key={project.slug} role="group" aria-roledescription="slide" aria-label={`${index + 1} of ${projects.length}`} className="grid min-w-0 overflow-hidden rounded-lg border border-ink/15 bg-cream text-ink lg:grid-cols-[minmax(0,1.35fr)_minmax(0,0.65fr)]">
+            {/* The visuals lead: large mockups first, the short summary and the link to the story beside them. */}
+            <ProjectScreens project={project} className="content-center" />
             <div className="flex flex-col items-start p-6 sm:p-8 lg:p-10">
-              <p className="mb-4 text-xs font-bold uppercase text-brand-text">{project.label}</p>
-              <h3 className="text-3xl font-semibold leading-tight lg:text-4xl">{project.title ?? "Project name — placeholder"}</h3>
-              <p className="mt-4 line-clamp-3 max-w-prose text-sm leading-relaxed text-ink/80">{project.goal ?? "Project goal — placeholder"}</p>
-              <p className="mt-5 w-full border-t border-ink/15 pt-4 text-xs font-semibold uppercase text-ink/80">{project.clientType ?? "Client type — placeholder"}</p>
+              <ProjectLabel project={project} className="mb-4" />
+              <h3 className="text-3xl font-semibold leading-tight tracking-[-0.04em] lg:text-4xl">{project.title}</h3>
+              <p className="mt-2 text-sm font-semibold text-ink/80">{project.sector}</p>
+              <p className="mt-4 line-clamp-4 max-w-prose text-sm leading-relaxed text-ink/80">{project.summary}</p>
               <div className="mt-auto pt-8">
                 <Button asChild variant="site" size="site" className={`${pillClass} ${pillTone.ink}`}>
-                  <Link to="/work">Read the story<span className="sr-only">: {project.title ?? project.label}</span> <Arrow /></Link>
+                  <Link to="/work/$slug" params={{ slug: project.slug }}>Read the story<span className="sr-only">: {project.title}</span> <Arrow /></Link>
                 </Button>
               </div>
             </div>
-            {/* The phone frame gets a wider share on narrow slides so its placeholder label is not clipped. */}
-            <ProjectScreens project={project} columns="grid-cols-[minmax(0,1fr)_minmax(0,0.42fr)] lg:grid-cols-[minmax(0,1fr)_minmax(0,0.28fr)]" className="content-center lg:aspect-[3/2]" />
           </article>
         ))}
       </div>
@@ -96,7 +96,7 @@ export function WorkSlider() {
           <Button variant="site" size="site" type="button" onClick={() => go(-1)} aria-label="Previous project" aria-disabled={atStart} className={round}><span aria-hidden="true">←</span></Button>
           <Button variant="site" size="site" type="button" onClick={() => go(1)} aria-label="Next project" aria-disabled={atEnd} className={round}><span aria-hidden="true">→</span></Button>
         </div>
-        <Link to="/work" className={`ml-auto ${textLinkClass}`}>Explore more work <Arrow /></Link>
+        <Link to="/work" className={`ml-auto ${textLinkClass}`}>All work <Arrow /></Link>
       </div>
     </div>
   );

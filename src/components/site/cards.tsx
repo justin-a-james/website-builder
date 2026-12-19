@@ -31,19 +31,16 @@ export function InsightCard({ insight, headingLevel: Heading = "h3" }: { insight
   );
 }
 
-/** The audiences as one quiet row for a dark band (the homepage intro), under the band's hairline. */
+/** "Who we build for": the audiences as one quiet row on a light band, under the Why MOD 12 hairline on the homepage. */
 export function AudienceRow({ headingId }: { headingId: string }) {
   return (
     <div role="group" aria-labelledby={headingId} className="grid gap-x-10 gap-y-6 lg:grid-cols-4">
-      <div>
-        <p className={`${eyebrowClass} text-brand-on-dark`}>Who we work with</p>
-        <h3 id={headingId} className="text-lg font-semibold tracking-[-0.03em]">Ready to move forward.</h3>
-      </div>
-      <ul className="grid gap-x-10 gap-y-5 sm:grid-cols-3 lg:col-span-3">
+      <h3 id={headingId} className="text-2xl font-semibold leading-tight tracking-[-0.04em]">Who we build for.</h3>
+      <ul className="grid gap-x-10 gap-y-6 sm:grid-cols-3 lg:col-span-3">
         {audiences.map((audience) => (
           <li key={audience.name}>
-            <h4 className="text-sm font-semibold">{audience.name}</h4>
-            <p className="mt-1 text-sm leading-relaxed text-snow/80">{audience.text}</p>
+            <h4 className="text-base font-semibold">{audience.name}</h4>
+            <p className="mt-2 text-sm leading-relaxed text-ink/80">{audience.text}</p>
           </li>
         ))}
       </ul>

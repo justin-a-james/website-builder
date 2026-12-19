@@ -2,7 +2,7 @@ import { Button } from "@/components/ui/button";
 import { Link } from "@tanstack/react-router";
 import { CONTACT_EMAIL } from "@/lib/inquiry";
 import { allServices } from "@/lib/services";
-import { LINKEDIN_URL, SITE_DESCRIPTION } from "@/lib/site";
+import { SITE_DESCRIPTION } from "@/lib/site";
 import { Arrow, Wordmark } from "./brand";
 import { containerClass } from "./cards";
 import { companyNav } from "./nav";
@@ -46,7 +46,6 @@ export function SiteFooter({ onStartProject }: { onStartProject: () => void }) {
             <h2 className={columnHeading}>Contact</h2>
             <ul className="text-sm">
               <li><a href={`mailto:${CONTACT_EMAIL}`} className={`${footerLink} break-all`}>{CONTACT_EMAIL}</a></li>
-              <li><a href={LINKEDIN_URL} target="_blank" rel="noreferrer" aria-label="LinkedIn (opens in a new tab)" className={`${footerLink} gap-2`}>LinkedIn <span aria-hidden="true">↗</span></a></li>
             </ul>
             <div className="mt-4 flex flex-col items-start gap-3"><SecondaryCtas dark /></div>
             <nav aria-labelledby="footer-legal-heading" className="mt-8">
@@ -60,7 +59,7 @@ export function SiteFooter({ onStartProject }: { onStartProject: () => void }) {
         </div>
 
         <div className={`mt-12 flex flex-col gap-2 border-t border-snow/20 pt-6 sm:flex-row sm:items-center sm:justify-between ${meta}`}>
-          <p className="flex flex-wrap gap-x-8 gap-y-2"><span>© {new Date().getFullYear()} MOD 12</span><span>Nationwide group</span></p>
+          <p>© {new Date().getFullYear()} MOD 12</p>
           <a href="#top" className={`${footerLink} gap-2 lg:min-h-11`}>Back to top <span aria-hidden="true">↑</span></a>
         </div>
       </div>

@@ -9,10 +9,6 @@ export const INK_THEME_COLOR = "oklch(0.18 0 0)";
 // No public URL exists yet. Never substitute the editor preview address.
 export const SITE_URL: string = "";
 export const DEFAULT_OG_IMAGE = "/og-image.jpg";
-// Replace with the real booking link before using this CTA publicly.
-export const INTRO_CALL_URL = "https://calendly.com/your-link";
-// Replace with MOD 12's real LinkedIn company page before publication.
-export const LINKEDIN_URL = "https://www.linkedin.com/company/your-page";
 
 export function siteUrl(path: string) {
   return SITE_URL ? new URL(path, `${SITE_URL.replace(/\/$/, "")}/`).href : path;

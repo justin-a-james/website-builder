@@ -40,7 +40,11 @@ describe("App routing", () => {
   });
   it("matches the Work page at /work", () => {
     const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
-    expect(router.matchRoutes("/work").at(-1)?.routeId).toBe("/work");
+    expect(router.matchRoutes("/work").at(-1)?.routeId).toBe("/work/");
+  });
+  it("matches a case-study story at /work/[slug]", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+    expect(router.matchRoutes("/work/bilingual-tax-firm").at(-1)?.routeId).toBe("/work/$slug");
   });
   it("matches the Privacy Policy page at /privacy", () => {
     const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
